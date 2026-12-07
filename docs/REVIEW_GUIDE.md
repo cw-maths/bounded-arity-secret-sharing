@@ -26,13 +26,22 @@ new human approval. [Review history](../REVIEW_STATUS.json)
 - **Inspect a proof:** follow a declaration link in the catalogue. The
   [proof orientation](#proof-orientation) is optional.
 
-The notation $\mathcal R_r$ and $\mathcal R_{r,K}$ is used in this guide for
-the Lean definitions `relaxationValue` and `rankRelaxationValue`.
-
 ## Statement at a glance
 
 Let $P$ be a finite participant set, $N=|P|$, and let $\Gamma$ be a proper
-monotone access structure on $P$. For every integer $r\ge2$, put
+monotone access structure on $P$. Fix an integer $r\ge2$.
+
+**Meaning of the two relaxation values.** $\mathcal R_r(\Gamma)$ is the
+infimum of the maximum participant singleton value over formal entropy
+tables with secret value one, satisfying the Shannon/access conditions and
+all valid homogeneous information inequalities on **at most $r$ groups**.
+$\mathcal R_{r,K}(\Gamma)$ is the same minimization with all corresponding
+linear-rank inequalities over a chosen field $K$ added as constraints.
+Both infima are over tables; the first involves no choice of field.
+The [full definitions below](#feasible-tables-and-objectives) specify the
+feasible sets and objective entirely in mathematical notation.
+
+Put
 
 ```math
 c_r=\binom{r-2}{\lfloor(r-2)/2\rfloor},
@@ -64,10 +73,9 @@ Consequently,
 
 In particular, $c_6=6$, so both upper bounds are $6N-5$.
 
-Here the $\mathcal R$ quantities are **infima of maximum singleton values
-over feasible formal tables**. The displayed bound is a ceiling on what
-these constraints can certify as a lower bound. A single global
-secret-sharing distribution realizing this table is not supplied.
+The displayed upper bound is a ceiling on what these constraints can
+certify as a lower bound. A single global secret-sharing distribution
+realizing this table is not supplied.
 
 **Source:** [`barrier_checkpoint` and `barrier_exists_witness`](../BoundedArity/Barrier.lean#L86);
 [`relaxation_ceiling`, `rank_relaxation_ceiling` and the objective comparisons](../BoundedArity/RelaxationCeiling.lean#L147).
@@ -253,7 +261,9 @@ Let $\mathcal F_r(\Gamma)$ consist of all real tables satisfying:
 
 Let $\mathcal F_{r,K}(\Gamma)$ further require all the corresponding
 $K$-rank constraints. These additional constraints are imposed on the same
-table as the information constraints.
+table as the information constraints. The field $K$ is held fixed while
+minimizing over tables; the constraints do not require the entire table to
+come from one global linear representation.
 
 For any table $F$, its maximum physical singleton is
 
@@ -271,8 +281,14 @@ This is an attained maximum because $P$ is finite and nonempty. Define
 
 For the stated range $r\ge2$, the project proves that both feasible sets are
 nonempty and their objective values are bounded below by zero. Thus these
-are genuine real infima. Adding rank constraints gives
-$\mathcal R_r(\Gamma)\le\mathcal R_{r,K}(\Gamma)$.
+are genuine real infima. Adding rank constraints can only shrink the feasible set,
+so $\mathcal R_r(\Gamma)\le\mathcal R_{r,K}(\Gamma)$ for every field $K$.
+
+The definition of $\mathcal R_r$ removes the rank constraints altogether;
+it is **not a minimization over fields**. The definitions do not identify
+$\mathcal R_r(\Gamma)$ with $\inf_K\mathcal R_{r,K}(\Gamma)$, and the
+repository makes no claim of such an equality. In Lean the two separately
+defined values are named `relaxationValue` and `rankRelaxationValue`.
 
 The proof supplies a feasible table with maximum $L_r(N)$. It does not
 assert that this table minimizes the objective, or that either infimum is
@@ -336,6 +352,12 @@ machine checks and human specification review are distinguished in the
 [verification section](#assumptions-and-verification). “Existing” refers
 to the maintained linear-ceiling development; this catalogue does not
 include the separate almost-all development.
+
+The principal numerical conclusions are [R2](#r2-information-relaxation-ceiling)
+and [R3](#r3-rank-strengthened-ceiling-and-comparison), with the six-group
+case in [R6](#r6-six-group-numerical-specializations). R1 states their common
+witness; R4 and R5 give its exact local rank and entropy models. The table
+after R6 lists auxiliary lemmas used to interpret these results.
 
 The common hypotheses for R1–R5 are: $P$ finite, $\Gamma$ proper and monotone,
 and $r\ge2$. These are the only mathematical inputs to the headline
@@ -402,6 +424,22 @@ One representation works for all $I$ in the chosen test.
 
 **Declaration:** [`localRepresentability_le_arity_checkpoint`](../BoundedArity/ArityRestriction.lean#L78).
 
+**Where the field-size refinement enters.** The earlier polynomial-evaluation
+construction gives the same coefficient $c_r$ over sufficiently large finite
+fields (a sufficient size is $\lvert K\rvert\ge2^r-1$) and over infinite fields.
+The pair-difference construction used in this checkpoint gives the same
+ranks over **every field**, including $\mathbb F_2$, without scaling.
+That strengthening is already included in R3–R5: there is no field-dependent
+factor in $L_r(N)$. Over $\mathbb F_2$, rank equals the constructed entropy in
+bits exactly, which gives R5. This refinement extends the field coverage
+while retaining the displayed coefficient; it does not introduce a second
+numerical ceiling.
+
+**Construction sources:** [`localRepresentability_finiteField_checkpoint`](../BoundedArity/LocalRepresentation.lean#L124),
+[`oneClause_exact_checkpoint`](../BoundedArity/OneClauseExact.lean#L191),
+[`localRepresentability_arity_checkpoint`](../BoundedArity/ExactLocalRepresentation.lean#L64),
+and [`binary_rank_entropy_checkpoint`](../BoundedArity/RankEntropy.lean#L86).
+
 ### R5. Exact local entropy representations
 
 For every $k\le r$ and grouping $A_j\subseteq E$, there is one
@@ -433,9 +471,14 @@ field $K$,
 `rank_relaxation_ceiling_six` and `six_arity_bound_eq`](../BoundedArity/RelaxationCeiling.lean#L182);
 [`arityConstant_six`](../BoundedArity/Checkpoint3.lean#L31).
 
-### Supporting objective and witness facts
+### Supporting lemmas used by R1–R6
 
-These existing assertions justify the interpretation of the results.
+The main results are R1–R6 above; the headline numerical ceilings are
+[R2](#r2-information-relaxation-ceiling),
+[R3](#r3-rank-strengthened-ceiling-and-comparison) and
+[R6](#r6-six-group-numerical-specializations).
+This table lists only auxiliary facts about the objective and witness that
+justify their interpretation.
 
 | Assertion | Declaration and source |
 | --- | --- |
@@ -448,21 +491,38 @@ These existing assertions justify the interpretation of the results.
 
 ## Quantifier order and local models
 
-The witness theorem has the following order:
+Fix a finite participant set $P$, and let $\Gamma$ range over proper
+monotone access structures on $P$. Expanding the phrase **at most $r$ groups**,
+the witness theorem has the following order:
 
 ```math
-\forall\Gamma\ \forall r\ge2\ \exists F\
-\bigl[
-F\in\mathcal F_r(\Gamma)
-\ \land\
-\forall K,\ F\in\mathcal F_{r,K}(\Gamma)
-\ \land\
-\forall p\in P,\ F(\{p\})=L_r(N)
-\bigr].
+\begin{gathered}
+\forall\Gamma\ \forall r\ge2\ \exists F:\\[4pt]
+\left\{
+\begin{aligned}
+F\in\mathcal F_s(\Gamma)
+&\quad\text{for every }s\in\{0,\ldots,r\},\\
+F\in\mathcal F_{s,K}(\Gamma)
+&\quad\text{for every }s\in\{0,\ldots,r\}\text{ and every field }K,\\
+F(\{p\})=L_r(N)
+&\quad\text{for every }p\in P.
+\end{aligned}
+\right.
+\end{gathered}
 ```
 
-Each feasibility predicate already quantifies over all allowed inequalities
-and groups. The table cannot change when a test is selected.
+Each original feasibility predicate already quantifies over every number
+of groups $k\le r$, as well as all the allowed inequalities and groupings.
+The display exposes that existing quantifier: the table chosen for $r$
+passes every smaller-arity test too, including arities zero and one.
+
+The order $\forall r\,\exists F$ allows the chosen table to depend on the
+maximum arity we want to cover. Once chosen, it stays fixed as the smaller
+arity, field, inequality and grouping vary. Testing it at a smaller arity
+does not replace its coefficient $c_r$ by $c_s$. The theorem
+can separately supply a different table when a smaller maximum arity is
+specified; it does not assert that one table with the displayed bound
+works for all arities simultaneously.
 
 For a local rank realization, the order is
 
