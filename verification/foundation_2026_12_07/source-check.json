@@ -1,0 +1,322 @@
+{
+  "checked_at_utc": "2026-12-07T09:32:17.101988+00:00",
+  "base_commit": "08d2613ba23ab629cb86d31b0152bcab9b1c8eff",
+  "recorded_manifest": "verification/release_sources.json",
+  "source_files_checked": 42,
+  "all_source_hashes_match": true,
+  "all_lean_sources_covered": true,
+  "additional_lean_sources": [],
+  "missing_lean_sources": [],
+  "source_checks": [
+    {
+      "path": "BoundedArity.lean",
+      "recorded_sha256": "33447ea3bd4b638e0290109db61464df119cc9385ad2dd36edae8ca8356ebd7b",
+      "actual_sha256": "33447ea3bd4b638e0290109db61464df119cc9385ad2dd36edae8ca8356ebd7b",
+      "matches": true
+    },
+    {
+      "path": "AxiomAudit.lean",
+      "recorded_sha256": "0771bf2415b336dc9c5647bc0a4f4b4861a200aac08059fc5910955f70860fe0",
+      "actual_sha256": "0771bf2415b336dc9c5647bc0a4f4b4861a200aac08059fc5910955f70860fe0",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/ArityRestriction.lean",
+      "recorded_sha256": "7d5935cc723754f4962639b1a79c0806744d62df3d43fa8e1a20a3557b7b7ae5",
+      "actual_sha256": "7d5935cc723754f4962639b1a79c0806744d62df3d43fa8e1a20a3557b7b7ae5",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/Barrier.lean",
+      "recorded_sha256": "e11ba24659ae47189029fdc0ada51e90c7023e412e5fa0a1bded22ee52b59467",
+      "actual_sha256": "e11ba24659ae47189029fdc0ada51e90c7023e412e5fa0a1bded22ee52b59467",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/Checkpoint3.lean",
+      "recorded_sha256": "6378129d1b39393e89a13e8efc2ce1557d171e6766969f7c56de972b724fcc0e",
+      "actual_sha256": "6378129d1b39393e89a13e8efc2ce1557d171e6766969f7c56de972b724fcc0e",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/ClauseAccess.lean",
+      "recorded_sha256": "407086b2ec25ca19cfcb271784856977e232ab6290bc88059f0728bfbe351300",
+      "actual_sha256": "407086b2ec25ca19cfcb271784856977e232ab6290bc88059f0728bfbe351300",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/ClauseAssembly.lean",
+      "recorded_sha256": "71d3ca1bc967e4aaeac3fad9d10b69b3f06d3794000ff36691059132ed33f8d8",
+      "actual_sha256": "71d3ca1bc967e4aaeac3fad9d10b69b3f06d3794000ff36691059132ed33f8d8",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/ClauseAssemblyCount.lean",
+      "recorded_sha256": "df5dc9a53628859bb54da9ac261862543d8dc35f1a8b2d73f5f21b8de50142e9",
+      "actual_sha256": "df5dc9a53628859bb54da9ac261862543d8dc35f1a8b2d73f5f21b8de50142e9",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/ClauseCount.lean",
+      "recorded_sha256": "fa44d42b2e2297daafdf866a89f9aab3899dac637897ddc5a150edcb838666c9",
+      "actual_sha256": "fa44d42b2e2297daafdf866a89f9aab3899dac637897ddc5a150edcb838666c9",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/CoverageBlocks.lean",
+      "recorded_sha256": "1bda8c016342cbbad2d25e05de98384e149bf96558d8f2b1ebd6b69f7ea6a5a8",
+      "actual_sha256": "1bda8c016342cbbad2d25e05de98384e149bf96558d8f2b1ebd6b69f7ea6a5a8",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/CoverageRestore.lean",
+      "recorded_sha256": "9b9e2445931346deb764a3930057a2d8d37741fe3c366e627f7fa8c53ee54a63",
+      "actual_sha256": "9b9e2445931346deb764a3930057a2d8d37741fe3c366e627f7fa8c53ee54a63",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/DifferenceSpace.lean",
+      "recorded_sha256": "30340b0b2e5d7e2ed58cdf63d5751871263f2b5382b41d264d01779e583f99bd",
+      "actual_sha256": "30340b0b2e5d7e2ed58cdf63d5751871263f2b5382b41d264d01779e583f99bd",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/DiscreteEntropy.lean",
+      "recorded_sha256": "d538fb966cc4d77ac447e529538ba816189c64ca31630b39d78ffce8de3ad1d7",
+      "actual_sha256": "d538fb966cc4d77ac447e529538ba816189c64ca31630b39d78ffce8de3ad1d7",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/DiscreteJointLaw.lean",
+      "recorded_sha256": "c9275b97465318b6d96d9c6a7684b94df7c5434719752fd536441a619b7d3b49",
+      "actual_sha256": "c9275b97465318b6d96d9c6a7684b94df7c5434719752fd536441a619b7d3b49",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/EntropyMap.lean",
+      "recorded_sha256": "c00d63c8c42e78d36293a0b75df204b021863411ee81d130cd12463214a55b9f",
+      "actual_sha256": "c00d63c8c42e78d36293a0b75df204b021863411ee81d130cd12463214a55b9f",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/ExactLocalRepresentation.lean",
+      "recorded_sha256": "056db76423372634df6aa74c8fff7b50fb7742af03aed93df3968db193e9146d",
+      "actual_sha256": "056db76423372634df6aa74c8fff7b50fb7742af03aed93df3968db193e9146d",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/FormalTable.lean",
+      "recorded_sha256": "adf4f6fe95927d0a1066342d8c263e9e01c062b69df4796a33ae8375f0ce31a0",
+      "actual_sha256": "adf4f6fe95927d0a1066342d8c263e9e01c062b69df4796a33ae8375f0ce31a0",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/GroupModel.lean",
+      "recorded_sha256": "7d1db962d1a006ee257467132e0ffc285312998a5fe765c253fbaffe8f766409",
+      "actual_sha256": "7d1db962d1a006ee257467132e0ffc285312998a5fe765c253fbaffe8f766409",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/InformationInequalities.lean",
+      "recorded_sha256": "2597fe80f90fe792ce3602ee9b82284752914c12f3da0d7a753842b4acc6077d",
+      "actual_sha256": "2597fe80f90fe792ce3602ee9b82284752914c12f3da0d7a753842b4acc6077d",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/Interpolation.lean",
+      "recorded_sha256": "f0ace6ebea34da956f8bed6ce84ca61c663a860ca656fdcab682f624a1cdc97f",
+      "actual_sha256": "f0ace6ebea34da956f8bed6ce84ca61c663a860ca656fdcab682f624a1cdc97f",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/LinearObservation.lean",
+      "recorded_sha256": "24967192c005536e8f4a993c9466e1912539a23cd2253c382c6224a63aed9c3b",
+      "actual_sha256": "24967192c005536e8f4a993c9466e1912539a23cd2253c382c6224a63aed9c3b",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/LinearRank.lean",
+      "recorded_sha256": "24465f3e21ad8271274940408c6053b4e1bb012ae6f0053443ead42d79b25c14",
+      "actual_sha256": "24465f3e21ad8271274940408c6053b4e1bb012ae6f0053443ead42d79b25c14",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/LocalContract.lean",
+      "recorded_sha256": "fdf28750809e336bd7180d202b4557be3bb016b6538bfbe2baeaf75449f48ab8",
+      "actual_sha256": "fdf28750809e336bd7180d202b4557be3bb016b6538bfbe2baeaf75449f48ab8",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/LocalEntropy.lean",
+      "recorded_sha256": "f6b8efd635e10d547f90409fc40c5da12740f0f166c4353af3b2eee8e8d9b8ce",
+      "actual_sha256": "f6b8efd635e10d547f90409fc40c5da12740f0f166c4353af3b2eee8e8d9b8ce",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/LocalRepresentation.lean",
+      "recorded_sha256": "2d8508cecb6ae5c785583cbf985b57c6f0e650c213562127632046271c101cdb",
+      "actual_sha256": "2d8508cecb6ae5c785583cbf985b57c6f0e650c213562127632046271c101cdb",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/OneClause.lean",
+      "recorded_sha256": "f1d2bd7a931839c945e31debf2604466a83497dc81a6308ffce6548b280d24dc",
+      "actual_sha256": "f1d2bd7a931839c945e31debf2604466a83497dc81a6308ffce6548b280d24dc",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/OneClauseExact.lean",
+      "recorded_sha256": "8527403d32cb148f39866fd62b20ef5d7fb6db3a4e2c63e765d6cd62bcb0c199",
+      "actual_sha256": "8527403d32cb148f39866fd62b20ef5d7fb6db3a4e2c63e765d6cd62bcb0c199",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/PairCodegree.lean",
+      "recorded_sha256": "f23d0e929e9d202f8431d729ef1908848ac236a2bd5b18c00957d1c4a5a4a531",
+      "actual_sha256": "f23d0e929e9d202f8431d729ef1908848ac236a2bd5b18c00957d1c4a5a4a531",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/PairCoverage.lean",
+      "recorded_sha256": "b5b14e1b2975cad84dc656474f48f63ebfb3486d302ee033d39cff429c383db2",
+      "actual_sha256": "b5b14e1b2975cad84dc656474f48f63ebfb3486d302ee033d39cff429c383db2",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/PolynomialEvaluation.lean",
+      "recorded_sha256": "49cf8c7a7e0c8620d01ee8840fde4e31f74ca6f5e324c213ee57dfee3b0c7122",
+      "actual_sha256": "49cf8c7a7e0c8620d01ee8840fde4e31f74ca6f5e324c213ee57dfee3b0c7122",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/RankEntropy.lean",
+      "recorded_sha256": "0d5fea5472ebe6cbe3f39f85bed52ea60e01711d8dfe68d22161502261f50598",
+      "actual_sha256": "0d5fea5472ebe6cbe3f39f85bed52ea60e01711d8dfe68d22161502261f50598",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/RelaxationCeiling.lean",
+      "recorded_sha256": "0f56a059705608d6665ef290885460e155ad71952936ad7a63acdaa9669e90c4",
+      "actual_sha256": "0f56a059705608d6665ef290885460e155ad71952936ad7a63acdaa9669e90c4",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/SecretRank.lean",
+      "recorded_sha256": "e8ecc1abe9730c5e124b6cf5c25c19057c225f03ac3df13fd349a9d1bbbe72e1",
+      "actual_sha256": "e8ecc1abe9730c5e124b6cf5c25c19057c225f03ac3df13fd349a9d1bbbe72e1",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/TypeInterface.lean",
+      "recorded_sha256": "24153ea189a38cc80f7d5d4c8b1c1521ad1ce156ff570b221393afde1276c8ce",
+      "actual_sha256": "24153ea189a38cc80f7d5d4c8b1c1521ad1ce156ff570b221393afde1276c8ce",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/TypeModel.lean",
+      "recorded_sha256": "985820786e87dc565ba4e0317b9516f56afeeadc06b8edd5a955519722f76d72",
+      "actual_sha256": "985820786e87dc565ba4e0317b9516f56afeeadc06b8edd5a955519722f76d72",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/TypeModelExact.lean",
+      "recorded_sha256": "d84d652a5a6166a7aa22184b52788eff677ec6f13f92820082aac5b1125f72d4",
+      "actual_sha256": "d84d652a5a6166a7aa22184b52788eff677ec6f13f92820082aac5b1125f72d4",
+      "matches": true
+    },
+    {
+      "path": "BoundedArity/UniformEntropy.lean",
+      "recorded_sha256": "de775044476a8011edc10a7dec6dd81a448977b6e742d2410e7f1a2ab2ac76a4",
+      "actual_sha256": "de775044476a8011edc10a7dec6dd81a448977b6e742d2410e7f1a2ab2ac76a4",
+      "matches": true
+    },
+    {
+      "path": "lean-toolchain",
+      "recorded_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "actual_sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "matches": true
+    },
+    {
+      "path": "lakefile.toml",
+      "recorded_sha256": "da652f10d617e170850916e77f3cefb268a74d7cfc4be768fcd2b93d6395a799",
+      "actual_sha256": "da652f10d617e170850916e77f3cefb268a74d7cfc4be768fcd2b93d6395a799",
+      "matches": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "recorded_sha256": "939332fcae8808be9e3261fa7ce2d3a85193a46b85a03dbdadc1f0d026a9b2ae",
+      "actual_sha256": "939332fcae8808be9e3261fa7ce2d3a85193a46b85a03dbdadc1f0d026a9b2ae",
+      "matches": true
+    },
+    {
+      "path": "scripts/verify.sh",
+      "recorded_sha256": "ee68e24ff597b951f80b6b77b360023e05052bf8878b5836a5589c2cb62e8f5f",
+      "actual_sha256": "ee68e24ff597b951f80b6b77b360023e05052bf8878b5836a5589c2cb62e8f5f",
+      "matches": true
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "recorded_sha256": "4d4fe7861fb52044978d26807d64d4bfade615f52af2cc88f7c911a5aebbaaff",
+      "actual_sha256": "4d4fe7861fb52044978d26807d64d4bfade615f52af2cc88f7c911a5aebbaaff",
+      "matches": true
+    }
+  ],
+  "dependency_checks": [
+    {
+      "package": "plausible",
+      "recorded_revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "actual_revision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "matches": true
+    },
+    {
+      "package": "LeanSearchClient",
+      "recorded_revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "actual_revision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "matches": true
+    },
+    {
+      "package": "importGraph",
+      "recorded_revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "actual_revision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "matches": true
+    },
+    {
+      "package": "proofwidgets",
+      "recorded_revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "actual_revision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "matches": true
+    },
+    {
+      "package": "aesop",
+      "recorded_revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "actual_revision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "matches": true
+    },
+    {
+      "package": "Qq",
+      "recorded_revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "actual_revision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "matches": true
+    },
+    {
+      "package": "batteries",
+      "recorded_revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "actual_revision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "matches": true
+    },
+    {
+      "package": "Cli",
+      "recorded_revision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "actual_revision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "matches": true
+    },
+    {
+      "package": "mathlib",
+      "recorded_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "actual_revision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "matches": true
+    }
+  ],
+  "all_dependency_pins_match": true,
+  "rechecked_after_success_at_utc": "2026-12-07T09:41:06.991882+00:00"
+}

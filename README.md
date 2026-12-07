@@ -1,117 +1,132 @@
 # A linear barrier for bounded-arity information inequalities
 
 Lean 4 formalization developed by Christopher Williamson with substantial
-ChatGPT assistance. This is a **private review snapshot**, prepared for
-checking and mathematical discussion. It is self-contained as a formal
-project; an expository paper is not needed to run the checks.
+ChatGPT assistance.
+
+**[Start here: definitions and results](docs/REVIEW_GUIDE.md).**
+This self-contained mathematical guide explains the objects, hypotheses,
+quantifiers and proved conclusions without requiring Lean knowledge.
+Source links and proof orientation are available when you want more detail.
 
 ## The result
 
-For every proper monotone access structure on a finite set of $N$ participants
-and every integer $r\ge2$, put
+For every proper monotone access structure on $N$ participants and every
+integer $r\ge2$, put
 
-$$c_r=\binom{r-2}{\lfloor(r-2)/2\rfloor}.$$
+```math
+c_r=\binom{r-2}{\lfloor(r-2)/2\rfloor}.
+```
 
-There is **one fixed normalized formal entropy table** that satisfies:
+There is **one fixed normalized formal entropy table** satisfying all Shannon
+and access constraints, every valid homogeneous information inequality on at
+most $r$ groups, and all the corresponding rank inequalities over every
+prescribed field. Every physical singleton has exactly the value
 
-- all whole-table polymatroid (Shannon) conditions;
-- every privacy and reconstruction equality, with secret value one;
-- every valid homogeneous information inequality on at most $r$ grouped
-  variables, applied to every choice of groups;
-- all the corresponding homogeneous linear-rank inequalities over every
-  prescribed field, on that same table.
+```math
+1+c_r(N-1).
+```
 
-Every physical singleton of the table, and hence its maximum-share objective,
-has the exact value
+Consequently both the information relaxation and its rank-strengthened
+version have infimum at most this value. For $r=6$, the ceiling is **$6N-5$**.
 
-$$1+c_r(N-1).$$
+Arity counts groups: groups may be arbitrarily large, overlapping, repeated,
+empty or secret-containing. Information validity is defined for countable
+alphabets with finite full-joint entropy. The same table works before all
+fields, inequalities and groupings are chosen.
 
-Consequently the information relaxation, and its strengthening by all
-prescribed-field rank constraints, have optimum **at most** this value. For
-$r=6$, the bound is **$6N-5$**.
+This is a limitation on the specified lower-bound method. The local models
+for different groupings may differ; a global secret-sharing scheme with
+these share sizes is not constructed.
 
-### What this says about lower-bound methods
+## Find the mathematics
 
-A lower bound certified by these constraints must hold for every feasible
-table. The displayed feasible table therefore limits the lower bound that
-these constraints can certify. For any **fixed** $r$, this ceiling is linear
-in $N$, even if every valid inequality of that arity is available and they
-are used together. The coefficient depends on $r$.
+| Question | Where to read |
+| --- | --- |
+| What are the definitions, normalization and allowed inequalities? | [Definitions](docs/REVIEW_GUIDE.md#definitions) |
+| Exactly which principal results are proved? | [Results R1–R6](docs/REVIEW_GUIDE.md#result-catalogue) |
+| What is the explicit witness? | [The full table](docs/REVIEW_GUIDE.md#the-explicit-witness) |
+| Which choices are fixed, and which local models may vary? | [Quantifier order](docs/REVIEW_GUIDE.md#quantifier-order-and-local-models) |
+| What are the assumptions and verification records? | [Assumptions and verification](docs/REVIEW_GUIDE.md#assumptions-and-verification) |
+| What is outside the current formalisation? | [Scope](docs/REVIEW_GUIDE.md#scope-of-this-checkpoint) |
 
-This is a limitation of the specified relaxation. It does not construct a
-single secret-sharing scheme with these share sizes. The local models for
-different choices of groups may differ.
+All these links lead into the same guide. The proof files are the next level
+of detail, rather than a prerequisite for understanding the statements.
 
-### Exact scope
+## Verification and review status
 
-Arity counts **groups**, not participants. Each group is an arbitrary subset
-of the original share and secret indices. Groups may be empty, repeated,
-overlapping, arbitrarily large, or contain the secret. All $k\le r$ are
-included, even $k=0,1$.
+The original mathematical specification was approved by Christopher
+Williamson on **24 November 2026**. The source records distinguish that
+review from later assistant comparisons and machine verification.
+No independent external mathematical review is recorded.
 
-Information inequalities have arbitrary real coefficients and are homogeneous.
-Validity is defined for arbitrary countable alphabets with finite full-joint
-entropy. The constructed local witnesses have finite alphabets and realize
-the table exactly in bits. Every grouped projection is also exactly linearly
-representable in a common finite-dimensional space over **any field**, without
-a field-size or characteristic restriction.
+The foundation consolidation reorganizes the existing exposition and
+repository documentation. It introduces **no new result** and preserves
+the existing Lean proof sources, mathematical definitions and dependency
+pins. Its checks are recorded in
+[verification/foundation_2026_12_07/STATUS.md](verification/foundation_2026_12_07/STATUS.md).
 
-The explicit table depends only on the access structure and $r$, before any
-fields, inequalities, or groups are chosen. The core formal statements are
-`BoundedArity.barrier_checkpoint`, `barrier_exists_witness`,
-`relaxation_ceiling`, and `rank_relaxation_ceiling`. Their six-variable
-specializations end in `_six`.
+The [November release receipt](verification/RELEASE_CHECK.txt) and
+[review history](REVIEW_STATUS.json) remain available as dated records.
+[AI_ASSISTANCE.md](AI_ASSISTANCE.md) describes authorship, assistance and
+the scope of human review. Documentation changes do not themselves constitute
+a new mathematical approval.
 
-## Verify the repository
+### Reproduce the checks
 
-Install the [Lean 4 VS Code extension / Lean toolchain manager](https://lean-lang.org/install/)
-if needed. In a terminal at the repository root, run:
+With the [Lean toolchain manager](https://lean-lang.org/install/) installed,
+run these commands at the repository root:
 
 ```sh
 lake exe cache get
 bash scripts/verify.sh --fresh-build
 ```
 
-The first command retrieves compiled dependencies at the committed versions.
-The second rebuilds this project's sources with warnings treated as failures,
-prints the selected theorem statements and axioms, enforces an axiom allowlist
-for every declaration defined in the project's proof modules, and replays
-the compiled declarations and imports through Lean's kernel. It exits
-unsuccessfully if a required check fails.
-`--fresh-build` clears only this project's build output, retaining dependency
-caches. Logs are kept in `.verification/`.
+The first command retrieves compiled dependencies at their committed
+versions. The second rebuilds this project's sources with warnings treated
+as failures, prints the selected theorem statements and axiom dependencies,
+enforces an axiom allowlist for **every declaration defined in the proof
+modules**, and replays the compiled logical declarations and imports through
+Lean's kernel.
 
-The accepted axioms are exactly the allowlist
-`propext`, `Classical.choice`, and `Quot.sound`; each audited declaration may
-use a subset. The audit rejects proof placeholders and unexpected axioms in
-transitive dependencies. [AxiomAudit.lean](AxiomAudit.lean) also provides a
-readable report of 138 selected declarations; that printout alone is not the
-automated gate.
+The permitted foundational axioms are `propext`, `Classical.choice` and
+`Quot.sound`. The automated audit checks transitive dependencies and rejects
+proof placeholders and unexpected axioms. The readable
+[AxiomAudit.lean](AxiomAudit.lean) report is also run, but its printout alone
+is not the automatic gate.
 
-The included GitHub Actions workflow runs verification on pushes, pull
-requests, and manual requests. A workflow file is a recipe: the first actual
-GitHub run happens after the repository is uploaded. Check the run's result
-for the exact commit you are reviewing.
+`--fresh-build` clears this project's build output while retaining dependency
+caches. Logs are written to `.verification/`. The script exits unsuccessfully
+if any required stage fails.
 
 **Kernel replay uses the same Lean kernel implementation.** It starts from
-an empty checking environment and checks the stored proof objects and their
-imports again, without rerunning the tactics that produced them. It is an
-additional check of the stored proof/dependency chain, not a check by a
-separately implemented logic engine. See
-[Lean's validation guide](https://lean-lang.org/doc/reference/4.36.0/ValidatingProofs/).
+an empty checking environment and checks stored proof objects and their
+imports without rerunning the tactics. It is an additional check of the
+stored dependency chain, not a separately implemented logic checker.
+See [Lean's validation guide](https://lean-lang.org/doc/reference/4.36.0/ValidatingProofs/).
 
-The release's observed checks and limitations are recorded in
-[verification/RELEASE_CHECK.txt](verification/RELEASE_CHECK.txt). Earlier
-milestone logs are historical evidence for their original source versions.
+The [GitHub Actions workflow](.github/workflows/verify.yml) runs verification
+on pushes, pull requests and manual requests. Inspect the result for the
+exact commit you are reviewing; the presence of the workflow is not evidence
+that a particular run passed.
 
-### Inspect the meaning
+## Versions and maintenance
 
-Start with [Barrier.lean](BoundedArity/Barrier.lean) and
-[RelaxationCeiling.lean](BoundedArity/RelaxationCeiling.lean). The compact
-[review guide](docs/REVIEW_GUIDE.md) points to the definitions needed to assess
-the result, without requiring a reading of the intermediate proof method.
-A successful check establishes the formal propositions; a mathematical reader
-still checks that those propositions mean what is intended.
+- Package version: `0.8.1`.
+- Lean: `leanprover/lean4:v4.36.0`.
+- mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+- Other dependency revisions: [lake-manifest.json](lake-manifest.json).
+- License: [Apache License 2.0](LICENSE).
+- Citation metadata: [CITATION.cff](CITATION.cff); identify the commit used.
+
+The [repository workflow](docs/GITHUB_SETUP.md) explains cloning, verification
+and contributing to the existing public repository.
+
+The normal reading route is **README → definitions and results → optional
+proofs**. When adding a result, extend the same catalogue with its mathematical
+statement, all hypotheses, existing or new Lean declarations, and the
+verification evidence for the resulting revision. Record human review
+separately. Keep established definitions and declaration names stable where
+possible so results can reuse them.
 
 ## Relationship to earlier work
 
@@ -153,36 +168,3 @@ Useful discussion questions include what growing arity can achieve, which
 auxiliary-variable compatibility constraints go beyond this relaxation, and
 whether the coefficient $c_r$ can be improved. The ceiling still permits
 better constants and better bounds for particular access structures.
-
-## Formalized scope and provenance
-
-The main reviewed milestones T1–T8 are implemented. The separate
-common-conditioning extension with the same coefficient, later asymptotic
-and counting results, and arbitrary auxiliary-variable extension systems
-are outside this implementation. A separate bundled definition of a
-secret-sharing scheme and its general translation into the relaxation is
-also not part of this project's formal interface.
-
-[AI_ASSISTANCE.md](AI_ASSISTANCE.md) records the development assistance and
-human specification review. [REVIEW_STATUS.json](REVIEW_STATUS.json) and the
-historical logs preserve the review history. This snapshot has not received
-independent external mathematical review.
-
-## Versions and sharing
-
-- Project version: `0.8.1` (repository preparation of the verified `0.8.0`).
-- Lean: `leanprover/lean4:v4.36.0`.
-- mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
-- All dependency revisions are committed in `lake-manifest.json`.
-
-The final mathematical definitions and main theorem statements are preserved.
-Cleanup removes obsolete source-status comments and an unused typeclass
-parameter from one helper theorem; it adds reproducible verification and
-review documentation.
-
-For a small initial audience, use a private GitHub repository and invite
-reviewers with Read access. [GitHub setup directions](docs/GITHUB_SETUP.md)
-explain how to create an organization under your existing personal login and
-upload this repository. `CITATION.cff` identifies this review snapshot; its
-commit is the precise version to discuss. Public release, archival DOI,
-publication-stage licensing and the expository paper can be addressed later.
