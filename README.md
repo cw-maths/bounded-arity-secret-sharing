@@ -13,18 +13,18 @@ Source links and proof orientation are available when you want more detail.
 For every proper monotone access structure on $N$ participants and every
 integer $r\ge2$, put
 
-$$
+```math
 c_r=\binom{r-2}{\lfloor(r-2)/2\rfloor}.
-$$
+```
 
 There is **one fixed normalized formal entropy table** satisfying all Shannon
 and access constraints, every valid homogeneous information inequality on at
 most $r$ groups, and all the corresponding rank inequalities over every
 prescribed field. Every physical singleton has exactly the value
 
-$$
+```math
 1+c_r(N-1).
-$$
+```
 
 Consequently both the information relaxation and its rank-strengthened
 version have infimum at most this value. For $r=6$, the ceiling is **$6N-5$**.

@@ -34,11 +34,11 @@ the Lean definitions `relaxationValue` and `rankRelaxationValue`.
 Let $P$ be a finite participant set, $N=|P|$, and let $\Gamma$ be a proper
 monotone access structure on $P$. For every integer $r\ge2$, put
 
-$$
+```math
 c_r=\binom{r-2}{\lfloor(r-2)/2\rfloor},
 \qquad
 L_r(N)=1+c_r(N-1).
-$$
+```
 
 There is **one explicitly defined normalized formal entropy table**
 $F_{\Gamma,r}$ on the participant and secret indices such that:
@@ -55,12 +55,12 @@ $F_{\Gamma,r}$ on the participant and secret indices such that:
 The table is fixed before the field, inequalities or groups are chosen.
 Consequently,
 
-$$
+```math
 0\le\mathcal R_r(\Gamma)
 \le\mathcal R_{r,K}(\Gamma)
 \le L_r(N)
 \quad\text{for every field }K.
-$$
+```
 
 In particular, $c_6=6$, so both upper bounds are $6N-5$.
 
@@ -79,16 +79,16 @@ secret-sharing distribution realizing this table is not supplied.
 A coalition is a subset of a finite participant set $P$. An access structure
 $\Gamma\subseteq2^P$ is **proper and monotone** when
 
-$$
+```math
 \varnothing\notin\Gamma,\qquad P\in\Gamma,\qquad
 A\subseteq B,\ A\in\Gamma\ \Longrightarrow\ B\in\Gamma.
-$$
+```
 
 Coalitions in $\Gamma$ are authorized; the others are unauthorized or
 private. Properness implies $P\ne\varnothing$, since otherwise the empty and
 full coalitions coincide. In particular, $N\ge1$ throughout the main results.
 
-Adjoin a distinct secret index $d$ and write $E=P\cup\{d\}$. The secret index
+Adjoin a distinct secret index $d$ and write $`E=P\cup\{d\}`$. The secret index
 is not an additional participant counted in $N$.
 
 **Source:** [`AccessStructure`](../BoundedArity/Interpolation.lean#L28);
@@ -102,18 +102,18 @@ entropies.
 
 The whole-table polymatroid conditions are
 
-$$
+```math
 F(\varnothing)=0,
-$$
+```
 
-$$
+```math
 A\subseteq B\ \Longrightarrow\ F(A)\le F(B),
-$$
+```
 
-$$
+```math
 F(A\cup B)+F(A\cap B)\le F(A)+F(B)
 \qquad(A,B\subseteq E).
-$$
+```
 
 These constraints include sets containing the secret. Nonnegativity of every
 entry follows from normalization and monotonicity.
@@ -125,15 +125,15 @@ entry follows from normalization and monotonicity.
 
 The secret has normalized value one:
 
-$$
+```math
 F(\{d\})=1.
-$$
+```
 
 For every physical coalition $A\subseteq P$,
 
-$$
+```math
 F(A\cup\{d\})=F(A)+\mathbf1_{A\notin\Gamma}.
-$$
+```
 
 Thus adding the secret changes the value by zero for an authorized
 coalition and by one for an unauthorized coalition. In entropy notation
@@ -148,17 +148,17 @@ of a general theorem translating actual schemes into this interface.
 
 ### Joint laws and valid information inequalities
 
-For a finite label set $[k]=\{0,\ldots,k-1\}$, choose countable alphabets
+For a finite label set $`[k]=\{0,\ldots,k-1\}`$, choose countable alphabets
 $\mathcal A_j$ and **one joint probability law** for
 $(Y_j)_{j\in[k]}$. Require the entropy of the full tuple to be finite.
 Every marginal entropy is then finite, as proved in the project.
 
 Entropy is measured in bits:
 
-$$
+```math
 H(Y_I)=-\sum_y\Pr[Y_I=y]\log_2\Pr[Y_I=y],
 \qquad I\subseteq[k],
-$$
+```
 
 with the zero-probability contribution taken to be zero. Every entry comes
 from a marginal of the same law. The alphabets are quantified over, rather
@@ -167,9 +167,9 @@ than fixed once for all laws.
 A homogeneous information inequality has arbitrary real coefficients
 $(a_I)_{I\subseteq[k]}$ and the form
 
-$$
+```math
 \sum_{I\subseteq[k]} a_I H(Y_I)\ge0.
-$$
+```
 
 It is **valid**, for this repository, if it holds for every joint law just
 described. Homogeneity means there is no independent constant term; a
@@ -190,25 +190,25 @@ are included in that domain.
 Choose any $k$ groups $A_j\subseteq E$. Their projection of $F$ is the
 set function on label subsets
 
-$$
-F_A(I)=F\!\left(\bigcup_{j\in I} A_j\right),
+```math
+F_A(I)=F\left(\bigcup_{j\in I} A_j\right),
 \qquad I\subseteq[k].
-$$
+```
 
 A valid inequality with coefficients $a_I$ is applied to this projection
 by requiring
 
-$$
+```math
 \sum_{I\subseteq[k]}a_I F_A(I)\ge0.
-$$
+```
 
 **Arity counts groups.** It does not bound the number of participants in a
 group. Groups may overlap, repeat, be empty or contain the secret. Their union
 need not cover all participants. All $k\le r$ are tested, including $k=0,1$.
 
 For example, a two-group test may choose
-$A_0=\{p_1,p_2,d\}$ and $A_1=\{p_2,p_3\}$. Its joint entry is
-$F(\{p_1,p_2,p_3,d\})$; the shared index $p_2$ occurs once in the union.
+$`A_0=\{p_1,p_2,d\}`$ and $`A_1=\{p_2,p_3\}`$. Its joint entry is
+$`F(\{p_1,p_2,p_3,d\})`$; the shared index $p_2$ occurs once in the union.
 
 **Source:** [`groupProjection`](../BoundedArity/GroupModel.lean#L94);
 [`FeasibleAtArity`](../BoundedArity/Barrier.lean#L24).
@@ -220,17 +220,17 @@ padding and restriction facts for smaller arities.
 Fix a field $K$. A $K$-linear rank table on $[k]$ is obtained from subspaces
 $W_j$ of **one finite-dimensional ambient space** over $K$:
 
-$$
+```math
 g(I)=\dim_K\left(\sum_{j\in I}W_j\right)
 \qquad(I\subseteq[k]).
-$$
+```
 
 One collection of subspaces realizes all entries simultaneously. A
 homogeneous $K$-rank inequality is valid if
 
-$$
+```math
 \sum_{I\subseteq[k]} a_I g(I)\ge0
-$$
+```
 
 for every such rank table, again with arbitrary real coefficients. Rank
 constraints apply these inequalities to $F_A$ for every allowed grouping.
@@ -257,17 +257,17 @@ table as the information constraints.
 
 For any table $F$, its maximum physical singleton is
 
-$$
+```math
 M(F)=\max_{p\in P}F(\{p\}).
-$$
+```
 
 This is an attained maximum because $P$ is finite and nonempty. Define
 
-$$
+```math
 \mathcal R_r(\Gamma)=\inf_{F\in\mathcal F_r(\Gamma)}M(F),
 \qquad
 \mathcal R_{r,K}(\Gamma)=\inf_{F\in\mathcal F_{r,K}(\Gamma)}M(F).
-$$
+```
 
 For the stated range $r\ge2$, the project proves that both feasible sets are
 nonempty and their objective values are bounded below by zero. Thus these
@@ -288,36 +288,36 @@ the **relaxation infimum** are different assertions.
 The witness is specified on every subset of $E$ before any inequality is
 selected. For a physical coalition $U\subseteq P$, let
 
-$$
+```math
 q(U)=
 \left|\{e\subseteq P:\ |e|=2,\ e\cap U\ne\varnothing\}\right|.
-$$
+```
 
 Thus $q(U)$ counts unordered pairs of distinct participants that meet $U$.
 For a natural number $b$, set
 
-$$
+```math
 h_b(U)=|U|+bq(U),
-$$
+```
 
 and define the full table by
 
-$$
+```math
 F_b(X)=h_b(X\cap P)+
 \mathbf1_{d\in X}\mathbf1_{X\cap P\notin\Gamma},
 \qquad X\subseteq E.
-$$
+```
 
 The coefficient in the main result is $b=c_r$. We write
 $F_{\Gamma,r}=F_{c_r}$.
 
-For a singleton $\{p\}$, exactly $N-1$ pairs meet it, so the source proves
+For a singleton $`\{p\}`$, exactly $N-1$ pairs meet it, so the source proves
 
-$$
+```math
 F_b(\{p\})=1+b(N-1).
-$$
+```
 
-It also proves $F_b(\varnothing)=0$, $F_b(\{d\})=1$ and the access equations.
+It also proves $F_b(\varnothing)=0$, $`F_b(\{d\})=1`$ and the access equations.
 For $b\ge1$, it proves the whole-table polymatroid conditions.
 The stronger bounded-arity local representation results use $b=c_r$ and
 $r\ge2$.
@@ -348,10 +348,10 @@ For every such $\Gamma,r$, the explicit $F_{\Gamma,r}$ belongs to
 $\mathcal F_r(\Gamma)$ and to $\mathcal F_{r,K}(\Gamma)$ for every field $K$,
 with
 
-$$
+```math
 F_{\Gamma,r}(\{p\})=L_r(N)\quad(p\in P),
 \qquad M(F_{\Gamma,r})=L_r(N).
-$$
+```
 
 The existential form chooses the table before all the fields and tests.
 
@@ -360,9 +360,9 @@ The existential form chooses the table before all the fields and tests.
 
 ### R2. Information-relaxation ceiling
 
-$$
+```math
 \mathcal R_r(\Gamma)\le1+c_r(N-1).
-$$
+```
 
 For fixed $r$, the bound is linear in $N$. Its coefficient depends on $r$;
 there is no claim of a uniform constant coefficient as $r$ grows.
@@ -373,11 +373,11 @@ there is no claim of a uniform constant coefficient as $r$ grows.
 
 For every field $K$,
 
-$$
+```math
 0\le\mathcal R_r(\Gamma)
 \le\mathcal R_{r,K}(\Gamma)
 \le1+c_r(N-1).
-$$
+```
 
 The rank result adds constraints to the information relaxation.
 It uses the same explicit table as R1.
@@ -391,12 +391,11 @@ It uses the same explicit table as R1.
 For every $k\le r$, every grouping $A_j\subseteq E$, and every field $K$,
 there are a finite-dimensional $K$-space and subspaces $W_j$ such that
 
-$$
-F_{\Gamma,r}\!\left(\bigcup_{j\in I}A_j\right)
-=
-\dim_K\left(\sum_{j\in I}W_j\right)
+```math
+F_{\Gamma,r}\left(\bigcup_{j\in I}A_j\right)
+=\dim_K\left(\sum_{j\in I}W_j\right)
 \quad\text{for every }I\subseteq[k].
-$$
+```
 
 These are exact ranks, with no scale factor or field-size restriction.
 One representation works for all $I$ in the chosen test.
@@ -408,11 +407,11 @@ One representation works for all $I$ in the chosen test.
 For every $k\le r$ and grouping $A_j\subseteq E$, there is one
 finite-valued joint law $(Y_j)_{j\in[k]}$ such that
 
-$$
-F_{\Gamma,r}\!\left(\bigcup_{j\in I}A_j\right)
+```math
+F_{\Gamma,r}\left(\bigcup_{j\in I}A_j\right)
 =H(Y_I)
 \quad\text{for every }I\subseteq[k],
-$$
+```
 
 with entropy in bits. The construction uses the binary-field instance of
 the local rank representation.
@@ -424,11 +423,11 @@ the local rank representation.
 For every proper monotone access structure on $N$ participants, and every
 field $K$,
 
-$$
+```math
 \mathcal R_6(\Gamma)\le6N-5,
 \qquad
 \mathcal R_{6,K}(\Gamma)\le6N-5.
-$$
+```
 
 **Declarations:** [`relaxation_ceiling_six`,
 `rank_relaxation_ceiling_six` and `six_arity_bound_eq`](../BoundedArity/RelaxationCeiling.lean#L182);
@@ -451,7 +450,7 @@ These existing assertions justify the interpretation of the results.
 
 The witness theorem has the following order:
 
-$$
+```math
 \forall\Gamma\ \forall r\ge2\ \exists F\
 \bigl[
 F\in\mathcal F_r(\Gamma)
@@ -460,20 +459,20 @@ F\in\mathcal F_r(\Gamma)
 \ \land\
 \forall p\in P,\ F(\{p\})=L_r(N)
 \bigr].
-$$
+```
 
 Each feasibility predicate already quantifies over all allowed inequalities
 and groups. The table cannot change when a test is selected.
 
 For a local rank realization, the order is
 
-$$
+```math
 \forall K\ \forall k\le r\ \forall(A_j)_{j\in[k]}\
 \exists\text{ one representation }(W_j)_{j\in[k]}\
 \forall I\subseteq[k],\quad
-F_{\Gamma,r}\!\left(\bigcup_{j\in I}A_j\right)
-=\dim_K\!\left(\sum_{j\in I}W_j\right).
-$$
+F_{\Gamma,r}\left(\bigcup_{j\in I}A_j\right)
+=\dim_K\left(\sum_{j\in I}W_j\right).
+```
 
 The entropy version likewise provides one common joint law for every entry
 of a chosen grouping. A different grouping may have a different model.
