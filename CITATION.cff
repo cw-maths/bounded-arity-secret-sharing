@@ -1,10 +1,12 @@
 cff-version: 1.2.0
 message: >-
-  For discussion of this private review snapshot, identify its Git commit and
-  version. Public citation metadata will be finalized at wider release.
+  If you use this formalization, please cite the repository using this
+  metadata and identify the exact Git commit you used.
 type: software
 title: A Linear Barrier for Bounded-Arity Information Inequalities in Secret Sharing
 version: 0.8.1
+repository-code: https://github.com/cw-maths/bounded-arity-secret-sharing
+license: Apache-2.0
 authors:
   - family-names: Williamson
     given-names: Christopher

@@ -1,0 +1,6 @@
+✔ [2/8] Built AxiomAudit (1.8s)
+✔ [4/8] Built AxiomAudit:c.o (500ms)
+✔ [5/8] Built Main (842ms)
+✔ [7/8] Built Main:c.o (237ms)
+✔ [8/8] Built «axiom-audit»:exe (1.3s)
+Build completed successfully (8 jobs).
