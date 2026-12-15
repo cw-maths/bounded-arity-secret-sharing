@@ -69,6 +69,14 @@ Some ingredients have proofs with their own explicit hypotheses.
 - [Packing](../UniversalClique/Packing.lean), [Jensen](../UniversalClique/Jensen.lean) and [Relabel](../UniversalClique/Relabel.lean) show how a quadratic budget for a cubic packing forces measurability, given the budget and appropriate symmetries. [Anchor](../UniversalClique/Anchor.lean) and [ProductTests](../UniversalClique/ProductTests.lean) give related implications under explicit swap and moment conditions.
 - [RelativeEntropy](../UniversalClique/RelativeEntropy.lean), [Comparison](../UniversalClique/Comparison.lean), [Pinsker](../UniversalClique/Pinsker.lean), [Clipping](../UniversalClique/Clipping.lean) and [ClippingLoss](../UniversalClique/ClippingLoss.lean) handle finite weighted estimates with natural logarithms. [Overlap](../UniversalClique/Overlap.lean) and [ArmEnergy](../UniversalClique/ArmEnergy.lean) handle parts of the comparison of the two secret values.
 
+In Section 1, Step 4, `ArmEnergy.centered_arm_energy` proves the finite single-site estimate. Fix the histories and a site, and let $F$ be the product of the two clipped weights. If $F^2\le K^4$ and the arms are pairwise independent given the vertex $V$, then
+
+```math
+\sum_j \mathbb E\big[(\mathbb E[F\mid V,A_j]-\mathbb E[F\mid V])^2\big]\le K^4.
+```
+
+The proof takes conditional means specified by integration against tests. It derives orthogonality by replacing one arm's centered function with a function of the vertex, then using that the other centered function integrates to zero against every vertex test. Applying this result still requires constructing the merged law and checking its conditional independence.
+
 **Still needed.** Build the limiting experiment from arbitrary bounded-cost setups, justify its symmetries, conditioning, information budgets and transfer of privacy and recovery. Prove the full two-branch contradiction, including approximation and the upper bound for disjoint merges. The individual analytic lemmas have yet to be connected to the setup. These are substantive mathematical steps.
 
 ## Reproduce the checks

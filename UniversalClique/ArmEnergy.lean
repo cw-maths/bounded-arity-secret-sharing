@@ -9,9 +9,9 @@ public import Mathlib.Tactic.Ring
 /-!
 # Bounding the effect of a shared arm
 
-Finite algebra behind the pair estimate of Section 1, Step 4. The
-orthogonality and projection identities are hypotheses here. Deriving them
-from conditional independence of the arms is a separate obligation.
+Finite algebra behind the pair estimate of Section 1, Step 4. The final
+theorem derives the orthogonality and projection identities from finite
+conditional means and pairwise conditional independence.
 -/
 
 @[expose] public section
@@ -103,4 +103,54 @@ theorem distinct_pair_sum [DecidableEq I] (c : I → ℝ) (pair e : I → I → 
     ← Finset.sum_mul, hswap, hd] at hs
   nlinarith only [hs, hsum]
 
+/-- Finite conditional expectation specified by its integrals against
+all tests of the observation. No division on null fibres is needed. -/
+def IsMean {Y : Type*} (p F : X → ℝ) (obs : X → Y) (m : Y → ℝ) : Prop :=
+  ∀ g : Y → ℝ, (∑ x, p x * (F x * g (obs x))) =
+    ∑ x, p x * (m (obs x) * g (obs x))
+
+/-- Given the vertex, observing a different arm does not change the
+conditional mean of any test of arm j. This is the test-function form
+of pairwise conditional independence. -/
+def IndependentArms {V A : Type*} (p : X → ℝ) (v : X → V) (a : I → X → A) : Prop :=
+  ∀ i j, i ≠ j → ∀ h : V × A → ℝ, ∃ m : V → ℝ,
+    ∀ g : V × A → ℝ,
+      (∑ x, p x * (h (v x, a j x) * g (v x, a i x))) =
+        ∑ x, p x * (m (v x) * g (v x, a i x))
+
+/-- Section 1, Step 4. Apply this to the merged singleton law and the
+product of the two clipped weights. Only pairwise independence is used. -/
+theorem centered_arm_energy {V A : Type*} (p F : X → ℝ) (v : X → V)
+    (a : I → X → A) (μ : V → ℝ) (q : I → V × A → ℝ)
+    (hp : ∀ x, 0 ≤ p x) (h1 : ∑ x, p x = 1)
+    (hind : IndependentArms p v a) (hv : IsMean p F v μ)
+    (hq : ∀ i, IsMean p F (fun x => (v x, a i x)) (q i))
+    (K : ℝ) (hK : ∀ x, F x ^ 2 ≤ K ^ 4) :
+    (∑ i, ∑ x, p x * (q i (v x, a i x) - μ (v x)) ^ 2) ≤ K ^ 4 := by
+  let d := fun i (y : V × A) => q i y - μ y.1
+  let b := fun i x => d i (v x, a i x)
+  have center (i : I) (m : V → ℝ) :
+      (∑ x, p x * (b i x * m (v x))) = 0 := by
+    have h := (hq i (fun y => m y.1)).symm.trans (hv m)
+    simp only [b, d, sub_mul, mul_sub, Finset.sum_sub_distrib]
+    exact sub_eq_zero.mpr h
+  have orth (i j : I) (hne : i ≠ j) :
+      (∑ x, p x * (b i x * b j x)) = 0 := by
+    obtain ⟨m, hm⟩ := hind j i (Ne.symm hne) (d i)
+    refine (hm (d j)).trans ?_
+    simpa only [b, mul_comm] using center j m
+  have proj (i : I) :
+      (∑ x, p x * (F x * b i x)) = ∑ x, p x * b i x ^ 2 := by
+    refine (hq i (d i)).trans ?_
+    rw [← sub_eq_zero, ← Finset.sum_sub_distrib]
+    refine Eq.trans ?_ (center i μ)
+    apply Finset.sum_congr rfl
+    intro x _
+    simp only [b, d]
+    ring
+  refine (bessel p F b hp orth proj).trans ?_
+  calc
+    _ ≤ ∑ x, p x * K ^ 4 := Finset.sum_le_sum fun x _ =>
+      mul_le_mul_of_nonneg_left (hK x) (hp x)
+    _ = K ^ 4 := by rw [← Finset.sum_mul, h1, one_mul]
 end UniversalClique.ArmEnergy

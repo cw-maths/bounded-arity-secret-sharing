@@ -43,6 +43,8 @@ open UniversalClique
 #print axioms RelativeEntropy.pinsker
 #print axioms Overlap.privacy_mean_merged
 #print axioms ArmEnergy.bessel
+#check ArmEnergy.centered_arm_energy
+#print axioms ArmEnergy.centered_arm_energy
 #print axioms Packing.exists_cubic_packing
 #print axioms Jensen.measurable_of_relabelled_budget
 #print axioms Anchor.integral_prod_eq_one
