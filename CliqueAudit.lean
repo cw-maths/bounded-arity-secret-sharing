@@ -82,6 +82,34 @@ open UniversalClique
 #check Merge.eventual_exclusion
 #print axioms Merge.eventual_exclusion
 
+-- From the local vertex and edge laws to the common experiment.
+#print axioms Disjoint.PoolKernels.core
+#print axioms Disjoint.External.bank
+#print axioms Disjoint.Plan.merged_site
+#print axioms Disjoint.Plan.valid
+#print axioms Disjoint.Plan.comparison₀
+#print axioms Disjoint.Plan.comparison₁
+#print axioms OrderedPacking.pair_kl
+#print axioms Disjoint.External.columnLaw_of_product
+#print axioms Disjoint.External.mean_pairCost_le
+#print axioms Disjoint.External.cost_le
+#print axioms PairLaw.Coupling.vertices
+#print axioms PairLaw.Coupling.fillings
+#print axioms ExtraLabels.screens
+#print axioms Disjoint.BranchTest.Valid.increments
+#print axioms Disjoint.BranchTest.Budget.error_le
+#print axioms Disjoint.Plan.test₀_error
+#print axioms Disjoint.Plan.test₁_error
+#print axioms PartitionSampling.Template.sample_pair
+#print axioms PartitionSampling.Template.sample_history
+#print axioms PartitionSampling.Template.sample_increments
+#print axioms PartitionSampling.mixed_sites
+#print Disjoint.Possible
+#check Disjoint.Sources.Bounds.feasible
+#print axioms Disjoint.Sources.Bounds.feasible
+#check Disjoint.eventual_exclusion
+#print axioms Disjoint.eventual_exclusion
+
 -- Projected edges in the limiting array, conditional on the stated swaps.
 #print axioms ProjectedEdge.freshCopy_of_swaps
 #print axioms ProjectedEdge.projected_edge_zero

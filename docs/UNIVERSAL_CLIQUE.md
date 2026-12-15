@@ -4,7 +4,7 @@
 
 The main unconditional statement about physical shares is [`common_setup_from_physical`](../UniversalClique/PhysicalReduction.lean). For all sufficiently large $k$ and every nonnegative integer $c$, any perfect deal of a fair bit on this block with total share entropy at most $cN_k^2$ yields **one** setup on $k$ keys. It implements every requested clique and satisfies both information bounds simultaneously at price $900c$. The keys may be correlated. No such setup is assumed to be present as a separate object inside the scheme.
 
-Lean also rules out a [finite experiment with two histories](MERGED_HISTORIES.md) under explicit information and error bounds. The construction of this experiment from a setup is still open.
+Lean now [constructs and rules out the finite experiment](MERGED_HISTORIES.md) from two separate histories satisfying explicit local probability, privacy, information and error conditions. Deriving those conditions from a bounded-cost setup remains open.
 
 The two end results currently have these signatures.
 
@@ -73,9 +73,9 @@ Some ingredients have proofs with their own explicit hypotheses.
 
 ### A finite contradiction inside the proposed proof
 
-[Merge.eventual_exclusion](../UniversalClique/FiniteExclusion.lean) proves that for every fixed information budget, all sufficiently large experiments satisfying the specified history, projection and comparison conditions are impossible. The [short mathematical guide](MERGED_HISTORIES.md) gives the quantifiers, explains which hypotheses refer to the same experiment and lists the steps still needed to apply it.
+[Disjoint.eventual_exclusion](../UniversalClique/LocalExclusion.lean) starts with local vertex and edge laws, two separate histories and a common decoder. Under the information and privacy bounds in the [mathematical guide](MERGED_HISTORIES.md), the two ordinary decoder errors cannot both be small for a large tested pool. Lean constructs the merged law, projects the clipped weights, and bounds the cost of discarding either history. It then applies [Merge.eventual_exclusion](../UniversalClique/FiniteExclusion.lean).
 
-**Still needed.** Construct those merged experiments from the independent vertices and edge kernels of Lemma 1. Justify approximation for general observation spaces. Build the limiting experiment from bounded-cost setups and verify the transfer of privacy, reconstruction and information costs. The [projected-edge argument](../UniversalClique/ProjectedEdge.lean) now includes both Cauchy–Schwarz steps in (11) under explicit symmetry and measurability hypotheses.
+**Still needed.** Derive the local conditional laws and their numerical bounds together from the global reference and branch laws of Lemma 1. Justify approximation for general observation spaces. Build the limiting experiment from bounded-cost setups and verify the transfer of privacy, reconstruction and information costs. The [projected-edge argument](../UniversalClique/ProjectedEdge.lean) now includes both Cauchy–Schwarz steps in (11) under explicit symmetry and measurability hypotheses.
 
 ## Reproduce the checks
 

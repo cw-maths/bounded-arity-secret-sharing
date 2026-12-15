@@ -2,7 +2,26 @@
 
 [Back to the one-bit review guide](UNIVERSAL_CLIQUE.md)
 
-**Proved in Lean.** For any fixed information budget, a sufficiently large finite experiment cannot meet all the conditions below. This is the contradiction at the end of Section 1, Step 4 of the manuscript. The remaining application must **construct** such an experiment from the original reference law and its two changes of measure. The lower bound for secret sharing still depends on that construction and the transfer from universal clique setups.
+**Proved in Lean.** For fixed information budget, two separate histories satisfying the local conditions below cannot both give small decoder error on a sufficiently large tested pool. The proof builds the merged experiment. The main open step within finite Lemma 1 is to obtain these local inputs together from the original global laws. The superlinear lower bound for secret sharing remains conditional on `CliqueObstruction`.
+
+## What the new theorem assumes
+
+Read [Disjoint.eventual_exclusion, Possible and Sources.Bounds](../UniversalClique/LocalExclusion.lean) together. For every $C\ge 0$ there are $\varepsilon>0$, $R_0>0$ and $M$ such that for **every** tested pool size $n\ge M$ and **every** $R_0\le R<2R_0$, the following finite data cannot exist. All logarithms in the information estimates are natural.
+
+| Input | What to check |
+| --- | --- |
+| Common reference | A shared outer choice, independent vertex draws and local edge laws. The two arm marginals of an edge given both vertices depend only on their own vertices. The arms of a single site are drawn independently given its vertex. See [PoolKernels](../UniversalClique/PoolKernels.lean) and [External](../UniversalClique/External.lean). |
+| Two histories | Each history has a summary and a column of observed arms for every tested site. Its law is dominated by a reference law with [conditionally independent columns](../UniversalClique/IndependentColumns.lean) given the summary. Each history has mean KL divergence at most $4CR$ from its reference. |
+| Two branch laws | Given one history and a tested pair, the branch supplies a joint law dominated by the labelled reference. Its endpoint marginals agree with the one-site laws for every partner. The reference draws the extra labels to the history independently given the two observed sites, each using only its own site. See [LabelledTest](../UniversalClique/LabelledTest.lean). |
+| Privacy | Average out each history under its own branch law. The mean total variation distance between the resulting singleton laws is at most $1/4$, averaged over the outer choice and the tested site. |
+| Error and information | The same Boolean decoder has ordinary error at most $\varepsilon$ for each branch. It sees the tested pair record and outer choice, with no history values or private labels. In each branch the mean one-site KL is at most $4C$, the mean cost for each directed arm is at most $4C/(n-R)$, and the mean pair comparison KL is at most $8C/R+8C/(n-R)$. See [BranchTest.Budget](../UniversalClique/BranchBudget.lean). |
+
+### How the proof constructs a single experiment
+
+1. [Draw the shared edge](../UniversalClique/CorePair.lean) and the two sites' other internal arms. The sampling record includes unused draws for the overwritten arm coordinates. An application can ignore them. [Attach two groups of outside arms](../UniversalClique/DisjointBanks.lean), each updated from the history facing that group. Lean proves the one-site marginals and conditional filling identities of the resulting pair.
+2. [Remove each site's private labels](../UniversalClique/ExtraLabels.lean) by conditional averaging. The failure event can still read the shared pair label. [BranchTest.Budget.error_le](../UniversalClique/BranchBudget.lean) proves the weighted error estimate from ordinary error and information costs. The same site weight works for every partner.
+3. [Discard each history in turn](../UniversalClique/BankTrials.lean). Averaging the updates under the product reference restores the original arms. [Packing ordered pairs](../UniversalClique/OrderedPacking.lean) bounds the expected two-column divergence by $2D_{\mathrm{hist}}/(n-1)$, where $D_{\mathrm{hist}}$ is that history's mean divergence. This works for odd $n$ as well. Since $D_{\mathrm{hist}}\le 4CR$, the [column estimate](../UniversalClique/ColumnBudget.lean) is at most $8CR/(n-R)$.
+4. [Sources.Bounds.feasible](../UniversalClique/LocalExclusion.lean) supplies every condition of the earlier merged-experiment theorem below. It sets the analytic size parameter $N=n$, the tested pool size. Compared with using all $m$ sites, this weakens the estimates with denominator $m-R$ to ones with denominator $n-R$. The latter still suffice as $n$ grows. The clipping level is chosen inside the proof.
 
 ## What the experiment tests
 
@@ -12,7 +31,7 @@ At each tested site start from a common reference marginal. Each history changes
 
 Choose two distinct sites uniformly in order, and draw their joint record under the corresponding merged pair law. The statistic $T$ is the expected product of the four weights, one for each site and branch. Its two estimates must use **the same law of trials**. The pair law can depend on the chosen pair. The two weights at one site are fixed before the other site is chosen.
 
-## What Lean rules out
+## The intermediate contradiction
 
 The exact statement and its predicate are [Merge.eventual_exclusion and Merge.Feasible](../UniversalClique/FiniteExclusion.lean). Here $N$ is the number of sites in the analytic argument, **not the physical participant count**. The tested pool has $n\ge N/4$ sites. All costs here use natural logarithms.
 
@@ -57,10 +76,10 @@ The argument uses the [conditional KL chain rule](../UniversalClique/HistoryChai
 
 [LabelProjection](../UniversalClique/LabelProjection.lean) and [MeanTest](../UniversalClique/MeanTest.lean) derive the weighted error estimate $e$ above under explicit sampling and conditional law hypotheses. The event that the decoder fails can depend on a pair-only label. The condition `Screens` includes this event. It says that the conditional mean of an opposite-site test multiplied by the failure indicator, given the full local increment, depends only on the local site observation. This is what permits forgetting the labels to the history.
 
+[PartitionSampling](../UniversalClique/PartitionSampling.lean) checks a convenient alternative to splitting the sites into three equal pools. Reserve $R$ positions for each history and test the remaining $m-2R$ positions. Choose one uniform permutation and one uniform length $r<R$. Use the first $r$ positions in each reserved group. For either branch separately, Lean proves the correct averages for the history, singleton increment, tested pair and singleton privacy discrepancy. The two histories can therefore use the same permutation and length.
+
 ## Where the application still needs work
 
-1. **Instantiate the record hypotheses.** Derive `Records.Reference` for the intended kernels. [BlockLocality](../UniversalClique/BlockLocality.lean), [ReadTwo](../UniversalClique/ReadTwo.lean) and [KLPacking](../UniversalClique/KLPacking.lean) provide the product and information estimates for this step. Verify `Screens` on the decoder event and identify the conditional costs under the sampling law used by the projected test.
-2. **Construct the merged experiment.** Prove its marginals and conditional filling identities from the kernels after the two disjoint updates. [PairBridge](../UniversalClique/PairBridge.lean) derives the pair coupling from independent vertices, separate fillings and no-signalling. Prove the comparison projections for both branches, including the sampling identities that transport the single-history and column bounds into that same experiment.
-3. **Connect to the rest of the proof.** Justify approximation on general observation spaces and construct the limiting array of Section 2 from the setup. [ProjectedEdge](../UniversalClique/ProjectedEdge.lean) proves the two Cauchy–Schwarz steps and resulting zero correlation in (11) under explicit copy, visibility and swap hypotheses. Those hypotheses still need to be verified for the array.
-
-The predicate `Merge.Feasible` includes the comparison budgets as hypotheses. A proof of its eventual exclusion alone does not prove Lemma 1, Proposition 2 or the superlinear lower bound.
+1. **Derive the record laws.** Prove `Records.Reference` for the original finite array. Verify that the conditional reference records, after reordering the arms, have the local kernel and label distributions above. This includes the conditional product of the columns. Null histories need normalized versions of the local laws.
+2. **Identify the costs.** Show that one and the same choice of data realizes the global history, increment, arm and pair divergences and the decoder and privacy tests. The sampling identities and `Records.bounds` then provide the needed averages. This identification remains to be proved. It is the link between the two finite results.
+3. **Connect to the rest of the proof.** Justify approximation on general observation spaces and construct the limiting array of Section 2 from a setup. [ProjectedEdge](../UniversalClique/ProjectedEdge.lean) proves the two Cauchy–Schwarz steps and resulting zero correlation in (11) under explicit copy, visibility and swap hypotheses. Those hypotheses still need to be verified for the array.
