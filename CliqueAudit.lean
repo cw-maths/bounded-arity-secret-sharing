@@ -50,6 +50,36 @@ open UniversalClique
 #print axioms Anchor.integral_prod_eq_one
 #print axioms ProductTests.measurable_of_product_tests
 
+-- Estimates for random histories and the disjoint-history experiment.
+#print axioms ReadTwo.product_le
+#print axioms ReadTwo.productBound_of_edge_views
+#print axioms RelativeEntropy.kl_packing
+#print axioms RelativeEntropy.arm_budget
+#print axioms RelativeEntropy.arm_budget_marginals
+#print axioms HistoryChoice.column_KL_bound
+#print axioms HistoryChoice.two_branch_bounds
+#print axioms PairLaw.centered_identity
+#print axioms PairLaw.pair_bound
+#print axioms PairLaw.of_separate
+#print axioms Pool.distinct_lower
+#print axioms Merge.Raw.branch_valid
+#print axioms Merge.Raw.branch_tilt_bound
+#print axioms Merge.Experiment.retained_overlap_tv
+#print axioms Merge.Experiment.pair_lower
+#print axioms MergeUpper.Columns.undo
+#print axioms MergeUpper.merged_upper
+#print axioms Merge.Experiment.law_sum
+#print axioms Merge.Experiment.tradeoff
+#print axioms Merge.Experiment.finite_obstruction
+#print axioms Merge.parameters
+#print Merge.Feasible
+#check Merge.eventual_exclusion
+#print axioms Merge.eventual_exclusion
+
+-- Projected edges in the limiting array, conditional on the stated swaps.
+#print axioms ProjectedEdge.freshCopy_of_swaps
+#print axioms ProjectedEdge.projected_edge_zero
+
 #check average_of_profiles_and_obstruction
 #check maximum_of_average
 #check maximum_of_profiles_and_obstruction

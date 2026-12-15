@@ -2,7 +2,9 @@
 
 **Partial Lean formalization, 15 December 2026.** Lean has verified the physical reduction. The proposed superlinear lower bound remains conditional on **one unproved proposition**, `CliqueObstruction`. It contains the main analytic difficulty of the argument.
 
-The strongest unconditional statement here is [`common_setup_from_physical`](../UniversalClique/PhysicalReduction.lean). For all sufficiently large $k$ and every nonnegative integer $c$, any perfect deal of a fair bit on this block with total share entropy at most $cN_k^2$ yields **one** setup on $k$ keys. It implements every requested clique and satisfies both information bounds simultaneously at price $900c$. The keys may be correlated. No such setup is assumed to be present as a separate object inside the scheme.
+The main unconditional statement about physical shares is [`common_setup_from_physical`](../UniversalClique/PhysicalReduction.lean). For all sufficiently large $k$ and every nonnegative integer $c$, any perfect deal of a fair bit on this block with total share entropy at most $cN_k^2$ yields **one** setup on $k$ keys. It implements every requested clique and satisfies both information bounds simultaneously at price $900c$. The keys may be correlated. No such setup is assumed to be present as a separate object inside the scheme.
+
+Lean also rules out a [finite experiment with two histories](MERGED_HISTORIES.md) under explicit information and error bounds. The construction of this experiment from a setup is still open.
 
 The two end results currently have these signatures.
 
@@ -69,15 +71,11 @@ Some ingredients have proofs with their own explicit hypotheses.
 - [Packing](../UniversalClique/Packing.lean), [Jensen](../UniversalClique/Jensen.lean) and [Relabel](../UniversalClique/Relabel.lean) show how a quadratic budget for a cubic packing forces measurability, given the budget and appropriate symmetries. [Anchor](../UniversalClique/Anchor.lean) and [ProductTests](../UniversalClique/ProductTests.lean) give related implications under explicit swap and moment conditions.
 - [RelativeEntropy](../UniversalClique/RelativeEntropy.lean), [Comparison](../UniversalClique/Comparison.lean), [Pinsker](../UniversalClique/Pinsker.lean), [Clipping](../UniversalClique/Clipping.lean) and [ClippingLoss](../UniversalClique/ClippingLoss.lean) handle finite weighted estimates with natural logarithms. [Overlap](../UniversalClique/Overlap.lean) and [ArmEnergy](../UniversalClique/ArmEnergy.lean) handle parts of the comparison of the two secret values.
 
-In Section 1, Step 4, `ArmEnergy.centered_arm_energy` proves the finite single-site estimate. Fix the histories and a site, and let $F$ be the product of the two clipped weights. If $F^2\le K^4$ and the arms are pairwise independent given the vertex $V$, then
+### A finite contradiction inside the proposed proof
 
-```math
-\sum_j \mathbb E\big[(\mathbb E[F\mid V,A_j]-\mathbb E[F\mid V])^2\big]\le K^4.
-```
+[Merge.eventual_exclusion](../UniversalClique/FiniteExclusion.lean) proves that for every fixed information budget, all sufficiently large experiments satisfying the specified history, projection and comparison conditions are impossible. The [short mathematical guide](MERGED_HISTORIES.md) gives the quantifiers, explains which hypotheses refer to the same experiment and lists the steps still needed to apply it.
 
-The proof takes conditional means specified by integration against tests. It derives orthogonality by replacing one arm's centered function with a function of the vertex, then using that the other centered function integrates to zero against every vertex test. Applying this result still requires constructing the merged law and checking its conditional independence.
-
-**Still needed.** Build the limiting experiment from arbitrary bounded-cost setups, justify its symmetries, conditioning, information budgets and transfer of privacy and recovery. Prove the full two-branch contradiction, including approximation and the upper bound for disjoint merges. The individual analytic lemmas have yet to be connected to the setup. These are substantive mathematical steps.
+**Still needed.** Construct those merged experiments from the independent vertices and edge kernels of Lemma 1. Justify approximation for general observation spaces. Build the limiting experiment from bounded-cost setups and verify the transfer of privacy, reconstruction and information costs. The [projected-edge argument](../UniversalClique/ProjectedEdge.lean) now includes both Cauchy–Schwarz steps in (11) under explicit symmetry and measurability hypotheses.
 
 ## Reproduce the checks
 
