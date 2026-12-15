@@ -3,11 +3,11 @@
 **Partial Lean formalization, 15 December 2026.** The proposed superlinear lower bound remains unverified. Lean proves the implication below. The two inputs are definitions of propositions with no proofs supplied in this branch.
 
 ```lean
-theorem maximum_of_profiles_and_obstruction
-    (physical : PhysicalToProfiles) (obstruction : CliqueObstruction) : MaximumGoal
+theorem maximum_of_budget_and_obstruction
+    (budget : MessageBudget) (obstruction : CliqueObstruction) : MaximumGoal
 ```
 
-[Read the theorem and both physical goals](../UniversalClique/Consequences.lean) · [Inspect the clique obstruction](../UniversalClique/Setup.lean) · [See the audit commands](../CliqueAudit.lean)
+[Read the conditional theorem](../UniversalClique/MessageBudget.lean) · [Read both physical goals](../UniversalClique/Consequences.lean) · [Inspect the clique obstruction](../UniversalClique/Setup.lean) · [See the audit commands](../CliqueAudit.lean)
 
 ## What needs a human check first
 
@@ -26,18 +26,22 @@ For intermediate sizes take the largest block that fits. Each additional partici
 
 ## The two missing proofs
 
-### 1. PhysicalToProfiles
+### 1. MessageBudget
 
-This would convert any sufficiently large block with total entropy at most $cN_k^2$ into one setup on $k$ keys implementing all target cliques, with two entropy profiles that control every required conditional information cost. The real work here is to obtain both profiles for the **same experiment**.
+[MessageBudget.lean](../UniversalClique/MessageBudget.lean) isolates a sufficient form of equation (12). This is a question about finite sets and a probability distribution over choices of participants. There are no secret-sharing axioms or limiting distributions in this statement.
 
-The following parts have proofs.
+For each sufficiently large block, choose **one** finite distribution over helper plans. Each [plan](../UniversalClique/Experiment.lean) gives the stage, a lower helper set in each bank and a pair of fresh helpers for each address. Publicly sample a plan and independently sample the offsets and group uniformly. Let H be any normalized monotone submodular function on physical coalitions whose singleton values sum to at most $c N_k^2$.
 
-- [FiniteEntropy](../UniversalClique/FiniteEntropy.lean) removes unused dealer randomness. Finite total share entropy suffices for finite entropy of the joint secret and shares. [Submodularity](../UniversalClique/Submodularity.lean) and [ConditionalTable](../UniversalClique/ConditionalTable.lean) give entropy inequalities for the actual law.
-- [Activation](../UniversalClique/Activation.lean), [Extraction](../UniversalClique/Extraction.lean) and [Physical](../UniversalClique/Physical.lean) give a common starting coalition and a pair of extra helpers for each target. The theorem `activation_and_budget` gives the resulting setup and a bound on **average** conditional total correlation over offsets and groups for the same lower helpers. It does not bound the cost at a chosen position.
-- [Budget](../UniversalClique/Budget.lean), [SubmodularBudget](../UniversalClique/SubmodularBudget.lean) and [PhysicalBudget](../UniversalClique/PhysicalBudget.lean) prove the data and guard accounting for equation (13). With total cost at most $cN_k^2$, the average is at most $(225/4)c(4k)^2$.
-- [Stages](../UniversalClique/Stages.lean) proves the telescoping calculation for equation (12) conditional on its endpoint and probability hypotheses. [Mixture](../UniversalClique/Mixture.lean) and [MixtureCost](../UniversalClique/MixtureCost.lean) prove that a finite public mixture preserves the tests and averages the two information costs. [Prefix](../UniversalClique/Prefix.lean) proves permutation identities. [Setup](../UniversalClique/Setup.lean) proves that the profiles imply the common bound $900c$.
+For each key, measure how much the requested helper pair reduces the marginal contribution of that key to H given the public coalition and earlier keys. Average over the public choices. The required bound on the sum of these averages is $225(4k)c$ for **every ordering of the keys**, even when a **different target** is specified at each step. For entropy this charge equals the conditional mutual information with the message. Lean proves this identity in `messageCost_eq_price`.
 
-**Still needed.** Construct the randomized nested helper choices with matching endpoint laws, prove the simultaneous success estimate, and link these choices and random prefixes to both profiles in the actual mixed setup. The fixed helper construction by itself does not establish these statements.
+**Still needed.** Exhibit the distribution with this uniform bound. [Stages](../UniversalClique/Stages.lean) proves the telescoping calculation under explicit endpoint assumptions. The missing work includes the randomized nested helper sets, the endpoint laws, the simultaneous success estimate and the link from the actual charges to the telescope. A fixed valid plan proves feasibility of activation alone.
+
+**What now follows in Lean.** The theorem `profiles_of_message_budget` gives the earlier intermediate statement `PhysicalToProfiles`. The following steps are connected in this proof.
+
+- [FiniteEntropy](../UniversalClique/FiniteEntropy.lean) allows the conditional final theorem to remove unused dealer randomness. Finite total share entropy suffices for finite entropy of the joint secret and shares. [Submodularity](../UniversalClique/Submodularity.lean) and [ConditionalTable](../UniversalClique/ConditionalTable.lean) supply the set-function hypotheses for the actual law.
+- [Banks](../UniversalClique/Banks.lean), [SelectedData](../UniversalClique/SelectedData.lean) and [Experiment](../UniversalClique/Experiment.lean) verify the privacy and recovery tests for **any** public mixture of valid plans, allowing separate lower sets in the two banks. [Mixture](../UniversalClique/Mixture.lean), [MixtureCost](../UniversalClique/MixtureCost.lean) and [PhysicalProfile](../UniversalClique/PhysicalProfile.lean) prove the exact averaging identities.
+- [Budget](../UniversalClique/Budget.lean), [SubmodularBudget](../UniversalClique/SubmodularBudget.lean) and [PhysicalBudget](../UniversalClique/PhysicalBudget.lean) prove the data and guard accounting for equation (13). The theorem `experiment_tc` applies it to that same mixture. Its conditional total correlation is at most $(225/4)c(4k)^2$.
+- [Rekey](../UniversalClique/Rekey.lean), [Prefix](../UniversalClique/Prefix.lean), [PermutationPrice](../UniversalClique/PermutationPrice.lean), [WideProfile](../UniversalClique/WideProfile.lean) and [Reduction](../UniversalClique/Reduction.lean) implement the random prefix. Publicly reveal the first r keys of a random permutation for r uniform from 0 through k−1. Retain the next k. The theorem `reduce_to_profiles` constructs one setup satisfying **both** bounds. [Setup](../UniversalClique/Setup.lean) converts them to the common price $900c$.
 
 ### 2. CliqueObstruction
 
@@ -45,7 +49,7 @@ This would rule out, for each fixed $C\ge0$, every sufficiently large setup sati
 
 Some ingredients have proofs with their own explicit hypotheses.
 
-- [KeyCost](../UniversalClique/KeyCost.lean) bounds the information cost after conditioning on the secret.
+- [KeyCost](../UniversalClique/KeyCost.lean) bounds the information cost after conditioning on the secret. [KeyCorrelation](../UniversalClique/KeyCorrelation.lean) bounds the conditional total correlation of a set of keys and combines it with the message bound.
 - [Packing](../UniversalClique/Packing.lean), [Jensen](../UniversalClique/Jensen.lean) and [Relabel](../UniversalClique/Relabel.lean) show how a quadratic budget for a cubic packing forces measurability, given the budget and appropriate symmetries. [Anchor](../UniversalClique/Anchor.lean) and [ProductTests](../UniversalClique/ProductTests.lean) give related implications under explicit swap and moment conditions.
 - [RelativeEntropy](../UniversalClique/RelativeEntropy.lean), [Comparison](../UniversalClique/Comparison.lean), [Pinsker](../UniversalClique/Pinsker.lean), [Clipping](../UniversalClique/Clipping.lean) and [ClippingLoss](../UniversalClique/ClippingLoss.lean) handle finite weighted estimates with natural logarithms. [Overlap](../UniversalClique/Overlap.lean) and [ArmEnergy](../UniversalClique/ArmEnergy.lean) handle parts of the comparison of the two secret values.
 

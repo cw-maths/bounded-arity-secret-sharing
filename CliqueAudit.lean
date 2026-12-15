@@ -54,3 +54,24 @@ open UniversalClique
 #print axioms average_of_profiles_and_obstruction
 #print axioms maximum_of_average
 #print axioms maximum_of_profiles_and_obstruction
+
+-- A smaller sufficient input for the physical reduction. The distribution
+-- specified in MessageBudget must be common to all orders and targets.
+#print MessageBudget
+#check HelperPlan.experiment_implements
+#check HelperPlan.experiment_tc
+#check HelperPlan.messageCost_eq_price
+#check Setup.reduce_to_profiles
+#check profiles_of_message_budget
+#check average_of_budget_and_obstruction
+#check maximum_of_budget_and_obstruction
+#print axioms Setup.key_TC_bound
+#print axioms Setup.activated_information_bound
+#print axioms HelperPlan.exists_stage
+#print axioms HelperPlan.experiment_implements
+#print axioms HelperPlan.experiment_tc
+#print axioms HelperPlan.messageCost_eq_price
+#print axioms Setup.reduce_to_profiles
+#print axioms profiles_of_message_budget
+#print axioms average_of_budget_and_obstruction
+#print axioms maximum_of_budget_and_obstruction
