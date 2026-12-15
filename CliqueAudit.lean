@@ -3,9 +3,9 @@ module
 import UniversalClique
 
 /-!
-Print the two unproved propositions before inspecting the checked implications.
-The two arguments of the last theorem are essential. A clean axiom report
-does not supply either argument.
+Print the intermediate statements and inspect the checked implications.
+The last theorem needs a proof of CliqueObstruction. A clean axiom report
+does not supply this argument.
 -/
 
 open UniversalClique
@@ -55,7 +55,7 @@ open UniversalClique
 #print axioms maximum_of_average
 #print axioms maximum_of_profiles_and_obstruction
 
--- A smaller sufficient input for the physical reduction. The distribution
+-- The finite budget used to prove the physical reduction. The distribution
 -- specified in MessageBudget must be common to all orders and targets.
 #print MessageBudget
 #check HelperPlan.experiment_implements
@@ -75,3 +75,20 @@ open UniversalClique
 #print axioms profiles_of_message_budget
 #print axioms average_of_budget_and_obstruction
 #print axioms maximum_of_budget_and_obstruction
+
+-- The full physical reduction, followed by the one remaining assumption.
+#check Walk.good_half
+#check Walk.plan_exists
+#check message_budget
+#check physical_to_profiles
+#check common_setup_from_physical
+#print axioms Walk.good_half
+#print axioms Walk.plan_exists
+#print axioms message_budget
+#print axioms physical_to_profiles
+#print axioms common_setup_from_physical
+#print CliqueObstruction
+#check average_of_obstruction
+#check maximum_of_obstruction
+#print axioms average_of_obstruction
+#print axioms maximum_of_obstruction

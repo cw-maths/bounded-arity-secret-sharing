@@ -7,7 +7,7 @@ public import UniversalClique.Consequences
 /-!
 # A sufficient finite set-function inequality for the physical reduction
 
-The open input is a choice of a distribution on helper plans satisfying
+The input, proved in PhysicalReduction, is a choice of a distribution on helper plans satisfying
 a single inequality, uniformly over monotone submodular set functions.
 It suffices to bound sums along orders even when a different target is
 chosen at each step. Every use of the two random prefix profiles, and
@@ -49,7 +49,7 @@ theorem messageCost_eq_price (d : Deal (Participant k)) (hf : pmfEntropy d.μ �
 
 end HelperPlan
 
-/-- OPEN. A sufficient form of equation (12). One law of plans for each k
+/-- A sufficient form of equation (12). One law of plans for each k
 must work for every H, every order and every list of targets, including
 different targets at different steps. There is no reference here to a
 secret, a perfect scheme, a limiting array or an auxiliary entropy profile. -/
@@ -102,7 +102,7 @@ theorem profiles_of_message_budget (budget : MessageBudget) : PhysicalToProfiles
   simp only [← HelperPlan.messageCost_eq_price p f d hf] at ht
   exact ht
 
-/-- Both remaining inputs are visible. -/
+/-- Both inputs are visible. -/
 theorem average_of_budget_and_obstruction (budget : MessageBudget)
     (obstruction : CliqueObstruction) : AverageGoal :=
   average_of_profiles_and_obstruction (profiles_of_message_budget budget) obstruction

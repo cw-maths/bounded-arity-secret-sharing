@@ -6,8 +6,8 @@ public import UniversalClique.Setup
 /-!
 # The precise open statements and the end of the argument
 
-There are two explicit inputs to the conditional result. Neither is proved
-in this checkpoint. No declaration below postulates either input as an axiom.
+This file separates the two inputs to the conditional result. The physical
+input is proved in PhysicalReduction. The clique obstruction remains open.
 The scheme, family, objective and quantifier order have separate definitions.
 -/
 
@@ -19,7 +19,7 @@ open BoundedArity
 
 open scoped ENNReal
 
-/-- OPEN. The physical reduction must produce a *single* setup implementing
+/-- The physical reduction produces a *single* setup implementing
 all clique tests, with both entropy profiles for this same setup, from
 a low-cost deal with finite underlying entropy. The theorem below
 applies this hypothesis to a canonical deal, so discarded randomness
@@ -59,7 +59,7 @@ theorem blocks_of_profiles_and_obstruction
   exact hb k (by omega) u hi (u.within_of_profiles (by omega) (by positivity) p)
 
 /-- Uniformly for all sufficiently large n. The same padded family works
-for every constant c. Both unsolved hypotheses remain in the signature. -/
+for every constant c. Here both steps appear as hypotheses. -/
 theorem average_of_profiles_and_obstruction
     (physical : PhysicalToProfiles) (obstruction : CliqueObstruction) : AverageGoal := by
   intro c
