@@ -2,11 +2,11 @@
 
 **Partial Lean formalization, 16 December 2026.** Lean has verified the physical reduction. The proposed superlinear lower bound remains conditional on **one unproved proposition**, `CliqueObstruction`. It contains the main analytic difficulty of the argument.
 
-The main unconditional statement about physical shares is [`common_setup_from_physical`](../UniversalClique/PhysicalReduction.lean). For all sufficiently large $k$ and every nonnegative integer $c$, any perfect deal of a fair bit on this block with total share entropy at most $cN_k^2$ yields **one** setup on $k$ keys. It implements every requested clique and satisfies both information bounds simultaneously at price $900c$. The keys may be correlated. No such setup is assumed to be present as a separate object inside the scheme.
+The first reduction from physical shares is [`common_setup_from_physical`](../UniversalClique/PhysicalReduction.lean). For all sufficiently large $k$ and every nonnegative integer $c$, any perfect deal of a fair bit on this block with total share entropy at most $cN_k^2$ yields **one** setup on $k$ keys. It implements every requested clique and satisfies both information bounds simultaneously at price $900c$. The keys may be correlated. No such setup is assumed to be present as a separate object inside the scheme.
 
-Lean has also proved [the finite two-branch obstruction](FINITE_ARRAY.md), including robustness to small errors in the decoder and the reference law. The open transfer from universal keys to those finite arrays is the central remaining issue. The four items below under **What needs a human check first** are unchanged.
+[physical_scores](../UniversalClique/PhysicalScores.lean) now gives a single finite setup from the same physical premise, with exact privacy, arbitrarily accurate simultaneous decoding, native likelihood predictors and a common reference for both secret values. Lean also proves [the finite two-branch obstruction](FINITE_ARRAY.md). The open step is [constructing a common observation channel](FINITE_TRANSFER.md) that connects these results. The four items below under **What needs a human check first** are unchanged.
 
-The two end results currently have these signatures.
+The original conditional implications remain available.
 
 ```lean
 theorem average_of_obstruction (obstruction : CliqueObstruction) : AverageGoal
@@ -73,13 +73,13 @@ Some ingredients have proofs with their own explicit hypotheses.
 
 ### Finite approximation of the native likelihoods
 
-[NativeScores.lean](../UniversalClique/NativeScores.lean) proves **approximate_native**, a finite substitute for the measurability conclusion of (6). Under explicit conditions on a pair of finite laws, higher-order likelihoods can be approximated in reference mean absolute error using rounded observations involving at most two ordinary keys and any number of the designated synthetic keys. The number of roles and the rounding grid are chosen before the laws. [The score guide](FINITE_SCORES.md) explains the hypotheses, the product test and the missing connection to countable setups.
+[NativeScores.lean](../UniversalClique/NativeScores.lean) proves **approximate_native**, a finite substitute for the measurability conclusion of (6). Under explicit conditions on a pair of finite laws, higher-order likelihoods can be approximated in reference mean absolute error using rounded observations involving at most two ordinary keys and any number of the designated synthetic keys. The number of roles and the rounding grid are chosen before the laws. [The score guide](FINITE_SCORES.md) explains the hypotheses and the product test. [SetupScores.lean](../UniversalClique/SetupScores.lean) derives these hypotheses for a finite compression of any bounded-price setup.
 
 ### The finite two-branch obstruction
 
 [FiniteArray.lean](../UniversalClique/FiniteArray.lean) starts with independent vertices, conditionally independent edges with the two required arm marginals and arbitrary changes of measure. Lean proves that exact singleton privacy and perfect pair decoding force superlinear total divergence. The [finite array review guide](FINITE_ARRAY.md) explains what the sites see, the quantifiers, and the stronger error-tolerant result. The [merged history guide](MERGED_HISTORIES.md) explains the proof.
 
-**Still needed.** [Transfer.lean](../UniversalClique/Transfer.lean) gives a sufficient target called `FiniteTransfer`. Construct the finite tables from bounded-cost setups while preserving the information, privacy and decoding requirements. The manuscript proposes a limiting array and finite approximation. The [projected-edge argument](../UniversalClique/ProjectedEdge.lean) now includes both Cauchy–Schwarz steps in (11) under explicit symmetry and measurability hypotheses.
+**Still needed.** [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean) reduces [FiniteTransfer](../UniversalClique/Transfer.lean) to a structural question about a channel on finite records. [The transfer guide](FINITE_TRANSFER.md) describes the construction required, the exact common-reference comparison for (8), and the selection of one public value. The main remaining issues are the decoder factorization and the native vertex and edge laws. The [projected-edge argument](../UniversalClique/ProjectedEdge.lean) now includes both Cauchy–Schwarz steps in (11) under explicit symmetry and measurability hypotheses.
 
 ## Reproduce the checks
 
@@ -97,6 +97,6 @@ The complete check for both libraries is
 bash scripts/verify.sh --fresh-build
 ```
 
-The script performs a clean project build, prints the statements, enforces the axiom allowlist and replays both roots and their imports in fresh environments with Lean's kernel. The logs go to `.verification/`. A passing check verifies the declarations as written. It does not discharge a theorem's arguments. In particular, the audit prints the definition of `CliqueObstruction` and the final theorem takes it as an argument. A proof of `CliqueObstruction` would give a proof of `MaximumGoal` without any further hypothesis.
+The script performs a clean project build, prints the statements, enforces the axiom allowlist and replays both roots and their imports in fresh environments with Lean's kernel. The logs go to `.verification/`. A passing check verifies the declarations as written. It does not discharge a theorem's arguments. In particular, the audit prints the definitions of `CliqueObstruction` and `ChannelExtraction`. The corresponding implications each require a proof of their premise. A proof of `CliqueObstruction` would give a proof of `MaximumGoal` without any further hypothesis.
 
 This is an AI-assisted research checkpoint. The human review and release records for the bounded-arity result do not cover this branch's new mathematics.

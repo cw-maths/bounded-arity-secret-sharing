@@ -2,7 +2,7 @@
 
 [Physical goals](UNIVERSAL_CLIQUE.md) · [Finite array obstruction](FINITE_ARRAY.md) · [Main Lean statement](../UniversalClique/NativeScores.lean)
 
-The manuscript uses equation (6) to recover a likelihood involving many keys from observations involving at most two ordinary keys at a time, together with synthetic keys. Lean proves a finite approximation to that conclusion. It gives a uniform bound on the number of roles and on the alphabet of each recorded score. The construction of a finite experiment from a general countable setup remains open.
+The manuscript uses equation (6) to recover a likelihood involving many keys from observations involving at most two ordinary keys at a time, together with synthetic keys. Lean proves a finite approximation to that conclusion. It gives a uniform bound on the number of roles and on the alphabet of each recorded score. The [finite transfer guide](FINITE_TRANSFER.md) explains how this applies to an arbitrarily accurate compression of a general countable setup.
 
 ## The statement to check
 
@@ -38,8 +38,6 @@ For a small fixed positive $c$ this contradicts a sufficiently large cubic packi
 
 5. [RoundedGain](../UniversalClique/RoundedGain.lean) converts this into a bound on residual variance for the clipped score before rounding. [FinitePrediction](../UniversalClique/FinitePrediction.lean) pays for the tail using the block divergence. [ScoreExperiment](../UniversalClique/ScoreExperiment.lean) transports the good predictor to every block of size $t$. [ScoreApproximation](../UniversalClique/ScoreApproximation.lean) combines the estimates.
 
-## Where the transfer still needs work
+## Application to physical shares
 
-The first application would sample distinct indices uniformly and include the public data and the sampled indices in every observation. The intended native law uses the genuine keys. The reference draws their marginals independently given those public data. [KeyCorrelation](../UniversalClique/KeyCorrelation.lean) already bounds total correlation in bits. One still has to connect it to the observed KL in nats, construct the symmetric experiment, and handle the countable alphabets allowed by [Setup](../UniversalClique/Setup.lean). Any finite truncation must preserve or control the changes in privacy, costs and decoding.
-
-The predictor bound is under the reference law. The later argument must control changes of law involving messages, preserve one common decoder kernel while revealing outside keys, and approximate the native array by a law with the required vertex and edge structure. These are the roles of (7)–(11). In particular an error small under the reference need not be small after an arbitrary change of law. [FiniteTransfer](../UniversalClique/Transfer.lean) records the required simultaneous conclusion.
+[SampledExperiment](../UniversalClique/SampledExperiment.lean) constructs the required pair of laws by sampling a uniform injection and using the individual conditional marginals of the compressed keys. [PhysicalScores](../UniversalClique/PhysicalScores.lean) combines this with the physical reduction. The predictor bound is under the product reference. The remaining [channel construction](FINITE_TRANSFER.md) must control the distribution that also involves the decoder and outside keys.

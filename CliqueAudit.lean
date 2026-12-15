@@ -215,3 +215,39 @@ open UniversalClique
 #check maximum_of_transfer
 #print axioms average_of_transfer
 #print axioms maximum_of_transfer
+
+-- Compress the original countable setup while keeping exact privacy.
+#print FiniteSetup.Accurate
+#check Compression.finite_setup
+#print axioms Compression.finite_setup
+
+-- Construct the native likelihood experiment on the compressed keys.
+#print FiniteSetup.Marginals
+#print FiniteSetup.Predictable
+#check FiniteSetup.sampled_native
+#print axioms FiniteSetup.sampled_native
+#check setup_scores
+#print axioms setup_scores
+
+-- Compare the two actual secret branches with one conditionally independent law.
+#print FiniteScore.splitLaw
+#print FiniteSetup.OutsideComparison
+#check FiniteSetup.outside_comparison
+#print axioms FiniteSetup.outside_comparison
+#check physical_scores
+#print axioms physical_scores
+
+-- The remaining extraction and its consequences for the original goals.
+#check OutsideChannel.cost
+#print axioms OutsideChannel.cost
+#check PublicTable.select
+#print axioms PublicTable.select
+#print PublicTable.Fits
+#print FiniteSetup.Extracts
+#print ChannelExtraction
+#check transfer_of_channels
+#print axioms transfer_of_channels
+#check average_of_channels
+#print axioms average_of_channels
+#check maximum_of_channels
+#print axioms maximum_of_channels
