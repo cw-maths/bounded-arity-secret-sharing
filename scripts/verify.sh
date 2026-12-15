@@ -29,7 +29,7 @@ fi
 
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd -- "$project_root"
-for required_file in lean-toolchain lake-manifest.json BoundedArity.lean AxiomAudit.lean; do
+for required_file in lean-toolchain lake-manifest.json BoundedArity.lean AxiomAudit.lean UniversalClique.lean CliqueAudit.lean; do
   if [ ! -f "$required_file" ]; then
     printf 'Missing project file: %s\n' "$required_file" >&2
     exit 1
@@ -59,11 +59,13 @@ printf '%s\n' '[1/5] Toolchain'
 } | tee "$report_dir/environment.txt"
 
 printf '%s\n' '[2/5] Build; any warning is a failure'
-lake --wfail build BoundedArity 2>&1 | tee "$report_dir/build.log"
+lake --wfail build BoundedArity UniversalClique 2>&1 | tee "$report_dir/build.log"
 
 printf '%s\n' '[3/5] Readable theorem and axiom audit'
 lake env lean -DwarningAsError=true AxiomAudit.lean 2>&1 \
   | tee "$report_dir/declaration-audit.log"
+lake env lean -DwarningAsError=true CliqueAudit.lean 2>&1 \
+  | tee "$report_dir/clique-declaration-audit.log"
 
 printf '%s\n' '[4/5] Automatic project-wide axiom allowlist audit'
 # The audit is a separate, dependency-free tool, compiled with this project's
@@ -90,6 +92,10 @@ lake env "$audit_workdir/tool/.lake/build/bin/axiom-audit" \
   --root BoundedArity \
   --allow propext,Classical.choice,Quot.sound \
   --json | tee "$report_dir/axiom-audit.json"
+lake env "$audit_workdir/tool/.lake/build/bin/axiom-audit" \
+  --root UniversalClique \
+  --allow propext,Classical.choice,Quot.sound \
+  --json | tee "$report_dir/clique-axiom-audit.json"
 
 printf '%s\n' '[5/5] Fresh-environment kernel replay, including imported declarations'
 # This is the SAME Lean kernel used during compilation. --fresh starts an
@@ -98,9 +104,13 @@ printf '%s\n' '[5/5] Fresh-environment kernel replay, including imported declara
 # module name matters because the Lake package is named bounded_arity.
 LEAN_NUM_THREADS=1 lake env leanchecker --fresh --verbose BoundedArity 2>&1 \
   | tee "$report_dir/kernel-replay.log"
+# With --fresh, leanchecker accepts just one root per invocation.
+LEAN_NUM_THREADS=1 lake env leanchecker --fresh --verbose UniversalClique 2>&1 \
+  | tee "$report_dir/clique-kernel-replay.log"
 
 printf '%s\n' \
   'PASS: warning-free build, theorem audit, project-wide axiom allowlist,' \
   'and fresh-environment Lean kernel replay all succeeded.' \
+  'The universal-clique lower bound remains conditional on two open hypotheses.' \
   | tee "$report_dir/PASS.txt"
 printf 'Verification logs: %s\n' "$report_dir"

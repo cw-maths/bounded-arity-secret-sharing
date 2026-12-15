@@ -1,3 +1,8 @@
+> **Research branch — partial verification.** See the
+> [universal clique proof guide](docs/UNIVERSAL_CLIQUE.md) for the proposed
+> one-bit lower bound. Two essential hypotheses remain open. The formalized
+> bounded-arity result and its historical review records below are separate.
+
 # A linear barrier for bounded-arity information inequalities
 
 Lean 4 formalization developed by Christopher Williamson with substantial

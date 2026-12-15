@@ -1,6 +1,6 @@
 name = "bounded_arity"
 version = "0.8.1"
-defaultTargets = ["BoundedArity"]
+defaultTargets = ["BoundedArity", "UniversalClique"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,6 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 
 [[lean_lib]]
 name = "BoundedArity"
+
+[[lean_lib]]
+name = "UniversalClique"
