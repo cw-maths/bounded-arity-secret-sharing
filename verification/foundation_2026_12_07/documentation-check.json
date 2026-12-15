@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "relative_links_checked": 96,
+  "section_or_source_anchors_checked": 55,
+  "linked_declaration_names_checked": 64,
+  "citation_yaml_valid": true,
+  "prior_review_records_preserved": true,
+  "proof_config_and_verification_tooling_unchanged": true,
+  "issues": [],
+  "document_sha256": {
+    "README.md": "f04c1e52c7428896d6a322cd0d2dcfa52c7c2b61ac3bfbf4851d7e5f38b620e8",
+    "docs/REVIEW_GUIDE.md": "35f3da5c3bec8096137b405fd6140c0e2fcf8578d03711f9bf28cf004846f5d9",
+    "AI_ASSISTANCE.md": "02512a3004ca432ae32d619010779c2fc2aa5c9ec3469d6e7f6128cf92b45cf3",
+    "docs/GITHUB_SETUP.md": "1019c6ba210600ac578944d6d9bced7da8a1fdb08e63f0d56856e6bf3d6253cf",
+    "verification/foundation_2026_12_07/STATUS.md": "bfb4ec1927cdec36249ec42ccd3fbc6de9ba0d01422017a0e2e8dd25b023f543",
+    "CITATION.cff": "ff69660dc9ea670b53ec31b6f5d6d0b466b4fbed640e8a2563ba8bdf10197bde",
+    "REVIEW_STATUS.json": "57a9948f8f6cf7f824a292b370eaefafad8034aec61a2f08f11f96fc1897adfc"
+  }
+}

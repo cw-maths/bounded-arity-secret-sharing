@@ -319,5 +319,42 @@
       "verification/release_0_8_1/axiom-audit.json",
       "verification/release_0_8_1/kernel-replay.log"
     ]
+  },
+  "foundation_consolidation_2026_12_07": {
+    "date": "2026-12-07",
+    "timezone": "Asia/Hong_Kong",
+    "status": "documentation_consolidated_and_fresh_verification_passed",
+    "scope": "Consolidation of the existing linear-ceiling results for human auditability; no new mathematical results and no integration of the almost-all development.",
+    "base_commit": "08d2613ba23ab629cb86d31b0152bcab9b1c8eff",
+    "canonical_mathematical_guide": "docs/REVIEW_GUIDE.md",
+    "principal_result_labels": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6"
+    ],
+    "mathematical_definitions_and_proof_sources_unchanged": true,
+    "dependency_pins_and_verification_script_unchanged": true,
+    "existing_human_specification_approval_preserved": true,
+    "new_human_specification_approval_recorded": false,
+    "documentation_correspondence_review": "Assistant review against the actual source declarations, including a separate semantic review of hypotheses, domains and quantifier order.",
+    "source_manifest_files_checked": 42,
+    "source_manifest_hashes_matching": 42,
+    "build_exit_code": 0,
+    "build_jobs": 7458,
+    "project_warnings": 0,
+    "automatic_audit_declarations": 691,
+    "automatic_audit_exit_code": 0,
+    "kernel_replay_exit_code": 0,
+    "kernel_replay_is_independent_implementation": false,
+    "evidence_files": [
+      "verification/foundation_2026_12_07/STATUS.md",
+      "verification/foundation_2026_12_07/STATUS.json",
+      "verification/foundation_2026_12_07/source-check.json",
+      "verification/foundation_2026_12_07/documentation-check.json"
+    ],
+    "next_planned_step": "Integrate the separately recovered constant-band and conditional almost-all formalisation; this step has not started."
   }
 }

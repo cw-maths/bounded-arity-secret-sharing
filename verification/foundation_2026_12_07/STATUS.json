@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "scope": "Fresh verification of the existing mathematical development during documentation-only foundation consolidation; no new results.",
+  "base_commit": "08d2613ba23ab629cb86d31b0152bcab9b1c8eff",
+  "checked_source_manifest": "../release_sources.json",
+  "source_check": "source-check.json",
+  "source_files_checked": 42,
+  "source_hashes_matching_recorded_release": 42,
+  "all_lean_sources_covered": true,
+  "dependency_revisions_checked": 9,
+  "dependency_revisions_matching_manifest": 9,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "lean_compiler_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "platform": "x86_64-unknown-linux-gnu",
+  "command": [
+    "bash",
+    "scripts/verify.sh",
+    "--fresh-build"
+  ],
+  "returncode": 0,
+  "started_at_utc": "2026-12-07T09:30:21.712202+00:00",
+  "finished_at_utc": "2026-12-07T09:41:06.991882+00:00",
+  "finished_at_hong_kong": "2026-12-07T17:41:06.991882+08:00",
+  "elapsed_seconds": 645.28,
+  "stage_exit_code_evidence": "The unchanged set -euo pipefail verification script reached PASS; every required command and pipeline therefore exited successfully. Individual stage durations were not recorded.",
+  "stages": [
+    {
+      "name": "warning_as_error_fresh_source_build",
+      "command": [
+        "lake",
+        "--wfail",
+        "build",
+        "BoundedArity"
+      ],
+      "returncode": 0,
+      "build_jobs": 7458,
+      "warnings": 0,
+      "evidence": "build.log"
+    },
+    {
+      "name": "readable_theorem_and_axiom_audit",
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "AxiomAudit.lean"
+      ],
+      "returncode": 0,
+      "evidence": "declaration-audit.log"
+    },
+    {
+      "name": "project_wide_axiom_audit",
+      "returncode": 0,
+      "audited_declarations": 691,
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "axioms_used": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "violations": [],
+      "tool_commit": "46024e005996495c65ef609368e11ab39c4222e3",
+      "evidence": "axiom-audit.json"
+    },
+    {
+      "name": "fresh_environment_kernel_replay",
+      "command": [
+        "lake",
+        "env",
+        "leanchecker",
+        "--fresh",
+        "--verbose",
+        "BoundedArity"
+      ],
+      "environment": {
+        "LEAN_NUM_THREADS": "1"
+      },
+      "returncode": 0,
+      "same_kernel_implementation": true,
+      "includes_imported_declarations": true,
+      "evidence": "kernel-replay.log"
+    }
+  ],
+  "limitations": [
+    "Kernel replay uses the same Lean kernel implementation; it is not an independently implemented verifier.",
+    "Machine verification checks the formal propositions, not correspondence between prose and intended mathematics.",
+    "The existing human specification approval is preserved; this receipt is not a new human or external mathematical approval.",
+    "The almost-all and constant-band development is not imported in this step."
+  ],
+  "evidence_sha256": {
+    "PASS.txt": "374f85868e9b63c2d5d78b72721e77ecfda08f66150c284fe38ae6f00a71f59b",
+    "axiom-audit-tool-build.log": "d3a4c4db2f592ce2af232e7279b48400f0a18d9ced66d39dcf60d8354f4342c3",
+    "axiom-audit-tool-commit.txt": "673ba001f2c4e042e12136e5307cad43c1a02443ab5e7c565e2e6b52b1592b3f",
+    "axiom-audit.json": "2d1a0538100925d233195cef1d33acf8346534d73319ec0b30f06704da81e083",
+    "build.log": "9794ffd7840da1847ee2078e4ccc191955eefdfa982752788f2a08e065603fc4",
+    "declaration-audit.log": "da24f5a08859e6d879fdd0d3c3557246b6a1f111adc993e058d1274f1f2fbfd5",
+    "environment.txt": "8987cd654b9194b639cf66e269018adc8f9fc96fe09c5f9359f52100eb04922d",
+    "full-verification.log": "e6c19e7b570715c7e4a8b6c457d85fda57477a3ff20ff958c7b15a5d18aa5779",
+    "kernel-replay.log": "2783acb0a72acb3dd42bc4351ef2d6197106da873cf8dbed6e3f452be6769ec6",
+    "source-check.json": "5f843bfe56cd8d72898b9910fc5ff5b8aca86bf0260c73034423ceca2ecff9ec"
+  }
+}
