@@ -251,3 +251,38 @@ open UniversalClique
 #print axioms average_of_channels
 #check maximum_of_channels
 #print axioms maximum_of_channels
+
+-- Finite decoder factorization, with a joint law for both layers of (7).
+#print Replica.read
+#print Replica.product
+#print Replica.base
+#print Replica.site
+#print Replica.siteInput
+#print Replica.pairInput
+#print Replica.DecoderLaw
+#print FiniteScore.Sequential
+#check Replica.product_decoder
+#print axioms Replica.product_decoder
+#check Replica.product_factor
+#print axioms Replica.product_factor
+#print Replica.VisibleInput
+#print Replica.Separated
+#check Replica.separate
+#print axioms Replica.separate
+
+-- Finite projected edges in (11), including extra roles in the full records.
+#print Grid.Visible
+#print Grid.view
+#print Grid.records
+#print Grid.rowPrefix
+#print Grid.colPrefix
+#print Grid.Projected
+#print Grid.Exchangeable
+#check Grid.projected_edge
+#print axioms Grid.projected_edge
+#check Grid.full_records
+#print axioms Grid.full_records
+#print Grid.sampleMarks
+#print Grid.uniform
+#check Grid.sampled_records
+#print axioms Grid.sampled_records

@@ -56,4 +56,8 @@ The open construction must output a common public value and a finite array. [Pub
 
 [PublicSelection](../UniversalClique/PublicSelection.lean) then fixes one public value satisfying the required bounds simultaneously. [transfer_of_channels](../UniversalClique/ChannelExtraction.lean) proves the original finite transfer implication with array price $8(C+2)$ for an original setup of price $C$. This handles the information accounting and the change from countable to finite records.
 
-The next construction must reconcile the decoder with the native reference. A candidate is to draw independent positive copies at the selected roles and retain only the rounded native scores, public decoder probes, and the local and pair outputs. One needs quantitative versions of the replica argument in (7) and the projected-edge argument in (11). Bounding the information cost alone does not give either factorization. In particular, a channel can preserve the original pair answers while leaving the reference far from every allowed array. The tolerance $\eta$ is chosen before the number of keys grows and may be arbitrarily small.
+### 5. Which factorizations are now available?
+
+[The factorization guide](FINITE_FACTORIZATION.md) describes finite versions of the two decoder layers in (7) and the projected-edge estimate in (11). Lean proves a joint TV bound for the site and pair decoder outputs under product replica sampling. Under uniform sampling of physical roles, a single depth gives the projected-edge TV estimates for a prescribed finite family of tests, with both full endpoint records retained.
+
+The remaining construction must make the two comparisons compatible with the outside conditioning and native likelihoods. In particular the native comparison must give the full array law required by `PublicTable.Fits`, including both no-signalling identities. The tolerance $\eta$ is chosen before the number of keys grows and may be arbitrarily small.

@@ -79,7 +79,11 @@ Some ingredients have proofs with their own explicit hypotheses.
 
 [FiniteArray.lean](../UniversalClique/FiniteArray.lean) starts with independent vertices, conditionally independent edges with the two required arm marginals and arbitrary changes of measure. Lean proves that exact singleton privacy and perfect pair decoding force superlinear total divergence. The [finite array review guide](FINITE_ARRAY.md) explains what the sites see, the quantifiers, and the stronger error-tolerant result. The [merged history guide](MERGED_HISTORIES.md) explains the proof.
 
-**Still needed.** [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean) reduces [FiniteTransfer](../UniversalClique/Transfer.lean) to a structural question about a channel on finite records. [The transfer guide](FINITE_TRANSFER.md) describes the construction required, the exact common-reference comparison for (8), and the selection of one public value. The main remaining issues are the decoder factorization and the native vertex and edge laws. The [projected-edge argument](../UniversalClique/ProjectedEdge.lean) now includes both Cauchy–Schwarz steps in (11) under explicit symmetry and measurability hypotheses.
+### Finite decoder and projected-edge factorizations
+
+[Replica.product_decoder](../UniversalClique/DecoderFactor.lean) gives a joint total-variation bound for the two local decoder layers in (7). [Grid.sampled_records](../UniversalClique/GridFactor.lean) gives the projected-edge bound for (11) with full endpoint records and additional outside roles. [The factorization guide](FINITE_FACTORIZATION.md) explains the quantifiers, the two different laws and the limits of these results.
+
+**Still needed.** [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean) reduces [FiniteTransfer](../UniversalClique/Transfer.lean) to constructing a common channel on finite records. [The transfer guide](FINITE_TRANSFER.md) describes the exact comparison for (8) and the selection of one public value. The factorization estimates must still be combined with the native likelihoods and outside conditioning to produce a comparison array with the required vertex, edge and arm laws.
 
 ## Reproduce the checks
 
