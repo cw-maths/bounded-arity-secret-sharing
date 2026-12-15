@@ -1,10 +1,10 @@
 # Universal clique tests for one-bit secret sharing
 
-**Partial Lean formalization, 15 December 2026.** Lean has verified the physical reduction. The proposed superlinear lower bound remains conditional on **one unproved proposition**, `CliqueObstruction`. It contains the main analytic difficulty of the argument.
+**Partial Lean formalization, 16 December 2026.** Lean has verified the physical reduction. The proposed superlinear lower bound remains conditional on **one unproved proposition**, `CliqueObstruction`. It contains the main analytic difficulty of the argument.
 
 The main unconditional statement about physical shares is [`common_setup_from_physical`](../UniversalClique/PhysicalReduction.lean). For all sufficiently large $k$ and every nonnegative integer $c$, any perfect deal of a fair bit on this block with total share entropy at most $cN_k^2$ yields **one** setup on $k$ keys. It implements every requested clique and satisfies both information bounds simultaneously at price $900c$. The keys may be correlated. No such setup is assumed to be present as a separate object inside the scheme.
 
-Lean now [constructs and rules out the finite experiment](MERGED_HISTORIES.md) from two separate histories satisfying explicit local probability, privacy, information and error conditions. Deriving those conditions from a bounded-cost setup remains open.
+Lean has also proved [the finite two-branch obstruction](FINITE_ARRAY.md), including robustness to small errors in the decoder and the reference law. The open transfer from universal keys to those finite arrays is the central remaining issue. The four items below under **What needs a human check first** are unchanged.
 
 The two end results currently have these signatures.
 
@@ -71,11 +71,11 @@ Some ingredients have proofs with their own explicit hypotheses.
 - [Packing](../UniversalClique/Packing.lean), [Jensen](../UniversalClique/Jensen.lean) and [Relabel](../UniversalClique/Relabel.lean) show how a quadratic budget for a cubic packing forces measurability, given the budget and appropriate symmetries. [Anchor](../UniversalClique/Anchor.lean) and [ProductTests](../UniversalClique/ProductTests.lean) give related implications under explicit swap and moment conditions.
 - [RelativeEntropy](../UniversalClique/RelativeEntropy.lean), [Comparison](../UniversalClique/Comparison.lean), [Pinsker](../UniversalClique/Pinsker.lean), [Clipping](../UniversalClique/Clipping.lean) and [ClippingLoss](../UniversalClique/ClippingLoss.lean) handle finite weighted estimates with natural logarithms. [Overlap](../UniversalClique/Overlap.lean) and [ArmEnergy](../UniversalClique/ArmEnergy.lean) handle parts of the comparison of the two secret values.
 
-### A finite contradiction inside the proposed proof
+### The finite two-branch obstruction
 
-[Disjoint.eventual_exclusion](../UniversalClique/LocalExclusion.lean) starts with local vertex and edge laws, two separate histories and a common decoder. Under the information and privacy bounds in the [mathematical guide](MERGED_HISTORIES.md), the two ordinary decoder errors cannot both be small for a large tested pool. Lean constructs the merged law, projects the clipped weights, and bounds the cost of discarding either history. It then applies [Merge.eventual_exclusion](../UniversalClique/FiniteExclusion.lean).
+[FiniteArray.lean](../UniversalClique/FiniteArray.lean) starts with independent vertices, conditionally independent edges with the two required arm marginals and arbitrary changes of measure. Lean proves that exact singleton privacy and perfect pair decoding force superlinear total divergence. The [finite array review guide](FINITE_ARRAY.md) explains what the sites see, the quantifiers, and the stronger error-tolerant result. The [merged history guide](MERGED_HISTORIES.md) explains the proof.
 
-**Still needed.** Derive the local conditional laws and their numerical bounds together from the global reference and branch laws of Lemma 1. Justify approximation for general observation spaces. Build the limiting experiment from bounded-cost setups and verify the transfer of privacy, reconstruction and information costs. The [projected-edge argument](../UniversalClique/ProjectedEdge.lean) now includes both Cauchy–Schwarz steps in (11) under explicit symmetry and measurability hypotheses.
+**Still needed.** [Transfer.lean](../UniversalClique/Transfer.lean) gives a sufficient target called `FiniteTransfer`. Construct the finite tables from bounded-cost setups while preserving the information, privacy and decoding requirements. The manuscript proposes a limiting array and finite approximation. The [projected-edge argument](../UniversalClique/ProjectedEdge.lean) now includes both Cauchy–Schwarz steps in (11) under explicit symmetry and measurability hypotheses.
 
 ## Reproduce the checks
 

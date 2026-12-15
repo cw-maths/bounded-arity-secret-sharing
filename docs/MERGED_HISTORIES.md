@@ -2,9 +2,9 @@
 
 [Back to the one-bit review guide](UNIVERSAL_CLIQUE.md)
 
-**Proved in Lean.** For fixed information budget, two separate histories satisfying the local conditions below cannot both give small decoder error on a sufficiently large tested pool. The proof builds the merged experiment. The main open step within finite Lemma 1 is to obtain these local inputs together from the original global laws. The superlinear lower bound for secret sharing remains conditional on `CliqueObstruction`.
+[The finite array result](FINITE_ARRAY.md) now derives the inputs below from the global vertex and edge kernels. This page explains the intermediate theorem and the estimates behind it.
 
-## What the new theorem assumes
+## What the local theorem assumes
 
 Read [Disjoint.eventual_exclusion, Possible and Sources.Bounds](../UniversalClique/LocalExclusion.lean) together. For every $C\ge 0$ there are $\varepsilon>0$, $R_0>0$ and $M$ such that for **every** tested pool size $n\ge M$ and **every** $R_0\le R<2R_0$, the following finite data cannot exist. All logarithms in the information estimates are natural.
 
@@ -78,8 +78,8 @@ The argument uses the [conditional KL chain rule](../UniversalClique/HistoryChai
 
 [PartitionSampling](../UniversalClique/PartitionSampling.lean) checks a convenient alternative to splitting the sites into three equal pools. Reserve $R$ positions for each history and test the remaining $m-2R$ positions. Choose one uniform permutation and one uniform length $r<R$. Use the first $r$ positions in each reserved group. For either branch separately, Lean proves the correct averages for the history, singleton increment, tested pair and singleton privacy discrepancy. The two histories can therefore use the same permutation and length.
 
-## Where the application still needs work
+## How these inputs are obtained
 
-1. **Derive the record laws.** Prove `Records.Reference` for the original finite array. Verify that the conditional reference records, after reordering the arms, have the local kernel and label distributions above. This includes the conditional product of the columns. Null histories need normalized versions of the local laws.
-2. **Identify the costs.** Show that one and the same choice of data realizes the global history, increment, arm and pair divergences and the decoder and privacy tests. The sampling identities and `Records.bounds` then provide the needed averages. This identification remains to be proved. It is the link between the two finite results.
-3. **Connect to the rest of the proof.** Justify approximation on general observation spaces and construct the limiting array of Section 2 from a setup. [ProjectedEdge](../UniversalClique/ProjectedEdge.lean) proves the two Cauchy–Schwarz steps and resulting zero correlation in (11) under explicit copy, visibility and swap hypotheses. Those hypotheses still need to be verified for the array.
+[ArrayModel.lean](../UniversalClique/ArrayModel.lean) derives the record hypotheses from the original vertex and edge kernels. [ArrayRealizes.lean](../UniversalClique/ArrayRealizes.lean) identifies the one-history site and pair laws, retaining the label available to the decoder. [GlobalMerge.lean](../UniversalClique/GlobalMerge.lean) connects the global cost, error and privacy bounds to the merged experiment. The proof covers histories of zero probability by restricting the estimates to the support and using normalized fallback laws elsewhere.
+
+The remaining transfer from bounded-cost universal setups is described in the [finite array guide](FINITE_ARRAY.md).

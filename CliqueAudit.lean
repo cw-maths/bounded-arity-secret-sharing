@@ -110,6 +110,33 @@ open UniversalClique
 #check Disjoint.eventual_exclusion
 #print axioms Disjoint.eventual_exclusion
 
+-- Global finite arrays. No local-model hypotheses remain here.
+#print ArrayModel.Kernels
+#print ArrayModel.Kernels.draw
+#print ArrayModel.Kernels.law
+#print ArrayModel.tests
+#print HistoryChain.Records.Tests.privacy
+#print HistoryChain.Records.Tests.error
+#print axioms ArrayModel.Kernels.blocks
+#print axioms ArrayModel.Kernels.arms
+#print axioms ArrayModel.Kernels.vertices_given
+#print axioms ArrayModel.Kernels.fillings
+#print axioms ArrayModel.Kernels.model
+#print axioms ArrayModel.Kernels.single_test
+#print axioms ArrayModel.Kernels.productColumns
+#print axioms ArrayModel.Kernels.screen
+#print axioms TaggedPair.identify
+#print axioms ArrayModel.Kernels.realizes
+#print axioms HistoryChain.Records.estimates
+#print axioms HistoryChain.Records.Realizes.feasible
+#check ArrayModel.finite_obstruction
+#check ArrayModel.exact_obstruction
+#print axioms ArrayModel.finite_obstruction
+#print axioms ArrayModel.exact_obstruction
+#print axioms RelativeEntropy.change_reference
+#check ArrayModel.nearby_obstruction
+#print axioms ArrayModel.nearby_obstruction
+
 -- Projected edges in the limiting array, conditional on the stated swaps.
 #print axioms ProjectedEdge.freshCopy_of_swaps
 #print axioms ProjectedEdge.projected_edge_zero
@@ -158,3 +185,14 @@ open UniversalClique
 #check maximum_of_obstruction
 #print axioms average_of_obstruction
 #print axioms maximum_of_obstruction
+
+-- The remaining transfer problem and its consequences.
+#print Approximation
+#print FiniteTransfer
+#check no_approximation
+#print axioms no_approximation
+#print axioms obstruction_of_transfer
+#check average_of_transfer
+#check maximum_of_transfer
+#print axioms average_of_transfer
+#print axioms maximum_of_transfer
