@@ -186,6 +186,25 @@ open UniversalClique
 #print axioms average_of_obstruction
 #print axioms maximum_of_obstruction
 
+-- Finite approximation by rounded observations involving at most two ordinary roles.
+#print FiniteScore.Experiment
+#print FiniteScore.Visible
+#print FiniteScore.view
+#check FiniteScore.packed_gain
+#print axioms FiniteScore.packed_gain
+#check FiniteScore.approximate
+#print axioms FiniteScore.approximate
+
+-- Derive the score hypotheses from laws on raw observations.
+#print FiniteScore.Native
+#print FiniteScore.Symmetric
+#print FiniteScore.IndependentProbes
+#print FiniteScore.ratio
+#check FiniteScore.Native.experiment
+#print axioms FiniteScore.Native.experiment
+#check FiniteScore.approximate_native
+#print axioms FiniteScore.approximate_native
+
 -- The remaining transfer problem and its consequences.
 #print Approximation
 #print FiniteTransfer

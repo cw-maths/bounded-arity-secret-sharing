@@ -71,6 +71,10 @@ Some ingredients have proofs with their own explicit hypotheses.
 - [Packing](../UniversalClique/Packing.lean), [Jensen](../UniversalClique/Jensen.lean) and [Relabel](../UniversalClique/Relabel.lean) show how a quadratic budget for a cubic packing forces measurability, given the budget and appropriate symmetries. [Anchor](../UniversalClique/Anchor.lean) and [ProductTests](../UniversalClique/ProductTests.lean) give related implications under explicit swap and moment conditions.
 - [RelativeEntropy](../UniversalClique/RelativeEntropy.lean), [Comparison](../UniversalClique/Comparison.lean), [Pinsker](../UniversalClique/Pinsker.lean), [Clipping](../UniversalClique/Clipping.lean) and [ClippingLoss](../UniversalClique/ClippingLoss.lean) handle finite weighted estimates with natural logarithms. [Overlap](../UniversalClique/Overlap.lean) and [ArmEnergy](../UniversalClique/ArmEnergy.lean) handle parts of the comparison of the two secret values.
 
+### Finite approximation of the native likelihoods
+
+[NativeScores.lean](../UniversalClique/NativeScores.lean) proves **approximate_native**, a finite substitute for the measurability conclusion of (6). Under explicit conditions on a pair of finite laws, higher-order likelihoods can be approximated in reference mean absolute error using rounded observations involving at most two ordinary keys and any number of the designated synthetic keys. The number of roles and the rounding grid are chosen before the laws. [The score guide](FINITE_SCORES.md) explains the hypotheses, the product test and the missing connection to countable setups.
+
 ### The finite two-branch obstruction
 
 [FiniteArray.lean](../UniversalClique/FiniteArray.lean) starts with independent vertices, conditionally independent edges with the two required arm marginals and arbitrary changes of measure. Lean proves that exact singleton privacy and perfect pair decoding force superlinear total divergence. The [finite array review guide](FINITE_ARRAY.md) explains what the sites see, the quantifiers, and the stronger error-tolerant result. The [merged history guide](MERGED_HISTORIES.md) explains the proof.
