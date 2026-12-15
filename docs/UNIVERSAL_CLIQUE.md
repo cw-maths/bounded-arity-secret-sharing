@@ -83,6 +83,8 @@ Some ingredients have proofs with their own explicit hypotheses.
 
 [Replica.product_decoder](../UniversalClique/DecoderFactor.lean) gives a joint total-variation bound for the two local decoder layers in (7). [Grid.sampled_records](../UniversalClique/GridFactor.lean) gives the projected-edge bound for (11) with full endpoint records and additional outside roles. [The factorization guide](FINITE_FACTORIZATION.md) explains the quantifiers, the two different laws and the limits of these results.
 
+[ArmRepair.repair_array](../UniversalClique/PublicRepair.lean) constructs exact no-signalling comparison arrays with an explicit error bound from the vertex, edge and arm prediction errors. [The native array guide](NATIVE_ARRAY.md) explains the shared sample, public disclosure estimates, and the remaining application to the native records.
+
 **Still needed.** [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean) reduces [FiniteTransfer](../UniversalClique/Transfer.lean) to constructing a common channel on finite records. [The transfer guide](FINITE_TRANSFER.md) describes the exact comparison for (8) and the selection of one public value. The factorization estimates must still be combined with the native likelihoods and outside conditioning to produce a comparison array with the required vertex, edge and arm laws.
 
 ## Reproduce the checks

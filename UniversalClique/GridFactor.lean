@@ -34,26 +34,36 @@ def Projected (p : Ω → ℝ) (m : Marks 1 R Ω Y) (φ : Y → A) (d q : ℕ) (
       (fun w => marginal (fun z => p z *
         kernel p (φ ∘ edge m 0 0) (view m 0 0 d) z w.1) u w.2) ≤ ε
 
-theorem full_records (J Y A : Type) [Fintype J] [Fintype Y] [Fintype A]
-    (e q : ℕ) (ε : ℝ) (hε : 0 < ε) :
+/-- The number of extra roles can be any prescribed function of the
+chosen depth, including a further sampling budget at that depth. -/
+theorem full_span (J Y A : Type) [Fintype J] [Fintype Y] [Fintype A]
+    (e : ℕ) (q : ℕ → ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, e < N ∧ ∀ R ≥ N, ∀ (Ω : Type) [Fintype Ω] (p : Ω → ℝ)
       (m : J → Marks 1 R Ω Y) (φ : J → Y → A),
       (∀ z, 0 ≤ p z) → (∑ z, p z = 1) → (∀ j, Grid.Exchangeable p (m j)) →
-      ∃ d : ℕ, e ≤ d ∧ d + q ≤ N ∧ ∀ j, Projected p (m j) (φ j) d q ε := by
-  obtain ⟨N,hN,H⟩ := adaptive_tv J A (Record Y) e q ε hε
+      ∃ d : ℕ, e ≤ d ∧ d + q d ≤ N ∧ ∀ j, Projected p (m j) (φ j) d (q d) ε := by
+  obtain ⟨N,hN,H⟩ := adaptive_span J A (Record Y) e q ε hε
   refine ⟨N,hN,?_⟩
   intro R hR Ω _ p m φ hp hp1 hs
   obtain ⟨d,hd,hq,ht⟩ := H R hR Ω Y p m φ hp hp1 hs
   refine ⟨d,hd,hq,?_⟩
   intro j U _ u hu
-  have hh := ht j (Record Y R) (encode (m j) (d+q)) (colPrefix (m j) (d+q))
+  have hh := ht j (Record Y R) (encode (m j) (d+q d)) (colPrefix (m j) (d+q d))
     (encode_reads _ _) (fun _ _ h => h)
   refine forget_tv p (φ j ∘ edge (m j) 0 0) (view (m j) 0 0 d)
-    (fun z => (encode (m j) (d+q) z,colPrefix (m j) (d+q) z)) u ?_ ε hh
+    (fun z => (encode (m j) (d+q d) z,colPrefix (m j) (d+q d) z)) u ?_ ε hh
   intro x y h
   have hcol := congrArg Prod.snd h
   exact hu x y (Prod.ext (read_encode _ _ (hq.trans hR) x y (congrArg Prod.fst h))
     hcol)
+
+theorem full_records (J Y A : Type) [Fintype J] [Fintype Y] [Fintype A]
+    (e q : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, e < N ∧ ∀ R ≥ N, ∀ (Ω : Type) [Fintype Ω] (p : Ω → ℝ)
+      (m : J → Marks 1 R Ω Y) (φ : J → Y → A),
+      (∀ z, 0 ≤ p z) → (∑ z, p z = 1) → (∀ j, Grid.Exchangeable p (m j)) →
+      ∃ d : ℕ, e ≤ d ∧ d + q ≤ N ∧ ∀ j, Projected p (m j) (φ j) d q ε :=
+  full_span J Y A e (fun _ => q) ε hε
 
 /-- A single uniform injection of the role labels instantiates the
 exchangeability assumption for every member of the family. -/

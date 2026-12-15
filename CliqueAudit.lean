@@ -286,3 +286,32 @@ open UniversalClique
 #print Grid.uniform
 #check Grid.sampled_records
 #print axioms Grid.sampled_records
+
+-- Conditioning on public marks and constructing exact array kernels.
+#print ArmRepair.err
+#print ArmRepair.rest
+#print ArmRepair.charge
+#print ArmRepair.update
+#check ArmRepair.err_average
+#print axioms ArmRepair.err_average
+#check ArmRepair.repair_edge
+#print axioms ArmRepair.repair_edge
+#check ArmRepair.resample_all
+#print axioms ArmRepair.resample_all
+#check Grid.Projected.after_reveal
+#print axioms Grid.Projected.after_reveal
+#check ArmRepair.disclose_vertices
+#print axioms ArmRepair.disclose_vertices
+#check ArmRepair.repair_array
+#print axioms ArmRepair.repair_array
+
+-- Fixed vertex features and a shared sample with growing vertex alphabets.
+#print Grid.vertex
+#print Grid.outside
+#print Grid.subMarks
+#check Grid.vertex_factor
+#print axioms Grid.vertex_factor
+#check Grid.full_span
+#print axioms Grid.full_span
+#check Grid.joint_window
+#print axioms Grid.joint_window

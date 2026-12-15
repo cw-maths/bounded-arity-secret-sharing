@@ -3,8 +3,10 @@ module
 public import UniversalClique.Activation
 public import UniversalClique.Anchor
 public import UniversalClique.ArmBudget
+public import UniversalClique.ArmComplete
 public import UniversalClique.ArmEnergy
 public import UniversalClique.ArmProduct
+public import UniversalClique.ArmTrim
 public import UniversalClique.ArrayArms
 public import UniversalClique.ArrayBanks
 public import UniversalClique.ArrayBlocks
@@ -22,6 +24,7 @@ public import UniversalClique.ArrayReading
 public import UniversalClique.ArrayRealizes
 public import UniversalClique.ArrayRecords
 public import UniversalClique.ArrayRefresh
+public import UniversalClique.ArrayRepair
 public import UniversalClique.ArrayScreens
 public import UniversalClique.ArraySide
 public import UniversalClique.ArraySingle
@@ -66,6 +69,7 @@ public import UniversalClique.CouplingFills
 public import UniversalClique.DecoderFactor
 public import UniversalClique.DecoderLayers
 public import UniversalClique.DisjointBanks
+public import UniversalClique.EdgeError
 public import UniversalClique.EntropyCore
 public import UniversalClique.EventScreens
 public import UniversalClique.Experiment
@@ -106,10 +110,14 @@ public import UniversalClique.GridRecords
 public import UniversalClique.GridRefinement
 public import UniversalClique.GridResidual
 public import UniversalClique.GridRestriction
+public import UniversalClique.GridReveal
 public import UniversalClique.GridSample
 public import UniversalClique.GridSides
+public import UniversalClique.GridSubsample
+public import UniversalClique.GridVertices
 public import UniversalClique.GridView
 public import UniversalClique.GridVisible
+public import UniversalClique.GridWindow
 public import UniversalClique.HistoryChain
 public import UniversalClique.HistoryChoice
 public import UniversalClique.HistoryColumns
@@ -181,8 +189,10 @@ public import UniversalClique.ProductTests
 public import UniversalClique.ProjectedEdge
 public import UniversalClique.Projection
 public import UniversalClique.PublicKL
+public import UniversalClique.PublicRepair
 public import UniversalClique.PublicSelection
 public import UniversalClique.PublicTable
+public import UniversalClique.PublicVertices
 public import UniversalClique.RawCorrelation
 public import UniversalClique.ReadTwo
 public import UniversalClique.RecordObservation
@@ -201,7 +211,9 @@ public import UniversalClique.ReplicaProduct
 public import UniversalClique.ReplicaSeparate
 public import UniversalClique.ReplicaSites
 public import UniversalClique.ReplicaView
+public import UniversalClique.ResampleEdges
 public import UniversalClique.Retained
+public import UniversalClique.RevealMark
 public import UniversalClique.RoleSample
 public import UniversalClique.RoundedGain
 public import UniversalClique.Rule

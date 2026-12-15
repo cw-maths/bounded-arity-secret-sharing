@@ -23,13 +23,15 @@ namespace UniversalClique.Grid
 open Finset FiniteScore RelativeEntropy
 open scoped Classical
 
-theorem adaptive_tv (J A : Type) [Fintype J] [Fintype A]
-    (B : ℕ → Type) [∀ t, Fintype (B t)] (e q : ℕ) (ε : ℝ) (hε : 0 < ε) :
+/-- The number of extra roles can be any prescribed function of the
+chosen depth, including a further sampling budget at that depth. -/
+theorem adaptive_span (J A : Type) [Fintype J] [Fintype A]
+    (B : ℕ → Type) [∀ t, Fintype (B t)] (e : ℕ) (q : ℕ → ℕ) (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, e < N ∧ ∀ R ≥ N, ∀ (Ω Y : Type) [Fintype Ω] (p : Ω → ℝ)
       (m : J → Marks 1 R Ω Y) (φ : J → Y → A),
       (∀ z, 0 ≤ p z) → (∑ z, p z = 1) → (∀ j, Grid.Exchangeable p (m j)) →
-      ∃ d : ℕ, e ≤ d ∧ d + q ≤ N ∧ ∀ j (C : Type) [Fintype C] (u : Ω → B (d+q)) (v : Ω → C),
-        Reads (rowPrefix (m j) (d+q)) u → Reads (colPrefix (m j) (d+q)) v →
+      ∃ d : ℕ, e ≤ d ∧ d + q d ≤ N ∧ ∀ j (C : Type) [Fintype C] (u : Ω → B (d+q d)) (v : Ω → C),
+        Reads (rowPrefix (m j) (d+q d)) u → Reads (colPrefix (m j) (d+q d)) v →
         MergeUpper.tv (marginal p (fun z => (φ j (edge (m j) 0 0 z),u z,v z)))
           (fun w => marginal (fun z => p z *
             kernel p (φ j ∘ edge (m j) 0 0) (view (m j) 0 0 d) z w.1)
@@ -41,9 +43,9 @@ theorem adaptive_tv (J A : Type) [Fintype J] [Fintype A]
     linarith only [he,hδ]
   choose n D hn _ H using fun t => fresh_grid A (B t) (ε/2) (half_pos hε)
   let length (t : ℕ) := (D t + 1) * n t
-  let next (r : ℕ) := r + q + length (e+r+q)
+  let next (r : ℕ) := r + q (e+r) + length (e+r+q (e+r))
   have hnxt (r : ℕ) : r < next r := by
-    have hpos : 0 < length (e+r+q) := Nat.mul_pos (Nat.succ_pos _) (hn _)
+    have hpos : 0 < length (e+r+q (e+r)) := Nat.mul_pos (Nat.succ_pos _) (hn _)
     unfold next
     omega
   obtain ⟨N,hN,K⟩ := stable_jump (Fintype.card (J × A)) δ hδ next hnxt
@@ -55,7 +57,7 @@ theorem adaptive_tv (J A : Type) [Fintype J] [Fintype A]
   obtain ⟨r,hr,hen⟩ := K _ univ (fun b t => energy p (X b) (h b t)) card_univ.le
     (energy_bounds p X h _ hp hp1 (fun _ _ => atom_bounds _ _))
     (fun b _ => monotone_nat_of_le_succ (energy_mono p X h hp hmono b))
-  let t := e+r+q
+  let t := e+r+q (e+r)
   have hn' : e + next r = t + (D t + 1) * n t := by simp only [next,length,t,Nat.add_assoc]
   have hl : t + (D t + 1) * n t ≤ e+N := hn' ▸ Nat.add_le_add_left hr e
   have hle : t ≤ e+N := (Nat.le_add_right _ _).trans hl
@@ -69,7 +71,7 @@ theorem adaptive_tv (J A : Type) [Fintype J] [Fintype A]
   have hco := coarse_view (m j) f i hi t l
   have hfi := fine_view (m j) f i hi t l (Nat.le_add_right _ _) hf
   have hck : Reads (view (restrictGrid (m j) f t) i i l) (view (m j) 0 0 (e+r)) :=
-    fun x y he => view_mono _ _ _ (Nat.le_add_right _ q) x y (hco x y he)
+    fun x y he => view_mono _ _ _ (Nat.le_add_right _ (q (e+r))) x y (hco x y he)
   refine (coarsen_tv p (φ j ∘ edge (m j) 0 0) _ _ _ (fun z => (u z,v z))
     δ (ε/2) hp hp1 hck hfi ?_ hg).trans ht
   intro a
@@ -77,5 +79,18 @@ theorem adaptive_tv (J A : Type) [Fintype J] [Fintype A]
   unfold h at ha
   rw [hn'] at ha
   exact ha
+
+theorem adaptive_tv (J A : Type) [Fintype J] [Fintype A]
+    (B : ℕ → Type) [∀ t, Fintype (B t)] (e q : ℕ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, e < N ∧ ∀ R ≥ N, ∀ (Ω Y : Type) [Fintype Ω] (p : Ω → ℝ)
+      (m : J → Marks 1 R Ω Y) (φ : J → Y → A),
+      (∀ z, 0 ≤ p z) → (∑ z, p z = 1) → (∀ j, Grid.Exchangeable p (m j)) →
+      ∃ d : ℕ, e ≤ d ∧ d + q ≤ N ∧ ∀ j (C : Type) [Fintype C] (u : Ω → B (d+q)) (v : Ω → C),
+        Reads (rowPrefix (m j) (d+q)) u → Reads (colPrefix (m j) (d+q)) v →
+        MergeUpper.tv (marginal p (fun z => (φ j (edge (m j) 0 0 z),u z,v z)))
+          (fun w => marginal (fun z => p z *
+            kernel p (φ j ∘ edge (m j) 0 0) (view (m j) 0 0 d) z w.1)
+              (fun z => (u z,v z)) w.2) ≤ ε :=
+  adaptive_span J A B e (fun _ => q) ε hε
 
 end UniversalClique.Grid
