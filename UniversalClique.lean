@@ -16,12 +16,16 @@ public import UniversalClique.Experiment
 public import UniversalClique.Extraction
 public import UniversalClique.FiniteEntropy
 public import UniversalClique.FiniteExclusion
+public import UniversalClique.HistoryChain
 public import UniversalClique.HistoryChoice
+public import UniversalClique.HistoryRecords
 public import UniversalClique.Jensen
 public import UniversalClique.KLPacking
 public import UniversalClique.KeyCorrelation
 public import UniversalClique.KeyCost
+public import UniversalClique.LabelProjection
 public import UniversalClique.LevelSize
+public import UniversalClique.MeanTest
 public import UniversalClique.MergeLower
 public import UniversalClique.MergeObstruction
 public import UniversalClique.MergeTest

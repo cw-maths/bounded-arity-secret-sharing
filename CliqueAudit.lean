@@ -58,6 +58,12 @@ open UniversalClique
 #print axioms RelativeEntropy.arm_budget_marginals
 #print axioms HistoryChoice.column_KL_bound
 #print axioms HistoryChoice.two_branch_bounds
+#print axioms HistoryChain.kl_chain
+#print axioms HistoryChain.pair_chain
+#print axioms HistoryChain.Records.bounds
+#print axioms RelativeEntropy.clipping_bound_projected
+#print axioms Merge.Raw.branch_tilt_eq
+#print axioms RelativeEntropy.projected_mean_test
 #print axioms PairLaw.centered_identity
 #print axioms PairLaw.pair_bound
 #print axioms PairLaw.of_separate
