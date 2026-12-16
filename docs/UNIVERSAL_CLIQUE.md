@@ -4,7 +4,7 @@
 
 The first reduction from physical shares is [`common_setup_from_physical`](../UniversalClique/PhysicalReduction.lean). For all sufficiently large $k$ and every nonnegative integer $c$, any perfect deal of a fair bit on this block with total share entropy at most $cN_k^2$ yields **one** setup on $k$ keys. It implements every requested clique and satisfies both information bounds simultaneously at price $900c$. The keys may be correlated. No such setup is assumed to be present as a separate object inside the scheme.
 
-[physical_scores](../UniversalClique/PhysicalScores.lean) now gives a single finite setup from the same physical premise, with exact privacy, arbitrarily accurate simultaneous decoding, native likelihood predictors and a common reference for both secret values. Lean also proves [the finite two-branch obstruction](FINITE_ARRAY.md). The open step is [constructing a common observation channel](FINITE_TRANSFER.md) that connects these results. The four items below under **What needs a human check first** are unchanged.
+[physical_scores](../UniversalClique/PhysicalScores.lean) now gives a single finite setup from the same physical premise, with exact privacy, arbitrarily accurate simultaneous decoding, native likelihood predictors and a common reference for both secret values. Lean also proves [the finite two-branch obstruction](FINITE_ARRAY.md). A [common channel](NATIVE_ARRAY.md) now gives the native array approximation for the split reference. The open step is [incorporating the decoder observations](FINITE_TRANSFER.md) with the required local structure. The four items below under **What needs a human check first** are unchanged.
 
 The original conditional implications remain available.
 
@@ -83,9 +83,9 @@ Some ingredients have proofs with their own explicit hypotheses.
 
 [Replica.product_decoder](../UniversalClique/DecoderFactor.lean) gives a joint total-variation bound for the two local decoder layers in (7). [Grid.sampled_records](../UniversalClique/GridFactor.lean) gives the projected-edge bound for (11) with full endpoint records and additional outside roles. [The factorization guide](FINITE_FACTORIZATION.md) explains the quantifiers, the two different laws and the limits of these results.
 
-[ArmRepair.repair_array](../UniversalClique/PublicRepair.lean) constructs exact no-signalling comparison arrays with an explicit error bound from the vertex, edge and arm prediction errors. [The native array guide](NATIVE_ARRAY.md) explains the shared sample, public disclosure estimates, and the remaining application to the native records.
+[Native.split_array](../UniversalClique/NativeSplit.lean) now proves the native approximation for rounded likelihoods of the actual keys. It uses the same [outside channel](../UniversalClique/NativeChannel.lean) for both secret branches and the split reference. [channel_private](../UniversalClique/NativeExtendedPrivacy.lean) gives exact singleton privacy with the original message. [channel_decodes](../UniversalClique/NativeDecoder.lean) bounds the pair error with the original keys. The [native array guide](NATIVE_ARRAY.md) explains which observations these results use.
 
-**Still needed.** [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean) reduces [FiniteTransfer](../UniversalClique/Transfer.lean) to constructing a common channel on finite records. [The transfer guide](FINITE_TRANSFER.md) describes the exact comparison for (8) and the selection of one public value. The factorization estimates must still be combined with the native likelihoods and outside conditioning to produce a comparison array with the required vertex, edge and arm laws.
+**Still needed.** The array approximation currently applies after forgetting the message. The pair tests still use the original keys and message. We need a joint comparison that implements the decoder tests with public, site and pair observations of the array. [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean) specifies the required final channel. The [transfer guide](FINITE_TRANSFER.md) describes the comparison for (8) and the selection of one public value.
 
 ## Reproduce the checks
 

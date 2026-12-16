@@ -315,3 +315,60 @@ open UniversalClique
 #print axioms Grid.full_span
 #check Grid.joint_window
 #print axioms Grid.joint_window
+
+-- The finite native experiment. All projections use the same two prefixes.
+#print Native.Data
+#print Native.block
+#print Native.tile
+#print Native.feature
+#print Native.history
+#print Native.edges
+#print ArmRepair.Four
+#print ArmRepair.announced
+#print Native.Models
+#print Native.Sampled
+#check Native.projected_view
+#print axioms Native.projected_view
+#check Native.four_predictions
+#print axioms Native.four_predictions
+#check ArmRepair.disclose_array
+#print axioms ArmRepair.disclose_array
+#check Native.sampled_array
+#print axioms Native.sampled_array
+
+-- Actual keys with independent probes and finite likelihood observations.
+#print FiniteSetup.probed
+#print FiniteSetup.keyTable
+#check FiniteSetup.keyTable_view
+#print axioms FiniteSetup.keyTable_view
+#check design_for_key_tables
+#print axioms design_for_key_tables
+#check Native.key_array
+#print axioms Native.key_array
+#check Native.key_private
+#print axioms Native.key_private
+
+-- The split reference still retains the original message. The model
+-- estimate in split_array applies after forgetting that coordinate.
+#print Native.selected
+#print Native.outsiders
+#print FiniteSetup.extend
+#print Native.channel
+#check Native.selected_disjoint
+#print axioms Native.selected_disjoint
+#check FiniteSetup.extend_project
+#print axioms FiniteSetup.extend_project
+#check Native.channel_ref
+#print axioms Native.channel_ref
+#check Native.channel_actual
+#print axioms Native.channel_actual
+#check Native.split_array
+#print axioms Native.split_array
+#check FiniteSetup.extend_private
+#print axioms FiniteSetup.extend_private
+#print Native.privateView
+#check Native.channel_private
+#print axioms Native.channel_private
+#print Native.rawTest
+#check Native.channel_decodes
+#print axioms Native.channel_decodes
