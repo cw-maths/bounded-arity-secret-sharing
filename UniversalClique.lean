@@ -347,6 +347,7 @@ public import UniversalClique.TableChoice
 public import UniversalClique.TableComparison
 public import UniversalClique.TableDrift
 public import UniversalClique.TableEnergy
+public import UniversalClique.TableFineInput
 public import UniversalClique.TableGap
 public import UniversalClique.TableInverse
 public import UniversalClique.TableLayout
@@ -360,6 +361,7 @@ public import UniversalClique.TablePublicLaw
 public import UniversalClique.TableRead
 public import UniversalClique.TableRecords
 public import UniversalClique.TableRecover
+public import UniversalClique.TableRefinement
 public import UniversalClique.TableSearch
 public import UniversalClique.TableShort
 public import UniversalClique.TableTransport

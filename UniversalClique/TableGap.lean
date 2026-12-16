@@ -65,7 +65,7 @@ theorem announcement_gap (hm : 2 ≤ m) (hR : ∀ i, m ≤ (R i).R)
       have hdn : n ≤ d*n := Nat.le_mul_of_pos_left n hd
       rw [Fintype.card_fin]
       omega
-    obtain ⟨e,b,j₀,g,L₀,_,_,_,hL₀,ha,hpub,hr,hgap,_⟩ :=
+    obtain ⟨e,b,j₀,g,L₀,_,_,_,hL₀,ha,_,_,_,hpub,hr,hgap,_⟩ :=
       H hs f hf hl hcount hp (show d*n ≤ Fintype.card (R i).E by omega) hP (R i).hk
         j hj (by omega) hu (probes i) (R i).v (hw i) (R i).p (R i).hp (ρ i) (tests i)
     let A : Candidate (R i) m := ⟨n,d,s,D,l,L₀,↥F,Fin (N+1),r₀,ρ i,a,O,V,e,b,

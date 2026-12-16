@@ -95,7 +95,9 @@ Some ingredients have proofs with their own explicit hypotheses.
 
 [short_private](../UniversalClique/TableLocal.lean) proves local readout of the short predictors on the array. [pair_search and site_search](../UniversalClique/TableDrift.lean) choose them before fixing the slots. The actual-branch estimates apply at later common placements for refinements satisfying the readout and version conditions.
 
-**Still needed.** [The next step](SPLIT_DECODER.md#exact-resumption-point) is to prove that the fine repair inputs recover those short predictors with outside zero copies hidden, then use one layout and rounding for the reference and actual estimates. A common realization with private seeds must then satisfy [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean). The [transfer guide](FINITE_TRANSFER.md) describes the comparison for (8) and the selection of one public value.
+[repair_reads](../UniversalClique/TableRefinement.lean) proves that the fine repair inputs recover the short predictors with outside zero copies hidden. [fine_input](../UniversalClique/TableFineInput.lean) bounds the resources for the upper observation in both comparisons.
+
+**Still needed.** [The next step](SPLIT_DECODER.md#exact-resumption-point) is to assemble these choices at one common array and implement the coarse kernels for every replacement history. A common realization with private seeds must then satisfy [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean). The [transfer guide](FINITE_TRANSFER.md) describes the comparison for (8) and the selection of one public value.
 
 ## Reproduce the checks
 

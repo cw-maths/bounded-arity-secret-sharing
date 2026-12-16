@@ -714,3 +714,15 @@ open UniversalClique
 #print axioms Native.Table.pair_search
 #check Native.Table.site_search
 #print axioms Native.Table.site_search
+#check Native.Table.local_eq
+#print axioms Native.Table.local_eq
+#check Native.Table.target_surjective
+#print axioms Native.Table.target_surjective
+#check Native.Table.native_refinement
+#print axioms Native.Table.native_refinement
+#check Native.Table.local_refinement
+#print axioms Native.Table.local_refinement
+#check Native.Table.repair_reads
+#print axioms Native.Table.repair_reads
+#check Native.Table.fine_input
+#print axioms Native.Table.fine_input

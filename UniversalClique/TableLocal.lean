@@ -27,7 +27,7 @@ variable {n m d k R D t c L u s : ℕ} {P E X Y Z B : Type}
 local notation "A" => a.trans b
 local notation "dec" => assignedTest test a
 
-private theorem local_eq
+theorem local_eq
     (ha : ∀ q : Selection P E k R, a.trans (restrictSample e q) = keyTargets q.1 f q.2)
     (ht : SymmetricTests test) (S : Finset (Fin m)) (hS : S.card ≤ 2)
     (hL : L ≤ c) (hc : c ≤ t) {w w' : Experiment k t R X P E × X}
@@ -72,6 +72,7 @@ theorem short_private [Fintype P] [Fintype E] (hs : s ≤ R) (hf : Placed s f)
       (∀ q : Selection P E k R, a.trans (restrictSample e q) = keyTargets q.1 f q.2) ∧
       (∀ q : Selection P E k R, ∀ z, restrictSample e q (.inr z) = q.1 (.inr (ι (σ z)))) ∧
       (∀ q : Selection P E k R, ∀ l, O.map (restrictSample e q) ⊆ outsiders hs f l q) ∧
+      (∀ x ∈ U, ∃ i, At k e x i ∧ Available f s i (active O x)) ∧
       ∀ {u t c L : ℕ} {X Y Z : Type} [Fintype X] [Fintype B] [Fintype Y] [Inhabited Y]
         (l : ℕ) (hu : u ≤ t) (hc : c ≤ t) (hL : L ≤ c), L ≤ u →
         ∀ (b : FiniteScore.Sample n d k) (v : FiniteSetup k X) (p : X → Fin k → X → ℝ)
@@ -91,7 +92,7 @@ theorem short_private [Fintype P] [Fintype E] (hs : s ≤ R) (hf : Placed s f)
           (pub w,(out w).1 j.val.1,(out w).1 j.val.2,(out w).2 j.val,
             mix j.val.1 w,mix j.val.2 w)) (obs (endpoints j)) := by
   obtain ⟨e,ha,hz,ho,h⟩ := short_layout (k := k) hs f hf a O U hdj hfull hO hP (σ.trans ι)
-  refine ⟨e,ha,hz,ho,?_⟩
+  refine ⟨e,ha,hz,ho,h,?_⟩
   intro u t c L X Y Z _ _ _ _ l hu hc hL hLu b v p r π test ht model M ann pub out mix obs
   have native_eq (S) {w w' : Experiment k t R X P E × X} :=
     private_panel (w := w) (w' := w') hs f S l σ ι hu v p r π e b U a O hU hLu hfull ha hz h model
