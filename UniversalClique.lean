@@ -1,6 +1,7 @@
 module
 
 public import UniversalClique.Activation
+public import UniversalClique.ActualTargetCost
 public import UniversalClique.Anchor
 public import UniversalClique.ArmBudget
 public import UniversalClique.ArmComplete
@@ -66,6 +67,7 @@ public import UniversalClique.CoreInformation
 public import UniversalClique.CorePair
 public import UniversalClique.CoreTagged
 public import UniversalClique.CouplingFills
+public import UniversalClique.DecoderDrift
 public import UniversalClique.DecoderFactor
 public import UniversalClique.DecoderLayers
 public import UniversalClique.DisjointBanks
@@ -171,6 +173,7 @@ public import UniversalClique.NativeDecoderProbesJoint
 public import UniversalClique.NativeDecoderProbesLaw
 public import UniversalClique.NativeDecoderProbesReplica
 public import UniversalClique.NativeDecoderProbesTarget
+public import UniversalClique.NativeDecoderWindow
 public import UniversalClique.NativeDisclosure
 public import UniversalClique.NativeDisclosureArray
 public import UniversalClique.NativeDisclosureEdges
@@ -195,6 +198,8 @@ public import UniversalClique.NativeRecords
 public import UniversalClique.NativeRetained
 public import UniversalClique.NativeScores
 public import UniversalClique.NativeSplit
+public import UniversalClique.NativeStableDecoding
+public import UniversalClique.NativeTargetCost
 public import UniversalClique.NativeTransport
 public import UniversalClique.NativeVertices
 public import UniversalClique.NativeView

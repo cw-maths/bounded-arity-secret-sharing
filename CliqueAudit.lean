@@ -453,3 +453,27 @@ open UniversalClique
 #print axioms FiniteScore.posterior_depth
 #check Native.Models.with_probes
 #print axioms Native.Models.with_probes
+
+-- Target-only changes of measure and stability in the two actual branches.
+#check FiniteSetup.actual_target_cost
+#print axioms FiniteSetup.actual_target_cost
+#check Native.channel_target_cost
+#print axioms Native.channel_target_cost
+#print FiniteScore.Version
+#check FiniteScore.version_exists
+#print axioms FiniteScore.version_exists
+#check FiniteScore.drift_reads
+#print axioms FiniteScore.drift_reads
+#check FiniteScore.driftTest_mean
+#print axioms FiniteScore.driftTest_mean
+#print Native.DriftBound
+#check Native.channel_decoder_window
+#print axioms Native.channel_decoder_window
+#check Native.targetPairBit_eq
+#print axioms Native.targetPairBit_eq
+#check Native.targetSiteBits_eq
+#print axioms Native.targetSiteBits_eq
+#print Native.replacePairs
+#print Native.StableDecoding
+#check Native.physical_decoder_window
+#print axioms Native.physical_decoder_window
