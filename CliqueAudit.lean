@@ -694,3 +694,23 @@ open UniversalClique
 #print axioms Native.Table.announcement_gap
 #check Native.Table.sampled_probes
 #print axioms Native.Table.sampled_probes
+#check Native.symmetric_channel_pair_bits
+#print axioms Native.symmetric_channel_pair_bits
+#check Native.Table.private_panel
+#print axioms Native.Table.private_panel
+#check Native.Table.ordered_public
+#print axioms Native.Table.ordered_public
+#check Native.Table.ordered_site
+#print axioms Native.Table.ordered_site
+#check Native.Table.short_private
+#print axioms Native.Table.short_private
+#check Native.Table.twoWay_eq
+#print axioms Native.Table.twoWay_eq
+#check Native.Table.pair_energy
+#print axioms Native.Table.pair_energy
+#check Native.Table.site_energy
+#print axioms Native.Table.site_energy
+#check Native.Table.pair_search
+#print axioms Native.Table.pair_search
+#check Native.Table.site_search
+#print axioms Native.Table.site_search

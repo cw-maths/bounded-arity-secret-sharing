@@ -93,7 +93,9 @@ Some ingredients have proofs with their own explicit hypotheses.
 
 [outside_layout](../UniversalClique/OutsideLayout.lean) matches the real outsiders of both prefixes, and [channel_ref_decoder](../UniversalClique/OutsideDecoder.lean) proves exact equality of the physical and replica marginals for the joint retained observations. [channel_ref_repair](../UniversalClique/ChannelRepair.lean) therefore applies the split TV estimate directly to the physical channel. The retained panel omits unused zero copies. [split_refined_intervals](../UniversalClique/SplitDecoder.lean) allows finer native marks with the same probe bound whenever they recover the original rounding pointwise.
 
-**Still needed.** [The next step](SPLIT_DECODER.md#exact-resumption-point) is to arrange compatible sample sizes and native observations for the two estimates. The split argument chooses its mark alphabet after fixing the outside count. The array argument chooses its outside count after fixing the marks. A common realization with private seeds must then satisfy [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean). The [transfer guide](FINITE_TRANSFER.md) describes the comparison for (8) and the selection of one public value.
+[short_private](../UniversalClique/TableLocal.lean) proves local readout of the short predictors on the array. [pair_search and site_search](../UniversalClique/TableDrift.lean) choose them before fixing the slots. The actual-branch estimates apply at later common placements for refinements satisfying the readout and version conditions.
+
+**Still needed.** [The next step](SPLIT_DECODER.md#exact-resumption-point) is to prove that the fine repair inputs recover those short predictors with outside zero copies hidden, then use one layout and rounding for the reference and actual estimates. A common realization with private seeds must then satisfy [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean). The [transfer guide](FINITE_TRANSFER.md) describes the comparison for (8) and the selection of one public value.
 
 ## Reproduce the checks
 

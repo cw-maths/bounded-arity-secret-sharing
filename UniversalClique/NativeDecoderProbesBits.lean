@@ -114,10 +114,15 @@ private theorem bad_pair_bound (q : Selection P E k R) (B : Finset (Fin k))
   · exact le_rfl
   exact weights_nn _ _
 
-/-- A single choice of physical tests works for all samplings. The
-error bound is for the entire pair table at once in each branch. -/
-theorem channel_pair_bits (ha : v.Accurate δ) :
-    ∃ a : PhysicalTests k X, ∀ {n d D R t : ℕ} {P E : Type}
+/-- Swapping the two keys and their supplied values leaves the answer
+unchanged. This also applies to probes outside the support of the setup. -/
+def SymmetricTests (a : PhysicalTests k X) : Prop :=
+  ∀ T i j x m u w, a T i j (x,m,u,w) = a T j i (x,m,w,u)
+
+/-- Choose an order by physical key index before evaluating any probes.
+The same good event works simultaneously for both orientations. -/
+theorem symmetric_channel_pair_bits (ha : v.Accurate δ) :
+    ∃ a : PhysicalTests k X, SymmetricTests a ∧ ∀ {n d D R t : ℕ} {P E : Type}
       [Fintype P] [DecidableEq P] [Fintype E] (p : X → Fin k → X → ℝ)
       (hp : v.Marginals p) (hP : 2 * (R+1) ≤ Fintype.card P)
       (hk : Fintype.card P + Fintype.card E ≤ k) (hd : d ≤ R) (f : Slots n D ↪ Slots 1 R)
@@ -125,8 +130,24 @@ theorem channel_pair_bits (ha : v.Accurate δ) :
         let c := channel v p t hp hP hk hd f hf l
         (∑ y, c.law v s y * (if pairBits f (selectDecoder f a) y = answer s then 0 else 1))
           ≤ 2 * δ := by
-  obtain ⟨a,good,hgood,H⟩ := physical_tests v ha
-  refine ⟨a,?_⟩
+  obtain ⟨d₀,good,hgood,hdec⟩ := physical_tests v ha
+  let a : PhysicalTests k X := fun T i j z =>
+    if i < j then d₀ T i j z else if j < i then d₀ T j i (z.1,z.2.1,z.2.2.2,z.2.2.1)
+    else false
+  have H (T : Finset (Fin k)) (ht : 2 ≤ T.card) (i) (hi : i ∈ T) (j) (hj : j ∈ T) (hn : i ≠ j)
+      (z : RecordSpace k X) (hz : good z = true) :
+      a T i j (z.2.1,z.2.2.2 T,z.2.2.1 i,z.2.2.1 j) = z.1 := by
+    rcases hn.lt_or_gt with h|h
+    · simp only [a,ite_eq_left h]
+      exact hdec T ht i hi j hj hn z hz
+    simp only [a,ite_eq_right h.not_gt,ite_eq_left h]
+    exact hdec T ht j hj i hi hn.symm z hz
+  refine ⟨a,?_,?_⟩
+  · intro T i j x m u w
+    rcases lt_trichotomy i j with h|rfl|h
+    · simp only [a,ite_eq_left h,ite_eq_right h.not_gt]
+    · simp [a]
+    simp only [a,ite_eq_left h,ite_eq_right h.not_gt]
   intro n d D R t P E _ _ _ p hp hP hk hd f hf l hn s c
   let g : DecoderFamily n k R P E X := selectDecoder f a
   let F := fun (q : Selection P E k R) (w : Inputs hd f l X q) (_ : FiniteSetup.Probes k t X) =>
@@ -147,5 +168,19 @@ theorem channel_pair_bits (ha : v.Accurate δ) :
     exact H _ ht _ (selectedKey f q i).property _ (selectedKey f q j).property
       (fun e => he.ne ((keyTargets q.1 f q.2).injective e)) z hz
   simp [pairAnswers,answer,he]
+
+/-- A single choice of physical tests works for all samplings. The
+error bound is for the entire pair table at once in each branch. -/
+theorem channel_pair_bits (ha : v.Accurate δ) :
+    ∃ a : PhysicalTests k X, ∀ {n d D R t : ℕ} {P E : Type}
+      [Fintype P] [DecidableEq P] [Fintype E] (p : X → Fin k → X → ℝ)
+      (hp : v.Marginals p) (hP : 2 * (R+1) ≤ Fintype.card P)
+      (hk : Fintype.card P + Fintype.card E ≤ k) (hd : d ≤ R) (f : Slots n D ↪ Slots 1 R)
+      (hf : Placed d f) (l : ℕ), 2 ≤ n → ∀ s,
+        let c := channel v p t hp hP hk hd f hf l
+        (∑ y, c.law v s y * (if pairBits f (selectDecoder f a) y = answer s then 0 else 1))
+          ≤ 2 * δ := by
+  obtain ⟨a,_,h⟩ := symmetric_channel_pair_bits v ha
+  exact ⟨a,h⟩
 
 end UniversalClique.Native

@@ -345,12 +345,17 @@ public import UniversalClique.TableAddress
 public import UniversalClique.TableBlock
 public import UniversalClique.TableChoice
 public import UniversalClique.TableComparison
+public import UniversalClique.TableDrift
+public import UniversalClique.TableEnergy
 public import UniversalClique.TableGap
 public import UniversalClique.TableInverse
 public import UniversalClique.TableLayout
+public import UniversalClique.TableLocal
 public import UniversalClique.TableModel
+public import UniversalClique.TableOrient
 public import UniversalClique.TablePosterior
 public import UniversalClique.TablePrefix
+public import UniversalClique.TablePrivate
 public import UniversalClique.TablePublicLaw
 public import UniversalClique.TableRead
 public import UniversalClique.TableRecords

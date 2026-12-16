@@ -45,7 +45,7 @@ theorem stable_split (m w : ℕ) (hm : 2 ≤ m) (hmw : m ≤ w) (hw : 3 ≤ w)
       w ≤ n ∧ 0 < d ∧ U.card = w ∧ B.card = w-m ∧ Disjoint (univ.map a) B ∧
       univ.map a ∪ B = FiniteScore.native d U ∧ 0 < N ∧
       ∀ k ≥ Fintype.card (Role n d), ∀ (X : Type) [Fintype X] (v : FiniteSetup k X)
-        {δ : ℝ}, v.setup.Within C → v.Accurate δ → ∃ test : PhysicalTests k X,
+        {δ : ℝ}, v.setup.Within C → v.Accurate δ → ∃ test : PhysicalTests k X, SymmetricTests test ∧
       ∀ {D R t : ℕ} {P E : Type} [Fintype P] [Fintype E] (f : Slots m D ↪ Slots 1 R)
         (p : X → Fin k → X → ℝ) (hp : v.Marginals p)
         (hP : 2 * (R+1) ≤ Fintype.card P) (hk : Fintype.card P + Fintype.card E ≤ k)
@@ -69,8 +69,8 @@ theorem stable_split (m w : ℕ) (hm : 2 ≤ m) (hmw : m ≤ w) (hw : 3 ≤ w)
     C τ ε hC hτ hε next (fun i => Nat.lt_trans (Nat.lt_succ_self _) (H i).1)
   refine ⟨n,d,L,r,U,a,B,N,hn,hd,hU,hB,hdj,hfull,hN,?_⟩
   intro k hsize X _ v δ hc ha
-  obtain ⟨test,htest⟩ := channel_pair_bits v ha
-  refine ⟨test,?_⟩
+  obtain ⟨test,hsym,htest⟩ := symmetric_channel_pair_bits v ha
+  refine ⟨test,hsym,?_⟩
   intro D R t P E _ _ f p hp hP hk e b ht panel
   have hmono (S) (i : ℕ) : Reads (panel S (i+1)) (panel S i) :=
     fun z y he => small_mono _ _ (Nat.le_succ i) _ _ he
