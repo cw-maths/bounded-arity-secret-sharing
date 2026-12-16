@@ -39,7 +39,28 @@ theorem local_completion [Nonempty A] (p : Ω → ℝ) (hp : ∀ z, 0 ≤ p z)
     (fun z w he => funext fun _ => reads_pred _ _ _ z w (hr z w he))
     (fun z _ a => (kernel_bound p x s hp z a).1) (kernel_sum p x s hp)
 
-theorem sequential_of_layers [Nonempty A] [Nonempty B]
+/-- The two kernels in the TV approximation are fixed on observations
+of positive reference mass, including when the compared law differs
+from the reference. The conditioning views can be recoded later. -/
+def Predicted (ρ : Ω → ℝ) (s : I → Ω → U) (t : J → Ω → V) (p : Ω → ℝ) (h : Ω → H) (u : I → Ω → B) (v : J → Ω → A)
+    (l : I → H → L) (r : J → (I → B) × H → M) (ε : ℝ) : Prop :=
+  ∃ (F : I → L → B → ℝ) (G : J → M → A → ℝ),
+    (∀ i t b, 0 ≤ F i t b) ∧ (∀ i t, ∑ b, F i t b = 1) ∧
+    (∀ j t a, 0 ≤ G j t a) ∧ (∀ j t, ∑ a, G j t a = 1) ∧
+    (∀ i z, 0 < ρ z → F i (l i (h z)) = kernel ρ (u i) (s i) z) ∧
+    (∀ j z, 0 < ρ z → G j (r j ((fun i => u i z),h z)) = kernel ρ (v j) (t j) z) ∧
+    MergeUpper.tv (marginal p (fun z => ((fun j => v j z),(fun i => u i z),h z)))
+      (fun w => marginal p h w.2.2 * (∏ i, F i (l i w.2.2) (w.2.1 i)) *
+        ∏ j, G j (r j w.2) (w.1 j)) ≤ ε
+
+theorem Predicted.forget {ρ p : Ω → ℝ} {s : I → Ω → U} {t : J → Ω → V}
+    {h : Ω → H} {u : I → Ω → B} {v : J → Ω → A} {l : I → H → L}
+    {r : J → (I → B) × H → M} {ε : ℝ} (hs : Predicted ρ s t p h u v l r ε) :
+    Sequential p h u v l r ε := by
+  obtain ⟨F,G,hF,hF1,hG,hG1,_,_,he⟩ := hs
+  exact ⟨F,G,hF,hF1,hG,hG1,he⟩
+
+theorem predicted_of_layers [Nonempty A] [Nonempty B]
     (p : Ω → ℝ) (h : Ω → H) (u : I → Ω → B) (v : J → Ω → A)
     (l : I → H → L) (r : J → (I → B) × H → M) (s : I → Ω → U) (t : J → Ω → V)
     (ε₁ ε₂ : ℝ) (hp : ∀ z, 0 ≤ p z)
@@ -50,10 +71,10 @@ theorem sequential_of_layers [Nonempty A] [Nonempty B]
         (fun z => ((fun i => u i z),h z)) w.2) ≤ ε₁)
     (h2 : MergeUpper.tv (marginal p (fun z => ((fun i => u i z),h z)))
       (fun w => marginal (fun z => p z * ∏ i, kernel p (u i) (s i) z (w.1 i)) h w.2) ≤ ε₂) :
-    Sequential p h u v l r (ε₁ + ε₂) := by
+    Predicted p s t p h u v l r (ε₁ + ε₂) := by
   choose F hF hF0 hF1 using fun i => local_completion p hp (u i) (s i) _ (hl i)
   choose G hG hG0 hG1 using fun j => local_completion p hp (v j) (t j) _ (hr j)
-  refine ⟨F,G,hF0,hF1,hG0,hG1,?_⟩
+  refine ⟨F,G,hF0,hF1,hG0,hG1,hF,hG,?_⟩
   let P (z : Ω) (b : I → B) := ∏ i, kernel p (u i) (s i) z (b i)
   let Q (z : Ω) (a : J → A) := ∏ j, kernel p (v j) (t j) z (a j)
   let R (w : (I → B) × H) (a : J → A) := ∏ j, G j (r j w) (a j)
@@ -78,5 +99,18 @@ theorem sequential_of_layers [Nonempty A] [Nonempty B]
     · simp [← hz]
     exact congrArg (p z * ·) (prod_congr rfl fun i _ => congrFun (hF i z hz) _)
   simp only [ite_eq_right hx,zero_mul]
+theorem sequential_of_layers [Nonempty A] [Nonempty B]
+    (p : Ω → ℝ) (h : Ω → H) (u : I → Ω → B) (v : J → Ω → A)
+    (l : I → H → L) (r : J → (I → B) × H → M) (s : I → Ω → U) (t : J → Ω → V)
+    (ε₁ ε₂ : ℝ) (hp : ∀ z, 0 ≤ p z)
+    (hl : ∀ i, Reads (fun z => l i (h z)) (s i))
+    (hr : ∀ j, Reads (fun z => r j ((fun i => u i z),h z)) (t j))
+    (h1 : MergeUpper.tv (marginal p (fun z => ((fun j => v j z),(fun i => u i z),h z)))
+      (fun w => marginal (fun z => p z * ∏ j, kernel p (v j) (t j) z (w.1 j))
+        (fun z => ((fun i => u i z),h z)) w.2) ≤ ε₁)
+    (h2 : MergeUpper.tv (marginal p (fun z => ((fun i => u i z),h z)))
+      (fun w => marginal (fun z => p z * ∏ i, kernel p (u i) (s i) z (w.1 i)) h w.2) ≤ ε₂) :
+    Sequential p h u v l r (ε₁ + ε₂) := by
+  exact (predicted_of_layers p h u v l r s t ε₁ ε₂ hp hl hr h1 h2).forget
 
 end UniversalClique.FiniteScore

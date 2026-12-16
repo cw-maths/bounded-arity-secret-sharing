@@ -81,7 +81,7 @@ variable [Fintype X] [Fintype P] [Fintype E]
   (v : FiniteSetup k X) (p : X → Fin k → X → ℝ) (hp : v.Marginals p)
   (hP : 2 * (R+1) ≤ Fintype.card P) (hk : Fintype.card P + Fintype.card E ≤ k)
 
-private theorem channel_nn {b : ℕ} (hd : b ≤ R) (hf : Placed b f) (l : ℕ) (s : Bool)
+theorem channel_nn {b : ℕ} (hd : b ≤ R) (hf : Placed b f) (l : ℕ) (s : Bool)
     (z : Experiment k t R X P E × X) : 0 ≤ (channel v p t hp hP hk hd f hf l).law v s z := by
   let c := channel v p t hp hP hk hd f hf l
   exact sum_nonneg fun j _ => mul_nonneg (c.nn j) (sum_nonneg fun w _ =>

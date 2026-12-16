@@ -25,7 +25,7 @@ private theorem full_refines {I Ω Y : Type} [Fintype I] {D d k : ℕ}
     Reads (block m univ k) (block m S d) :=
   display_reads _ fun _ _ ha => ⟨old_mono h ha.1,subset_univ _⟩
 
-theorem hidden_decoder (V J A : Type) [Fintype V] [Fintype J] [Fintype A] [Nonempty A]
+theorem predicted_hidden_decoder (V J A : Type) [Fintype V] [Fintype J] [Fintype A] [Nonempty A]
     (B : ℕ → Type) [∀ d, Fintype (B d)] [∀ d, Nonempty (B d)]
     (e : ℕ) (C ε : ℝ) (hC : 0 < C) (hε : 0 < ε) (jump : ℕ → ℕ) (hjump : ∀ j, j < jump j) :
     ∃ N : ℕ, e < N ∧ ∀ D ≥ N, ∀ (I W X Y : Type) [Fintype I]
@@ -45,10 +45,10 @@ theorem hidden_decoder (V J A : Type) [Fintype V] [Fintype J] [Fintype A] [Nonem
         Reads (fun z => targetPairInput a (s j) d ((fun i => u d i z),base m k z))
           (small m ((s j).map a) d)) →
       ∃ d k : ℕ, e ≤ d ∧ d ≤ k ∧ jump k ≤ N ∧ ∀ l, k ≤ l → l < jump k →
-        WindowLaw q m a s x (u d) d k l ε := by
+        PredictedWindow (product r p) q m a s x (u d) d k l ε := by
   let δ := ε / 3 / C
   have hδ : 0 < δ := by unfold δ; positivity
-  choose next hn get using fun j => target_window V J A B j δ hδ jump hjump
+  choose next hn get using fun j => predicted_target_window V J A B j δ hδ jump hjump
   obtain ⟨N,hN,H⟩ := hidden_window e next hn δ hδ
   refine ⟨N,hN,?_⟩
   intro D hD I W X Y _ _ _ _ r p f S R L q a s x u m hr hr1 hp hp1 hf hR hL hu hb
@@ -77,12 +77,40 @@ theorem hidden_decoder (V J A : Type) [Fintype V] [Fintype J] [Fintype A] [Nonem
     (fun z z' he => hL _ _ (base_refines m hek _ _ he))
     (block_in_base f S hf l) (full_base m l) hv hb hC.le hu hq
     (hen l (hjd.trans (hdk.trans hkl)) (hl.trans_le hk))
-  have h := sequential_tilt ρ (base m l) (u d) x (fun i => siteInput (a i) k)
+  have h := predicted_tilt ρ (base m l) (u d) x (fun i => siteInput (a i) k)
     (fun i => targetPairInput a (s i) d) q w δ _ C (hs l hkl hl) hw hw' hC.le ht
   have hmul : C * δ = ε / 3 := mul_div_cancel₀ _ hC.ne'
   rw [hmul] at h
   have heq : ε / 3 + 2 * (ε / 3 / 2 + ε / 3 / 2) = ε := by ring
   rw [heq] at h
   exact h
+theorem hidden_decoder (V J A : Type) [Fintype V] [Fintype J] [Fintype A] [Nonempty A]
+    (B : ℕ → Type) [∀ d, Fintype (B d)] [∀ d, Nonempty (B d)]
+    (e : ℕ) (C ε : ℝ) (hC : 0 < C) (hε : 0 < ε) (jump : ℕ → ℕ) (hjump : ∀ j, j < jump j) :
+    ∃ N : ℕ, e < N ∧ ∀ D ≥ N, ∀ (I W X Y : Type) [Fintype I]
+      [Fintype W] [Fintype X] [Fintype Y] (r : W → ℝ) (p : W → I → X → ℝ)
+      (f : Bool → W → (I → Option X) → Y) (S : Finset I)
+      (R L q : Space I W X D → ℝ) (a : V ↪ I) (s : J → Finset V)
+      (x : J → Space I W X D → A) (u : ∀ d, V → Space I W X D → B d),
+      let m := read (D := D) f
+      (∀ w, 0 ≤ r w) → (∑ w, r w = 1) → (∀ w i y, 0 ≤ p w i y) →
+      (∀ w i, ∑ y, p w i y = 1) → Ignores f S → VisibleInput S e R →
+      Reads (base m e) L → (∀ z, 0 ≤ R z ∧ R z ≤ 1) → (∀ z, |L z| ≤ C) →
+      (∑ z, |q z - product r p z * (L z * R z)|) ≤ ε/3 →
+      (∀ j, (s j).card = 2) → Function.Injective s →
+      (∀ j, Reads (block m ((s j).map a) e) (x j)) →
+      (∀ d i, Reads (block m {a i} d) (u d i)) →
+      (∀ j d k, e ≤ d → d ≤ k → k ≤ D →
+        Reads (fun z => targetPairInput a (s j) d ((fun i => u d i z),base m k z))
+          (small m ((s j).map a) d)) →
+      ∃ d k : ℕ, e ≤ d ∧ d ≤ k ∧ jump k ≤ N ∧ ∀ l, k ≤ l → l < jump k →
+        WindowLaw q m a s x (u d) d k l ε := by
+  obtain ⟨N,hN,H⟩ := predicted_hidden_decoder V J A B e C ε hC hε jump hjump
+  refine ⟨N,hN,?_⟩
+  intro D hD I W X Y _ _ _ _ r p f S R L q a s x u m hr hr1 hp hp1 hf hR hL hu hb
+    hq hcard hinj hx ho hi
+  obtain ⟨d,k,hd,hk,hkn,F⟩ := H D hD I W X Y r p f S R L q a s x u hr hr1 hp hp1
+    hf hR hL hu hb hq hcard hinj hx ho hi
+  exact ⟨d,k,hd,hk,hkn,fun l hl hu' => (F l hl hu').forget⟩
 
 end UniversalClique.Replica

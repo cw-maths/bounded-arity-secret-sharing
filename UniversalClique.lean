@@ -1,6 +1,7 @@
 module
 
 public import UniversalClique.Activation
+public import UniversalClique.ActualRepair
 public import UniversalClique.ActualTargetCost
 public import UniversalClique.Anchor
 public import UniversalClique.ArmBudget
@@ -33,6 +34,7 @@ public import UniversalClique.ArraySite
 public import UniversalClique.ArraySiteFits
 public import UniversalClique.ArrayStability
 public import UniversalClique.ArrayVertices
+public import UniversalClique.AssignmentRestriction
 public import UniversalClique.AtomDepth
 public import UniversalClique.AtomKernel
 public import UniversalClique.BankCoupling
@@ -70,6 +72,8 @@ public import UniversalClique.CouplingFills
 public import UniversalClique.DecoderDrift
 public import UniversalClique.DecoderFactor
 public import UniversalClique.DecoderLayers
+public import UniversalClique.DecoderTransport
+public import UniversalClique.DecoderVersions
 public import UniversalClique.DisjointBanks
 public import UniversalClique.DoubleClip
 public import UniversalClique.EdgeError
@@ -135,6 +139,7 @@ public import UniversalClique.Jensen
 public import UniversalClique.JointApproximation
 public import UniversalClique.JointDecoder
 public import UniversalClique.JointDecoderBound
+public import UniversalClique.JointDecoderRepair
 public import UniversalClique.KLPacking
 public import UniversalClique.KernelCompose
 public import UniversalClique.KernelForget
@@ -223,6 +228,7 @@ public import UniversalClique.PartitionSampling
 public import UniversalClique.PermutationPrice
 public import UniversalClique.Physical
 public import UniversalClique.PhysicalBudget
+public import UniversalClique.PhysicalPredictors
 public import UniversalClique.PhysicalProfile
 public import UniversalClique.PhysicalReduction
 public import UniversalClique.PhysicalScores
@@ -317,6 +323,7 @@ public import UniversalClique.SplitReplicaTilt
 public import UniversalClique.SplitReplicaZero
 public import UniversalClique.SplitTruncate
 public import UniversalClique.StableDepth
+public import UniversalClique.StableSplit
 public import UniversalClique.Stages
 public import UniversalClique.SubmodularBudget
 public import UniversalClique.Submodularity
@@ -331,6 +338,8 @@ public import UniversalClique.TargetBitsLocal
 public import UniversalClique.TargetBitsRecode
 public import UniversalClique.TargetBitsView
 public import UniversalClique.TargetLayers
+public import UniversalClique.TargetProductBridge
+public import UniversalClique.TargetVersions
 public import UniversalClique.TargetWindow
 public import UniversalClique.Transfer
 public import UniversalClique.TrialMean

@@ -34,6 +34,12 @@ def WindowLaw (p : Ω → ℝ) (m : Marks I Ω Y D) (a : V ↪ I) (s : J → Fin
   Sequential p (base m l) u x (fun i => siteInput (a i) k)
     (fun j => targetPairInput a (s j) d) ε
 
+def PredictedWindow (ρ : Ω → ℝ) (p : Ω → ℝ) (m : Marks I Ω Y D) (a : V ↪ I) (s : J → Finset V)
+    (x : J → Ω → A) (u : V → Ω → B) (d k l : ℕ) (ε : ℝ) : Prop :=
+  Predicted ρ (fun i => small m {a i} k) (fun j => small m ((s j).map a) d)
+    p (base m l) u x (fun i => siteInput (a i) k)
+    (fun j => targetPairInput a (s j) d) ε
+
 omit [Fintype V] [Fintype B] [Fintype Ω] [Fintype Y] in
 private theorem target_rest (m : Marks I Ω Y D) (a : V ↪ I)
     (u : V → Ω → B) (S : Finset I) (hS : S.card = 2) {d k : ℕ} (hd : d ≤ k)
@@ -50,7 +56,7 @@ private theorem target_rest (m : Marks I Ω Y D) (a : V ↪ I)
 
 /-- Two energy estimates for the target outputs suffice, even when
 the retained observations use all the ambient roles. -/
-theorem window_of_energy [Nonempty A] [Nonempty B] (p : Ω → ℝ) (m : Marks I Ω Y D)
+theorem predicted_window_of_energy [Nonempty A] [Nonempty B] (p : Ω → ℝ) (m : Marks I Ω Y D)
     (a : V ↪ I) (s : J → Finset V) (x : J → Ω → A) (u : V → Ω → B)
     {e d k : ℕ} (l : Fin D) (he : e ≤ d) (hd : d ≤ k) (hk : k ≤ l.val) (hp : ∀ z, 0 ≤ p z)
     (hp1 : ∑ z, p z = 1) (hs : Replica.Swaps p m)
@@ -65,7 +71,7 @@ theorem window_of_energy [Nonempty A] [Nonempty B] (p : Ω → ℝ) (m : Marks I
       energy p (atom (x j) b) (small m ((s j).map a) d)) ≤ δ)
     (hsite : ∀ i b, Real.sqrt (energy p (atom (u i) b) (small m {a i} (l.val+1)) -
       energy p (atom (u i) b) (small m {a i} k)) ≤ η) :
-    WindowLaw p m a s x u d k l.val ε := by
+    PredictedWindow p p m a s x u d k l.val ε := by
   have ha (i j) (hne : i ≠ j) : ¬ (s i).map a ⊆ (s j).map a := by
     intro h
     exact hne (hinj (eq_of_subset_of_card_le (map_subset_map.mp h) (by rw [hcard,hcard])))
@@ -87,11 +93,29 @@ theorem window_of_energy [Nonempty A] [Nonempty B] (p : Ω → ℝ) (m : Marks I
       exact ht.1.2 hh (singleton_subset_iff.mpr ((mem_singleton.mp (ht.2 hj)) ▸ hj))
     simpa only [siteInput,ite_eq_left ht,base,display,ite_eq_left ht',Option.some.injEq] using
       congrFun (congrFun heq b) t
-  have hh := sequential_of_layers p (base m l.val) u x
+  have hh := predicted_of_layers p (base m l.val) u x
     (fun i => siteInput (a i) k) (fun j => targetPairInput a (s j) d)
     (fun i => small m {a i} k) (fun j => small m ((s j).map a) d)
     (ε/2) (ε/2) hp hread hr h₁ h₂
   simp only [add_halves] at hh
   exact hh
+theorem window_of_energy [Nonempty A] [Nonempty B] (p : Ω → ℝ) (m : Marks I Ω Y D)
+    (a : V ↪ I) (s : J → Finset V) (x : J → Ω → A) (u : V → Ω → B)
+    {e d k : ℕ} (l : Fin D) (he : e ≤ d) (hd : d ≤ k) (hk : k ≤ l.val) (hp : ∀ z, 0 ≤ p z)
+    (hp1 : ∑ z, p z = 1) (hs : Replica.Swaps p m)
+    (hcard : ∀ j, (s j).card = 2) (hinj : Function.Injective s)
+    (hx : ∀ j, Reads (block m ((s j).map a) e) (x j))
+    (hu : ∀ i, Reads (block m {a i} d) (u i))
+    (hr : ∀ j, Reads (fun z => targetPairInput a (s j) d ((fun i => u i z),base m l.val z))
+      (small m ((s j).map a) d))
+    (ε δ η : ℝ) (ht : (Fintype.card (J → A) : ℝ) * (∑ _j : J, δ) / 2 ≤ ε / 2)
+    (hv : (Fintype.card (V → B) : ℝ) * (∑ _i : V, η) / 2 ≤ ε / 2)
+    (hpair : ∀ j b, Real.sqrt (energy p (atom (x j) b) (small m ((s j).map a) (l.val+1)) -
+      energy p (atom (x j) b) (small m ((s j).map a) d)) ≤ δ)
+    (hsite : ∀ i b, Real.sqrt (energy p (atom (u i) b) (small m {a i} (l.val+1)) -
+      energy p (atom (u i) b) (small m {a i} k)) ≤ η) :
+    WindowLaw p m a s x u d k l.val ε := by
+  exact (predicted_window_of_energy p m a s x u l he hd hk hp hp1 hs hcard hinj hx hu hr
+    ε δ η ht hv hpair hsite).forget
 
 end UniversalClique.Replica

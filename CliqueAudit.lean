@@ -493,3 +493,75 @@ open UniversalClique
 #print axioms Selective.repair_site_test
 #check FiniteScore.Version.map
 #print axioms FiniteScore.Version.map
+
+-- Product predictions through the split, followed by selective repair.
+#print FiniteScore.Predicted
+#print FiniteScore.Calibrated
+#print Replica.TargetBits.JointVersionsOn
+#check FiniteScore.predicted_of_layers
+#print axioms FiniteScore.predicted_of_layers
+#check FiniteScore.predicted_tilt
+#print axioms FiniteScore.predicted_tilt
+#check FiniteScore.predicted_recode
+#print axioms FiniteScore.predicted_recode
+#check Replica.predicted_window_of_energy
+#print axioms Replica.predicted_window_of_energy
+#check Replica.predicted_hidden_decoder
+#print axioms Replica.predicted_hidden_decoder
+#check Replica.TargetBits.local_versions_of_window
+#print axioms Replica.TargetBits.local_versions_of_window
+#check Replica.TargetBits.joint_decoder_versions
+#print axioms Replica.TargetBits.joint_decoder_versions
+#check FiniteSetup.split_decoder_versions
+#print axioms FiniteSetup.split_decoder_versions
+#check FiniteSetup.physical_split_decoder_versions
+#print axioms FiniteSetup.physical_split_decoder_versions
+#check Selective.retain_law
+#print axioms Selective.retain_law
+#check Selective.repair_calibrated
+#print axioms Selective.repair_calibrated
+#check Replica.TargetBits.JointVersionsOn.repair_bound
+#print axioms Replica.TargetBits.JointVersionsOn.repair_bound
+
+-- The same site and pair predictors in the native product experiment.
+#print Native.embedTarget
+#print Native.prefixSite
+#check Native.selection_restriction
+#print axioms Native.selection_restriction
+#check Native.layout_exists
+#print axioms Native.layout_exists
+#check FiniteScore.Version.transfer
+#print axioms FiniteScore.Version.transfer
+#check Native.targetProduct_mixed_test
+#print axioms Native.targetProduct_mixed_test
+#check Native.targetProduct_mixed_version
+#print axioms Native.targetProduct_mixed_version
+#check Native.localSite_visible
+#print axioms Native.localSite_visible
+#check Native.localPair_visible
+#print axioms Native.localPair_visible
+#check Native.embed_site
+#print axioms Native.embed_site
+#check Native.embed_pair
+#print axioms Native.embed_pair
+#check Native.physical_site_version
+#print axioms Native.physical_site_version
+#check Native.physical_pair_version
+#print axioms Native.physical_pair_version
+
+-- Joint choice of depths and both orientations in the actual repair.
+#print Native.twoWay
+#print Native.prefixBoth
+#print Native.localPanel
+#check FiniteSetup.split_decoder_intervals
+#print axioms FiniteSetup.split_decoder_intervals
+#check Native.two_way_version
+#print axioms Native.two_way_version
+#check Native.stable_split
+#print axioms Native.stable_split
+#check Native.site_eq_iff
+#print axioms Native.site_eq_iff
+#check Native.pair_eq_iff
+#print axioms Native.pair_eq_iff
+#check Native.actual_repair_error
+#print axioms Native.actual_repair_error

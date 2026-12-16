@@ -86,6 +86,32 @@ If the original joint law has TV error $\alpha$ from the fine two-stage model, t
 
 [repair_keeps](../UniversalClique/SelectiveDecoder.lean) shows that when neither family is flagged at the original input, every positive output keeps the answers and projects the histories. This statement uses no forced redraws. The TV estimate also permits forcing redraws at affected pairs as a function of the two histories. The actual error argument needs the rule to keep correct answers when no flag occurs.
 
+## Common depths and the two repair bounds
+
+[Native.stable_split](../UniversalClique/StableSplit.lean) chooses one physical decoder and common depths for the split estimate and both actual-branch stability estimates. Fix $m$ targets and $w-m$ outsiders. The role count, rounded marks and probe budget $N$ may depend on $w$. They are fixed before the physical setup. Given enough probes and any layout of the roles, the depths satisfy
+
+$$
+c\le j < u \le g \le l < h \le N .
+$$
+
+The key order of choices is in [split_decoder_intervals](../UniversalClique/SplitDecoder.lean). The truncation uses one positive row. Keeping the same marks, the split argument can begin at $j+1$ for any $j$, with an upper bound $h=q(j)$ independent of the setup. Use this very function as the jump in the actual-branch search. The search first produces $c,j$. Apply the split estimate in the reserved interval. The fine site input has depth $g$ and its coarse version has depth $j$. The fine pair input has depth $u$ and its coarse version has depth $c$.
+
+The link between the two measures requires more than existence of normalized kernels.
+
+- [JointVersionsOn](../UniversalClique/JointDecoder.lean) retains the product conditional probabilities through the change of measure. [site_fibres and pair_fibres](../UniversalClique/TargetVersions.lean) show that the explicit local inputs and the small displays define exactly the same fibres.
+- [layout_exists](../UniversalClique/AssignmentRestriction.lean) puts the targets at the selected physical keys when there are enough roles in the reservoir. Restriction of the uniform physical injection remains uniform even when the layout depends on the grid assignment. [targetProduct_mixed_test](../UniversalClique/TargetProductBridge.lean) transfers any target-visible test, allowing a separate permutation of probe rows at every key. Completing an omitted zero copy is harmless only for tests with the stated visibility.
+- [PhysicalPredictors](../UniversalClique/PhysicalPredictors.lean) identifies the versions for the actual pair output and projected site output on the product experiment used in the stability estimates. The common-depth proof keeps **both** orientations of mixed site bits through row $c$. The small pair display can contain either orientation. The separate ordered projection theorem does not imply that the ordered history recovers this display.
+
+For kernels from [JointVersionsOn.repair_bound](../UniversalClique/JointDecoderRepair.lean), any normalized coarse kernels and any projection give split-reference TV error at most
+
+$$
+2\varepsilon + \left(m+\binom m2\right)\tau .
+$$
+
+The comparison keeps the native panel, draws the public decoder bits using its outside part, then uses the coarse laws. [repair_calibrated](../UniversalClique/DecoderTransport.lean) integrates over the base. The public error is paid once. This estimate alone imposes no locality requirement on the coarse laws.
+
+[actual_repair_error](../UniversalClique/ActualRepair.lean) uses the two-way prefix projection, no forced redraws and coarse product versions on the displayed local inputs. Under target placement as in [layout_exists](../UniversalClique/AssignmentRestriction.lean), the stability and original error bounds supplied by [stable_split](../UniversalClique/StableSplit.lean) give error at most $2\delta+2\varepsilon$ for the entire repaired pair table in each branch. The proof checks the intermediate observation conditions and the fine predictor identities, including the effect of null fibres. Coarse versions exist by [version_exists](../UniversalClique/DecoderDrift.lean) and nonnegativity of the native target product. These estimates still have to be realized together with the array model.
+
 ## Exact resumption point
 
 The next problem is the dependence on $t$ when combining this result with [Native.split_array](../UniversalClique/NativeSplit.lean). That theorem chooses its outside depths **after** fixing the native mark alphabet. The split decoder theorem chooses the alphabet and its probe budget **after** fixing the outside count. Neither theorem currently supplies a simultaneous choice. There is also a display difference. The array theorem uses a single synthetic row and retains selected outside records. The present split theorem allows multiple synthetic copies and a more detailed native panel. Conditioning the array model on this whole panel would require proof.
@@ -96,6 +122,8 @@ Some parts of the comparison are already available.
 - [channel_probed_public and channel_probed_site](../UniversalClique/NativeDecoderProbes.lean) give the common public law and exact singleton privacy on this channel. [channel_pair_bits](../UniversalClique/NativeDecoderProbesBits.lean) gives simultaneous error at most $2\delta$ for the whole table in each branch.
 - [posterior_depth](../UniversalClique/PosteriorCoarseDepth.lean) allows the split reference to change with the outside set. It requires a fixed public probe alphabet and equality of successive public marginals on their overlap. [Models.with_probes](../UniversalClique/PosteriorCoarseArray.lean) then pays the public conditional dependence error once when adding $G$ to an array model.
 
-**Next proof to try.** Carry the actual product predictors explicitly through [window_of_energy](../UniversalClique/TargetLayers.lean), [sequential_tilt](../UniversalClique/SequentialTilt.lean) and the recoding to local inputs. The existential sequential law alone does not identify its kernels as versions of the predictors used for the flags. Keep the longer mixed-bit histories in the fine model, then use the prefix projection in [Selective.repair](../UniversalClique/SelectiveDecoder.lean). Identify the fine predictors with versions on the same product experiment as [Native.channel_decoder_window](../UniversalClique/NativeDecoderWindow.lean). For the actual branches apply the two family bounds and [repair_keeps](../UniversalClique/SelectiveDecoder.lean) on their joint good event. For the split reference integrate [repair_tv](../UniversalClique/SelectiveDecoder.lean) over the fine base. This still requires fitting the fine observations between the two endpoints of the chosen windows, with the coarse views readable from the array and the site inputs readable from singleton-private observations. None of the estimates proves this simultaneous choice.
+**Next proof to try.** Match the outside roles as well as the target roles. For the chosen placement, identify the outside count from the first prefix and the past rows in [outsiders](../UniversalClique/NativeOutside.lean). Extend the target layout so the image of $B$ is exactly this set. Prove the split analogue of [targetProduct_mixed_test](../UniversalClique/TargetProductBridge.lean) on records with those zero keys, using the full joint mark panel. The current target-product identity alone cannot transfer a test reading an outside zero key.
+
+For the size problem, [stable_split](../UniversalClique/StableSplit.lean) gives a window at **fixed** $w$. Using its $N$ as an input to the array search would reintroduce the circular dependence. Try fixing a sequence of coarse panels before the outside search and embedding each in a later fine split panel. The coarse inputs must be recoverable from the array, the fine inputs must lie between the stability endpoints, and the site observations must be singleton-private. The present drift bounds are for two depths of the same mark family. Enlarging the family or disclosing the full fine panel to the array needs a separate argument.
 
 Finally the kernels must be implemented by one channel with private site and pair randomness. [ChannelExtraction](../UniversalClique/ChannelExtraction.lean), [MaximumGoal and AverageGoal](../UniversalClique/Consequences.lean) remain open in this development.

@@ -45,20 +45,27 @@ private theorem sequential_residual (p : Ω → ℝ) (h : Ω → H) (u : I → �
 
 variable [Fintype H] [Fintype H'] [Fintype A] [Fintype B] [Nonempty L] [Nonempty M]
 
-theorem sequential_recode (p : Ω → ℝ) (h : Ω → H) (h' : Ω → H') (u : I → Ω → B)
+theorem predicted_recode {U V : Type} {ρ : Ω → ℝ}
+    {s : I → Ω → U} {t : J → Ω → V} (p : Ω → ℝ) (h : Ω → H) (h' : Ω → H') (u : I → Ω → B)
     (v : J → Ω → A) (l : I → H → L) (r : J → (I → B) × H → M)
     (l' : I → H' → L') (r' : J → (I → B) × H' → M') {ε : ℝ}
-    (hs : Sequential p h u v l r ε) (hh : Reads h h')
+    (hs : Predicted ρ s t p h u v l r ε) (hh : Reads h h')
     (hl : ∀ i, Reads (fun z => l' i (h' z)) (fun z => l i (h z)))
     (hr : ∀ j, Reads (fun t : (I → B) × Ω => r' j (t.1,h' t.2))
       (fun t => r j (t.1,h t.2))) :
-    Sequential p h' u v l' r' ε := by
-  obtain ⟨F,G,hF,hF1,hG,hG1,he⟩ := hs
+    Predicted ρ s t p h' u v l' r' ε := by
+  obtain ⟨F,G,hF,hF1,hG,hG1,hu,hv,he⟩ := hs
   choose f hf using fun i => recover_input _ _ (hl i)
   choose g hg using fun j => recover_input _ _ (hr j)
   have hg' (j) (b : I → B) (z : Ω) : g j (r' j (b,h' z)) = r j (b,h z) := hg j (b,z)
   refine ⟨fun i t => F i (f i t),fun j t => G j (g j t),
-    fun _ _ => hF _ _,fun _ _ => hF1 _ _,fun _ _ => hG _ _,fun _ _ => hG1 _ _,?_⟩
+    fun _ _ => hF _ _,fun _ _ => hF1 _ _,fun _ _ => hG _ _,fun _ _ => hG1 _ _,?_,?_,?_⟩
+  · intro i z hz
+    simp only [hf]
+    exact hu i z hz
+  · intro j z hz
+    simp only [hg']
+    exact hv j z hz
   refine le_trans ?_ he
   simp only [tv,Fintype.sum_prod_type]
   refine div_le_div_of_nonneg_right (sum_le_sum fun a _ => sum_le_sum fun b _ => ?_) (by norm_num)
@@ -69,5 +76,18 @@ theorem sequential_recode (p : Ω → ℝ) (h : Ω → H) (h' : Ω → H') (u : 
   simp_rw [hres,sequential_residual p h u v l r F G a b]
   simp only [hf,hg']
   exact fibre_l1_forget _ h h' hh
+theorem sequential_recode (p : Ω → ℝ) (h : Ω → H) (h' : Ω → H') (u : I → Ω → B)
+    (v : J → Ω → A) (l : I → H → L) (r : J → (I → B) × H → M)
+    (l' : I → H' → L') (r' : J → (I → B) × H' → M') {ε : ℝ}
+    (hs : Sequential p h u v l r ε) (hh : Reads h h')
+    (hl : ∀ i, Reads (fun z => l' i (h' z)) (fun z => l i (h z)))
+    (hr : ∀ j, Reads (fun t : (I → B) × Ω => r' j (t.1,h' t.2))
+      (fun t => r j (t.1,h t.2))) :
+    Sequential p h' u v l' r' ε := by
+  obtain ⟨F,G,hF,hF1,hG,hG1,he⟩ := hs
+  have h₀ : Predicted (fun _ => 0) (fun _ _ => ()) (fun _ _ => ()) p h u v l r ε :=
+    ⟨F,G,hF,hF1,hG,hG1,fun _ _ hz => (lt_irrefl _ hz).elim,
+      fun _ _ hz => (lt_irrefl _ hz).elim,he⟩
+  exact (predicted_recode p h h' u v l r l' r' h₀ hh hl hr).forget
 
 end UniversalClique.FiniteScore

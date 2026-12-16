@@ -99,14 +99,15 @@ variable {I J L M : Type} [Fintype I] [Fintype J]
 /-- Both stages use the same local inputs as before. The tilt need not
 be readable from an individual input. Its visibility to the joint base
 is sufficient. -/
-theorem sequential_tilt (p : Ω → ℝ) (h : Ω → H) (u : I → Ω → B) (v : J → Ω → A)
+theorem predicted_tilt {U V : Type} {ρ : Ω → ℝ}
+    {s : I → Ω → U} {t : J → Ω → V} (p : Ω → ℝ) (h : Ω → H) (u : I → Ω → B) (v : J → Ω → A)
     (l : I → H → L) (r : J → (I → B) × H → M) (q w : Ω → ℝ) (ε δ C : ℝ)
-    (hs : Sequential p h u v l r ε) (hw : Reads h w) (hb : ∀ z, |w z| ≤ C) (hc : 0 ≤ C)
+    (hs : Predicted ρ s t p h u v l r ε) (hw : Reads h w) (hb : ∀ z, |w z| ≤ C) (hc : 0 ≤ C)
     (ht : tv (marginal q (fun z => ((fun j => v j z),(fun i => u i z),h z)))
       (marginal (fun z => p z * w z) (fun z => ((fun j => v j z),(fun i => u i z),h z))) ≤ δ) :
-    Sequential q h u v l r (C * ε + 2 * δ) := by
-  obtain ⟨F,G,hF,hF1,hG,hG1,hs⟩ := hs
-  refine ⟨F,G,hF,hF1,hG,hG1,?_⟩
+    Predicted ρ s t q h u v l r (C * ε + 2 * δ) := by
+  obtain ⟨F,G,hF,hF1,hG,hG1,hu,hv,hs⟩ := hs
+  refine ⟨F,G,hF,hF1,hG,hG1,hu,hv,?_⟩
   refine transfer_two p q w h (fun z i => u i z) (fun z j => v j z)
     (fun t b => ∏ i, F i (l i t) (b i)) (fun t a => ∏ j, G j (r j t) (a j))
     (fun _ _ => prod_nonneg fun _ _ => hF _ _ _) ?_
@@ -117,5 +118,16 @@ theorem sequential_tilt (p : Ω → ℝ) (h : Ω → H) (u : I → Ω → B) (v 
   intro t
   rw [← Fintype.prod_sum (κ := fun _ : J => A) (fun j => G j (r j t))]
   simp only [hG1,prod_const_one]
+theorem sequential_tilt (p : Ω → ℝ) (h : Ω → H) (u : I → Ω → B) (v : J → Ω → A)
+    (l : I → H → L) (r : J → (I → B) × H → M) (q w : Ω → ℝ) (ε δ C : ℝ)
+    (hs : Sequential p h u v l r ε) (hw : Reads h w) (hb : ∀ z, |w z| ≤ C) (hc : 0 ≤ C)
+    (ht : tv (marginal q (fun z => ((fun j => v j z),(fun i => u i z),h z)))
+      (marginal (fun z => p z * w z) (fun z => ((fun j => v j z),(fun i => u i z),h z))) ≤ δ) :
+    Sequential q h u v l r (C * ε + 2 * δ) := by
+  obtain ⟨F,G,hF,hF1,hG,hG1,he⟩ := hs
+  have h₀ : Predicted (fun _ => 0) (fun _ _ => ()) (fun _ _ => ()) p h u v l r ε :=
+    ⟨F,G,hF,hF1,hG,hG1,fun _ _ hz => (lt_irrefl _ hz).elim,
+      fun _ _ hz => (lt_irrefl _ hz).elim,he⟩
+  exact (predicted_tilt p h u v l r q w ε δ C h₀ hw hb hc ht).forget
 
 end UniversalClique.FiniteScore

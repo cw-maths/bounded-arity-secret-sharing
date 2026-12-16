@@ -1,5 +1,6 @@
 module
 
+public import UniversalClique.DecoderVersions
 public import UniversalClique.TargetBitsBase
 public import UniversalClique.TargetBitsRecode
 public import UniversalClique.TargetWindow
@@ -92,13 +93,16 @@ def LocalLaw (p : Space I W X D → ℝ) (a : V ↪ I) (dec : V → V → W → 
     (site a dec d) x (localSite a k) (fun j => localPair a d k (s j)) ε
 
 set_option synthInstance.maxSize 1024 in
-theorem local_of_window (p : Space I W X D → ℝ) (s : J → Finset V)
+theorem recode_predictions (ρ p : Space I W X D → ℝ) (s : J → Finset V)
     (x : J → Space I W X D → Bool) {d k l : ℕ} {ε : ℝ} (hd : d ≤ k) (hk : k ≤ l)
     (hl : l ≤ D)
-    (h : WindowLaw p (read (marks a dec native)) a s x (site a dec d) d k l ε) :
-    LocalLaw p a dec native s x d k l ε := by
+    (h : PredictedWindow ρ p (read (marks a dec native)) a s x (site a dec d) d k l ε) :
+    Predicted ρ (fun i => small (read (marks a dec native)) {a i} k)
+      (fun j => small (read (marks a dec native)) ((s j).map a) d)
+      p (fun z => (publicBits a dec k z,block (read (fun _ => native)) univ l z))
+      (site a dec d) x (localSite a k) (fun j => localPair a d k (s j)) ε := by
   let m := read (D := D) (marks a dec native)
-  refine sequential_recode p (base m l) _ (site a dec d) x (fun i => siteInput (a i) k)
+  refine predicted_recode p (base m l) _ (site a dec d) x (fun i => siteInput (a i) k)
     (fun j => targetPairInput a (s j) d) _ _ h ?_ ?_ ?_
   · intro z w he
     exact Prod.ext (public_reads a dec native k z w (base_refines m hk z w he))
@@ -114,5 +118,15 @@ theorem local_of_window (p : Space I W X D → ℝ) (s : J → Finset V)
   refine pair_input_recovers a dec native _ d d (hd.trans (hk.trans hl)) _ _ he.1 he.2.1 _ _ ?_
   intro i hi
   simpa only [ite_eq_left hi,Option.some.injEq] using congrFun he.2.2 i
+set_option synthInstance.maxSize 1024 in
+theorem local_of_window (p : Space I W X D → ℝ) (s : J → Finset V)
+    (x : J → Space I W X D → Bool) {d k l : ℕ} {ε : ℝ} (hd : d ≤ k) (hk : k ≤ l)
+    (hl : l ≤ D)
+    (h : WindowLaw p (read (marks a dec native)) a s x (site a dec d) d k l ε) :
+    LocalLaw p a dec native s x d k l ε := by
+  obtain ⟨F,G,hF,hF1,hG,hG1,he⟩ := h
+  exact (recode_predictions a dec native (fun _ => 0) p s x hd hk hl
+    ⟨F,G,hF,hF1,hG,hG1,fun _ _ hz => (lt_irrefl _ hz).elim,
+      fun _ _ hz => (lt_irrefl _ hz).elim,he⟩).forget
 
 end UniversalClique.Replica.TargetBits
