@@ -44,7 +44,7 @@ private theorem gap_project {Ω G X H G' X' : Type} [Fintype Ω] [Fintype G]
 /-- The abstract joint estimate uses classical equality at an arbitrary
 index type. Transport across the resulting finite enumerations before
 specializing to physical keys and target indices. -/
-private theorem gap_instances {Ω G X H : Type}
+theorem gap_instances {Ω G X H : Type}
     {o : Fintype Ω} {a : Fintype G} {b : Fintype X} {c : Fintype H}
     [o' : Fintype Ω] [a' : Fintype G] [b' : Fintype X] [c' : Fintype H]
     {p : Ω → ℝ} {g : Ω → G} {x : Ω → X} {h : Ω → H} {ε : ℝ}

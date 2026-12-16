@@ -682,3 +682,15 @@ open UniversalClique
 #print axioms Native.Table.pair_reads
 #check Native.Table.transport_short
 #print axioms Native.Table.transport_short
+#check Native.Table.Candidate.initial
+#print axioms Native.Table.Candidate.initial
+#check Native.Table.Candidate.encode
+#print axioms Native.Table.Candidate.encode
+#check Native.Table.Candidate.score_move
+#print axioms Native.Table.Candidate.score_move
+#check Native.Table.public_search
+#print axioms Native.Table.public_search
+#check Native.Table.announcement_gap
+#print axioms Native.Table.announcement_gap
+#check Native.Table.sampled_probes
+#print axioms Native.Table.sampled_probes
