@@ -341,6 +341,13 @@ public import UniversalClique.SubmodularBudget
 public import UniversalClique.Submodularity
 public import UniversalClique.SupportedTest
 public import UniversalClique.SymmetricBox
+public import UniversalClique.TableAddress
+public import UniversalClique.TableBlock
+public import UniversalClique.TableComparison
+public import UniversalClique.TableLayout
+public import UniversalClique.TablePosterior
+public import UniversalClique.TableRead
+public import UniversalClique.TableRecords
 public import UniversalClique.TagScores
 public import UniversalClique.TaggedIdentity
 public import UniversalClique.TaggedPair

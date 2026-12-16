@@ -102,7 +102,7 @@ variable [Fintype X] [Fintype P] [Fintype E] (v : FiniteSetup k X)
   (hP : 2 * (R+1) ≤ Fintype.card P) (hk : Fintype.card P + Fintype.card E ≤ k)
   (hf : Placed s f)
 
-private theorem marginal_eq_of_tests {Ω Ω' Z : Type} [Fintype Ω] [Fintype Ω']
+theorem marginal_eq_of_tests {Ω Ω' Z : Type} [Fintype Ω] [Fintype Ω']
     {p : Ω → ℝ} {q : Ω' → ℝ} {x : Ω → Z} {y : Ω' → Z}
     (h : ∀ F : Z → ℝ, (∑ z, p z * F (x z)) = ∑ z, q z * F (y z)) :
     marginal p x = marginal q y := by

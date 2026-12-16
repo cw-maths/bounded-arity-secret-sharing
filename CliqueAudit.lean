@@ -624,3 +624,37 @@ open UniversalClique
 #print axioms Native.multi_private
 #check Native.sampled_array_bounded
 #print axioms Native.sampled_array_bounded
+#check Native.ordered_outside_layout
+#print axioms Native.ordered_outside_layout
+#check Native.embed_public
+#print axioms Native.embed_public
+#check Native.Table.support_visible
+#print axioms Native.Table.support_visible
+#check Native.Table.support_columns
+#print axioms Native.Table.support_columns
+#check Native.Table.addr_old
+#print axioms Native.Table.addr_old
+#check Native.Table.addr_zeros
+#print axioms Native.Table.addr_zeros
+#check Native.Table.read_entry
+#print axioms Native.Table.read_entry
+#check Native.Table.agree
+#print axioms Native.Table.agree
+#check Native.Table.positions_exist
+#print axioms Native.Table.positions_exist
+#check Native.Table.announcement_reads
+#print axioms Native.Table.announcement_reads
+#check Native.Table.site_reads
+#print axioms Native.Table.site_reads
+#check Native.Table.records_reads
+#print axioms Native.Table.records_reads
+#check Native.Table.probe_reads
+#print axioms Native.Table.probe_reads
+#check Native.Table.panel_gap
+#print axioms Native.Table.panel_gap
+#check Native.Table.records_gap
+#print axioms Native.Table.records_gap
+#check Native.Table.panel_public
+#print axioms Native.Table.panel_public
+#check Native.Table.fine_comparison
+#print axioms Native.Table.fine_comparison

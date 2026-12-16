@@ -92,14 +92,15 @@ private theorem target_ne_outside (i : Fin m) (z : OutsideIndex s l m) :
 include hf hl in
 /-- The role prefix is arbitrary. The only restrictions are the
 cardinalities and the partition of the ordinary positions. -/
-theorem outside_layout [Fintype P] [Fintype E] (a : Fin m ↪ Role n d)
+theorem ordered_outside_layout [Fintype P] [Fintype E] (a : Fin m ↪ Role n d)
     (B : Finset (Role n d)) (U : Finset (Fin n)) (hB : B.card = 2*s + l*m)
     (hdj : Disjoint (univ.map a) B) (hu : univ.map a ∪ B = FiniteScore.native d U)
     (hP : n ≤ Fintype.card P) (σ : Fin d × Fin n ↪ E) :
-    ∃ e : Layout n d R P E, ∀ q : Selection P E k R,
+    ∃ (e : Layout n d R P E) (β : ↥B ≃ OutsideIndex s l m), ∀ q : Selection P E k R,
       a.trans (restrictSample e q) = keyTargets q.1 f q.2 ∧
       (univ.map a).map (restrictSample e q) = selected f q ∧
       B.map (restrictSample e q) = outsiders hs f l q ∧
+      (∀ i : ↥B, restrictSample e q i.val = q.1 (.inl (q.2 (outsideSlots hs f hf hl (β i))))) ∧
       ∀ i, restrictSample e q (.inr i) = q.1 (.inr (σ i)) := by
   obtain ⟨b⟩ := Function.Embedding.nonempty_of_card_le
     (show Fintype.card (Role n d) ≤ Fintype.card (P ⊕ E) by
@@ -128,13 +129,13 @@ theorem outside_layout [Fintype P] [Fintype E] (a : Fin m ↪ Role n d)
   choose π hπ using fun u => Equiv.Perm.exists_extending_pair source (dest u)
     source.injective (dest u).injective
   let e : Layout n d R P E := fun u => b.trans (π u).toEmbedding
-  refine ⟨e,fun q => ?_⟩
+  refine ⟨e,β,fun q => ?_⟩
   have h (i) : restrictSample e q (a i) = keyTargets q.1 f q.2 i :=
     congrArg q.1 (hπ q.2 (.inl (.inl i)))
   have ht : a.trans (restrictSample e q) = keyTargets q.1 f q.2 := Function.Embedding.ext h
-  refine ⟨ht,by rw [map_map,ht]; rfl,?_,fun i => congrArg q.1 (hπ q.2 (.inr i))⟩
   have hb (i : ↥B) : restrictSample e q i.val = q.1 (.inl (q.2 (outsideSlots hs f hf hl (β i)))) :=
     congrArg q.1 (hπ q.2 (.inl (.inr i)))
+  refine ⟨ht,by rw [map_map,ht]; rfl,?_,hb,fun i => congrArg q.1 (hπ q.2 (.inr i))⟩
   rw [outsiders_eq hs f hf hl q]
   ext x
   constructor
@@ -145,5 +146,20 @@ theorem outside_layout [Fintype P] [Fintype E] (a : Fin m ↪ Role n d)
   obtain ⟨i,_,rfl⟩ := mem_image.mp hx
   obtain ⟨j,rfl⟩ := β.surjective i
   exact mem_map.mpr ⟨j.val,j.property,hb j⟩
+
+include hf hl in
+/-- The role prefix is arbitrary. The only restrictions are the
+cardinalities and the partition of the ordinary positions. -/
+theorem outside_layout [Fintype P] [Fintype E] (a : Fin m ↪ Role n d)
+    (B : Finset (Role n d)) (U : Finset (Fin n)) (hB : B.card = 2*s + l*m)
+    (hdj : Disjoint (univ.map a) B) (hu : univ.map a ∪ B = FiniteScore.native d U)
+    (hP : n ≤ Fintype.card P) (σ : Fin d × Fin n ↪ E) :
+    ∃ e : Layout n d R P E, ∀ q : Selection P E k R,
+      a.trans (restrictSample e q) = keyTargets q.1 f q.2 ∧
+      (univ.map a).map (restrictSample e q) = selected f q ∧
+      B.map (restrictSample e q) = outsiders hs f l q ∧
+      ∀ i, restrictSample e q (.inr i) = q.1 (.inr (σ i)) := by
+  obtain ⟨e,_,he⟩ := ordered_outside_layout (k := k) hs f hf hl a B U hB hdj hu hP σ
+  exact ⟨e,fun q => ⟨(he q).1,(he q).2.1,(he q).2.2.1,(he q).2.2.2.2⟩⟩
 
 end UniversalClique.Native

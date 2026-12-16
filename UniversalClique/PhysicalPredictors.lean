@@ -90,6 +90,21 @@ theorem embed_site (hc : c ≤ u) (hu : u ≤ t) (i : Fin m) (z : TargetData f k
     zero_target f a e b he,positive_target f a e b he _ _ hu,test_target f a e b test he]
   rfl
 
+include he in
+/-- The public decoder list may be shortened independently of the
+native panel and of the site histories. -/
+theorem embed_public (hc : c ≤ g) (hg : g ≤ t) (y : Experiment k t R X P E × X) :
+    (fun i j r s => readPublic (TargetBits.publicBits A dec g (L (targetData f y)))
+      i j (Fin.castLE hc r) (Fin.castLE hc s)) =
+      Native.publicBits f (selectDecoder f test) (Fin.castLE (hc.trans hg)) y := by
+  funext i j r s
+  by_cases hij : i < j
+  · simp only [readPublic,TargetBits.publicBits,dite_eq_left (hg.trans t.le_succ),
+      ite_eq_right hij.ne,ite_eq_left hij,Option.getD_some,Native.publicBits,positivePair,
+      positive_target f a e b he _ _ hg,test_target f a e b test he]
+    rfl
+  simp only [readPublic,Native.publicBits,positivePair,ite_eq_right hij]
+
 section Visibility
 
 variable {I W V : Type} [Fintype I] (a' : V ↪ I) (dec' : V → V → W → X → X → Bool)
