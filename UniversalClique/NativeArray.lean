@@ -42,11 +42,17 @@ def Sampled (n e : ℕ) (p : W → ℝ) (m : Data W P S) (R : ℕ) (δ : ℝ) : 
     Models (uniform 1 R P p) (history m hd f l) (vertices m hd f)
       (fun a => a false) (edges m f) Prod.fst default δ
 
-theorem sampled_array (n e : ℕ) (S : Type) [Fintype S] [Inhabited S]
+/-- The occupied prefix has a uniform bound even if the reservoir
+is much larger than the minimum required by the search. -/
+theorem sampled_array_bounded (n e : ℕ) (S : Type) [Fintype S] [Inhabited S]
     (δ : ℝ) (hδ : 0 < δ) :
     ∃ N : ℕ, e < N ∧ ∀ R ≥ N, ∀ (P W : Type) [Fintype P] [DecidableEq P] [Fintype W]
       (p : W → ℝ) (m : Data W P S), 2 * (R+1) ≤ Fintype.card P →
-      (∀ z, 0 ≤ p z) → (∑ z, p z = 1) → Sampled n e p m R δ := by
+      (∀ z, 0 ≤ p z) → (∑ z, p z = 1) →
+      ∃ (d D : ℕ) (hd : d ≤ R) (f : Slots n D ↪ Slots 1 R) (l : ℕ),
+        e ≤ d ∧ d + (D+1)*n ≤ N ∧ Placed d f ∧ l < D ∧
+        Models (uniform 1 R P p) (history m hd f l) (vertices m hd f)
+          (fun a => a false) (edges m f) Prod.fst default δ := by
   let ε := δ / (2 + 12 * (n : ℝ)^2)
   have hε : 0 < ε := by unfold ε; positivity
   let _ : ∀ d, Fintype (Vertex d S) := fun _ => inferInstance
@@ -61,7 +67,7 @@ theorem sampled_array (n e : ℕ) (S : Type) [Fintype S] [Inhabited S]
   obtain ⟨f,hf⟩ := placement ht
   obtain ⟨l,k,hl,hk,hk1,hv'⟩ :=
     hv (Base d) (Display d S) f (base hd') (b m) Prod.snd (hf.disjoint hd')
-  refine ⟨d,D d,hd',f,l,hd,ht,hf,hl,?_⟩
+  refine ⟨d,D d,hd',f,l,hd,hs,hf,hl,?_⟩
   have hu : (∑ z, uniform 1 R P p z) = 1 := uniform_sum _ hp1 (by simpa using hP)
   have hv₀ : err (uniform 1 R P p) (vertices m hd' f) (history m hd' f l)
       (fun t a => ∏ i, k t i (a i)) ≤ ε := by
@@ -81,5 +87,16 @@ theorem sampled_array (n e : ℕ) (S : Type) [Fintype S] [Inhabited S]
     rfl
   intro i hi
   exact ⟨default,fun z => ite_eq_right hi⟩
+
+theorem sampled_array (n e : ℕ) (S : Type) [Fintype S] [Inhabited S]
+    (δ : ℝ) (hδ : 0 < δ) :
+    ∃ N : ℕ, e < N ∧ ∀ R ≥ N, ∀ (P W : Type) [Fintype P] [DecidableEq P] [Fintype W]
+      (p : W → ℝ) (m : Data W P S), 2 * (R+1) ≤ Fintype.card P →
+      (∀ z, 0 ≤ p z) → (∑ z, p z = 1) → Sampled n e p m R δ := by
+  obtain ⟨N,hN,H⟩ := sampled_array_bounded n e S δ hδ
+  refine ⟨N,hN,?_⟩
+  intro R hR P W _ _ _ p m hP hp hp1
+  obtain ⟨d,D,hd,f,l,he,hs,hf,hl,h⟩ := H R hR P W p m hP hp hp1
+  exact ⟨d,D,hd,f,l,he,hs.trans hR,hf,hl,h⟩
 
 end UniversalClique.Native

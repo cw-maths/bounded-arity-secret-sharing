@@ -169,6 +169,9 @@ public import UniversalClique.MessagePairCost
 public import UniversalClique.MixChannel
 public import UniversalClique.Mixture
 public import UniversalClique.MixtureCost
+public import UniversalClique.MultiPrivacy
+public import UniversalClique.MultiProbe
+public import UniversalClique.MultiProjection
 public import UniversalClique.NativeArray
 public import UniversalClique.NativeChannel
 public import UniversalClique.NativeCross

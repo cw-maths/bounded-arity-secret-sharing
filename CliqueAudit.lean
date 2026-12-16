@@ -606,3 +606,21 @@ open UniversalClique
 #print axioms Native.channel_prediction_limit
 #check Native.actual_repair_views
 #print axioms Native.actual_repair_views
+#check Native.probeDraw_synthetic
+#print axioms Native.probeDraw_synthetic
+#check Native.probeDraw_positive
+#print axioms Native.probeDraw_positive
+#check Native.multiTable_local
+#print axioms Native.multiTable_local
+#check Native.multiTable_split
+#print axioms Native.multiTable_split
+#check Native.multiTable_project
+#print axioms Native.multiTable_project
+#check Native.multi_split_array
+#print axioms Native.multi_split_array
+#check Native.multi_public
+#print axioms Native.multi_public
+#check Native.multi_private
+#print axioms Native.multi_private
+#check Native.sampled_array_bounded
+#print axioms Native.sampled_array_bounded
