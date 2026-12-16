@@ -553,6 +553,8 @@ open UniversalClique
 #print Native.twoWay
 #print Native.prefixBoth
 #print Native.localPanel
+#check FiniteSetup.split_refined_intervals
+#print axioms FiniteSetup.split_refined_intervals
 #check FiniteSetup.split_decoder_intervals
 #print axioms FiniteSetup.split_decoder_intervals
 #check Native.two_way_version
@@ -565,3 +567,28 @@ open UniversalClique
 #print axioms Native.pair_eq_iff
 #check Native.actual_repair_error
 #print axioms Native.actual_repair_error
+
+-- Real outside keys and the retained native panel of the split channel.
+#print Native.embedChannel
+#print Native.channelObservations
+#print Native.splitObservations
+#check Native.outsiders_card
+#print axioms Native.outsiders_card
+#check Native.outside_layout
+#print axioms Native.outside_layout
+#check Native.channel_ref_mixed
+#print axioms Native.channel_ref_mixed
+#check Native.channel_target_agrees
+#print axioms Native.channel_target_agrees
+#check Native.split_observations_visible
+#print axioms Native.split_observations_visible
+#check Native.channel_ref_decoder
+#print axioms Native.channel_ref_decoder
+#check Native.retained_site
+#print axioms Native.retained_site
+#check Native.retained_pair
+#print axioms Native.retained_pair
+#check Replica.TargetBits.JointVersionsOn.repair_restricted
+#print axioms Replica.TargetBits.JointVersionsOn.repair_restricted
+#check Native.channel_ref_repair
+#print axioms Native.channel_ref_repair

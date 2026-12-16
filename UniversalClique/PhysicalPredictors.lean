@@ -95,7 +95,7 @@ section Visibility
 variable {I W V : Type} [Fintype I] (a' : V ↪ I) (dec' : V → V → W → X → X → Bool)
   (native : W → (I → Option X) → Y)
 
-private theorem see_block (m : Bool → W → (I → Option X) → Y)
+theorem see_block (m : Bool → W → (I → Option X) → Y)
     {S T : Finset I} (h : S ⊆ T) (hd : u ≤ g) :
     VisibleInput T g (Replica.block (read (D := D) m) S u) := by
   intro x y he
@@ -103,7 +103,7 @@ private theorem see_block (m : Bool → W → (I → Option X) → Y)
   exact congrArg (fun z => m b z.1 z.2)
     ((display_eq _).mp he b r ⟨old_mono hd hr.1,hr.2.trans h⟩)
 
-private theorem see_site {T : Finset I} (i : V) (hi : a' i ∈ T) (hu : u ≤ g) :
+theorem see_site {T : Finset I} (i : V) (hi : a' i ∈ T) (hu : u ≤ g) :
     VisibleInput T g (TargetBits.site (D := D) a' dec' u i) := by
   intro x y he
   exact TargetBits.site_reads a' dec' (fun _ _ => ()) u i x y

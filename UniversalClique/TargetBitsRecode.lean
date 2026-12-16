@@ -31,7 +31,7 @@ private theorem recover_input [Nonempty L] (g : Ω → L') (f : Ω → L) (h : R
 
 variable [Fintype Ω] [Fintype I] [Fintype J]
 
-private theorem sequential_residual (p : Ω → ℝ) (h : Ω → H) (u : I → Ω → B) (v : J → Ω → A)
+theorem sequential_residual (p : Ω → ℝ) (h : Ω → H) (u : I → Ω → B) (v : J → Ω → A)
     (l : I → H → L) (r : J → (I → B) × H → M)
     (F : I → L → B → ℝ) (G : J → M → A → ℝ)
     (a : J → A) (b : I → B) (c : H) :

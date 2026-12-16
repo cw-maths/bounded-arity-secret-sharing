@@ -53,6 +53,7 @@ public import UniversalClique.BranchTest
 public import UniversalClique.Budget
 public import UniversalClique.ChangeReference
 public import UniversalClique.ChannelExtraction
+public import UniversalClique.ChannelRepair
 public import UniversalClique.Clipping
 public import UniversalClique.ClippingLoss
 public import UniversalClique.ColumnBudget
@@ -214,9 +215,12 @@ public import UniversalClique.NestedAtomsJump
 public import UniversalClique.NestedDepth
 public import UniversalClique.Occupancy
 public import UniversalClique.OrderedPacking
+public import UniversalClique.OutsideBridge
 public import UniversalClique.OutsideChannel
 public import UniversalClique.OutsideComparison
+public import UniversalClique.OutsideDecoder
 public import UniversalClique.OutsideKeys
+public import UniversalClique.OutsideLayout
 public import UniversalClique.Overlap
 public import UniversalClique.PackedScores
 public import UniversalClique.Packing
@@ -276,6 +280,7 @@ public import UniversalClique.ReplicaSites
 public import UniversalClique.ReplicaView
 public import UniversalClique.ResampleEdges
 public import UniversalClique.Retained
+public import UniversalClique.RetainedInputs
 public import UniversalClique.RevealMark
 public import UniversalClique.RoleSample
 public import UniversalClique.RoundedGain
