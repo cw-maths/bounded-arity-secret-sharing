@@ -288,6 +288,8 @@ public import UniversalClique.ScoreRounding
 public import UniversalClique.ScoreSymmetry
 public import UniversalClique.SelectedData
 public import UniversalClique.Semantics
+public import UniversalClique.SelectiveDecoder
+public import UniversalClique.SelectiveKernel
 public import UniversalClique.SequentialTilt
 public import UniversalClique.Setup
 public import UniversalClique.SetupScores

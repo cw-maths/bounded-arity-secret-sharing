@@ -477,3 +477,19 @@ open UniversalClique
 #print Native.StableDecoding
 #check Native.physical_decoder_window
 #print axioms Native.physical_decoder_window
+
+-- Selective resampling can forget the extra histories of the fine decoder.
+#print Selective.redraw
+#print Selective.repair
+#check Selective.layer_tv
+#print axioms Selective.layer_tv
+#check Selective.repair_law
+#print axioms Selective.repair_law
+#check Selective.repair_tv
+#print axioms Selective.repair_tv
+#check Selective.repair_keeps
+#print axioms Selective.repair_keeps
+#check Selective.repair_site_test
+#print axioms Selective.repair_site_test
+#check FiniteScore.Version.map
+#print axioms FiniteScore.Version.map
