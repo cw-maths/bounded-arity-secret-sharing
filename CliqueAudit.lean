@@ -592,3 +592,17 @@ open UniversalClique
 #print axioms Replica.TargetBits.JointVersionsOn.repair_restricted
 #check Native.channel_ref_repair
 #print axioms Native.channel_ref_repair
+#check Native.channel_public_original
+#print axioms Native.channel_public_original
+#check Native.channel_public_overlap
+#print axioms Native.channel_public_overlap
+#check FiniteScore.prediction_limit
+#print axioms FiniteScore.prediction_limit
+#check Native.Disclosure.probes_overlap
+#print axioms Native.Disclosure.probes_overlap
+#check Native.public_prediction_limit
+#print axioms Native.public_prediction_limit
+#check Native.channel_prediction_limit
+#print axioms Native.channel_prediction_limit
+#check Native.actual_repair_views
+#print axioms Native.actual_repair_views

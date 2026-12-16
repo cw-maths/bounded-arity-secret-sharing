@@ -23,7 +23,7 @@ namespace UniversalClique.Native
 open Grid Finset FiniteScore FiniteSetup
 open scoped Classical
 
-private theorem drift_budget (J A : Type) [Fintype J] [Fintype A]
+theorem drift_budget (J A : Type) [Fintype J] [Fintype A]
     (M τ ε : ℝ) (hM : 0 ≤ M) (hτ : 0 < τ) (hε : 0 < ε) :
     ∃ η : ℝ, 0 < η ∧ ∀ (Ω H L U : Type) [Fintype Ω] (p : Ω → ℝ)
       (test : (Ω → ℝ) → ℝ) (x : J → Ω → A) (h : J → Ω → H) (u : J → Ω → U)
@@ -60,8 +60,9 @@ variable {k n D R t : ℕ} {P E X : Type} [Fintype P] [Fintype E] [Fintype X]
 
 /-- Uniformity over the actual channel depths, intermediate inputs and
 stochastic completions. The exceptional event is a union over indices. -/
-def DriftBound {J A H : Type} [Fintype A]
-    (x : J → TargetData f k t X P E → A) (h u : J → TargetData f k t X P E → H)
+def DriftBound {J A H U : Type} [Fintype A]
+    (x : J → TargetData f k t X P E → A) (h : J → TargetData f k t X P E → H)
+    (u : J → TargetData f k t X P E → U)
     (τ ε : ℝ) : Prop :=
   let ρ := targetProduct f v p t P E
   ∀ (L : Type) (l : J → TargetData f k t X P E → L)

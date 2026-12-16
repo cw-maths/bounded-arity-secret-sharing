@@ -71,6 +71,7 @@ public import UniversalClique.CorePair
 public import UniversalClique.CoreTagged
 public import UniversalClique.CouplingFills
 public import UniversalClique.DecoderDrift
+public import UniversalClique.DecoderLimit
 public import UniversalClique.DecoderFactor
 public import UniversalClique.DecoderLayers
 public import UniversalClique.DecoderTransport
@@ -245,6 +246,7 @@ public import UniversalClique.PosteriorCoarseArray
 public import UniversalClique.PosteriorCoarseDepth
 public import UniversalClique.PosteriorCoarseLift
 public import UniversalClique.PosteriorCoarseWeight
+public import UniversalClique.PredictionLimit
 public import UniversalClique.PredictionSymmetry
 public import UniversalClique.Prefix
 public import UniversalClique.PrefixMap
@@ -256,6 +258,8 @@ public import UniversalClique.ProductTests
 public import UniversalClique.ProjectedEdge
 public import UniversalClique.Projection
 public import UniversalClique.PublicKL
+public import UniversalClique.PublicLimit
+public import UniversalClique.PublicOverlap
 public import UniversalClique.PublicRepair
 public import UniversalClique.PublicSelection
 public import UniversalClique.PublicTable
