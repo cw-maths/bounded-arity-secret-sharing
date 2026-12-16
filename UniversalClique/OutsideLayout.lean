@@ -89,30 +89,25 @@ private theorem target_ne_outside (i : Fin m) (z : OutsideIndex s l m) :
     congrArg Prod.fst (Sum.inl.inj (f.injective h))
   cases hh
 
-include hf hl in
-/-- The role prefix is arbitrary. The only restrictions are the
-cardinalities and the partition of the ordinary positions. -/
-theorem ordered_outside_layout [Fintype P] [Fintype E] (a : Fin m ↪ Role n d)
-    (B : Finset (Role n d)) (U : Finset (Fin n)) (hB : B.card = 2*s + l*m)
+/-- Prescribe the target slots and any injection of the ordinary
+background roles into the remaining slots, including a partial prefix. -/
+theorem place_roles [Fintype P] [Fintype E] (a : Fin m ↪ Role n d)
+    (B : Finset (Role n d)) (U : Finset (Fin n))
     (hdj : Disjoint (univ.map a) B) (hu : univ.map a ∪ B = FiniteScore.native d U)
-    (hP : n ≤ Fintype.card P) (σ : Fin d × Fin n ↪ E) :
-    ∃ (e : Layout n d R P E) (β : ↥B ≃ OutsideIndex s l m), ∀ q : Selection P E k R,
+    (hP : n ≤ Fintype.card P) (σ : Fin d × Fin n ↪ E)
+    (g : ↥B ↪ Slots 1 R) (hg : ∀ i j, target f i ≠ g j) :
+    ∃ e : Layout n d R P E, ∀ q : Selection P E k R,
       a.trans (restrictSample e q) = keyTargets q.1 f q.2 ∧
-      (univ.map a).map (restrictSample e q) = selected f q ∧
-      B.map (restrictSample e q) = outsiders hs f l q ∧
-      (∀ i : ↥B, restrictSample e q i.val = q.1 (.inl (q.2 (outsideSlots hs f hf hl (β i))))) ∧
+      (∀ i : ↥B, restrictSample e q i.val = q.1 (.inl (q.2 (g i)))) ∧
       ∀ i, restrictSample e q (.inr i) = q.1 (.inr (σ i)) := by
   obtain ⟨b⟩ := Function.Embedding.nonempty_of_card_le
     (show Fintype.card (Role n d) ≤ Fintype.card (P ⊕ E) by
       have hσ := Fintype.card_le_of_embedding σ
       simp only [Role,Fintype.card_sum,Fintype.card_fin]
       exact Nat.add_le_add hP hσ)
-  let β : ↥B ≃ OutsideIndex s l m := Fintype.equivOfCardEq
-    (by simp [OutsideIndex,Base,hB,two_mul])
   let A := combine a (Function.Embedding.subtype (· ∈ B)) fun i j h =>
     disjoint_left.mp hdj (mem_map.mpr ⟨i,mem_univ _,h⟩) j.property
-  let C := combine (targetSlot f) (β.toEmbedding.trans (outsideSlots hs f hf hl))
-    (fun i j => target_ne_outside hs f hf hl i (β j))
+  let C := combine (targetSlot f) g hg
   let syn : Fin d × Fin n ↪ Role n d := ⟨Sum.inr,fun _ _ h => Sum.inr.inj h⟩
   have hsep (i) (j) : A i ≠ syn j := by
     have h : A i ∈ FiniteScore.native d U := by
@@ -129,13 +124,32 @@ theorem ordered_outside_layout [Fintype P] [Fintype E] (a : Fin m ↪ Role n d)
   choose π hπ using fun u => Equiv.Perm.exists_extending_pair source (dest u)
     source.injective (dest u).injective
   let e : Layout n d R P E := fun u => b.trans (π u).toEmbedding
-  refine ⟨e,β,fun q => ?_⟩
+  refine ⟨e,fun q => ?_⟩
   have h (i) : restrictSample e q (a i) = keyTargets q.1 f q.2 i :=
     congrArg q.1 (hπ q.2 (.inl (.inl i)))
-  have ht : a.trans (restrictSample e q) = keyTargets q.1 f q.2 := Function.Embedding.ext h
-  have hb (i : ↥B) : restrictSample e q i.val = q.1 (.inl (q.2 (outsideSlots hs f hf hl (β i)))) :=
-    congrArg q.1 (hπ q.2 (.inl (.inr i)))
-  refine ⟨ht,by rw [map_map,ht]; rfl,?_,hb,fun i => congrArg q.1 (hπ q.2 (.inr i))⟩
+  exact ⟨Function.Embedding.ext h,fun i => congrArg q.1 (hπ q.2 (.inl (.inr i))),
+    fun i => congrArg q.1 (hπ q.2 (.inr i))⟩
+
+include hf hl in
+/-- The role prefix is arbitrary. The only restrictions are the
+cardinalities and the partition of the ordinary positions. -/
+theorem ordered_outside_layout [Fintype P] [Fintype E] (a : Fin m ↪ Role n d)
+    (B : Finset (Role n d)) (U : Finset (Fin n)) (hB : B.card = 2*s + l*m)
+    (hdj : Disjoint (univ.map a) B) (hu : univ.map a ∪ B = FiniteScore.native d U)
+    (hP : n ≤ Fintype.card P) (σ : Fin d × Fin n ↪ E) :
+    ∃ (e : Layout n d R P E) (β : ↥B ≃ OutsideIndex s l m), ∀ q : Selection P E k R,
+      a.trans (restrictSample e q) = keyTargets q.1 f q.2 ∧
+      (univ.map a).map (restrictSample e q) = selected f q ∧
+      B.map (restrictSample e q) = outsiders hs f l q ∧
+      (∀ i : ↥B, restrictSample e q i.val = q.1 (.inl (q.2 (outsideSlots hs f hf hl (β i))))) ∧
+      ∀ i, restrictSample e q (.inr i) = q.1 (.inr (σ i)) := by
+  let β : ↥B ≃ OutsideIndex s l m := Fintype.equivOfCardEq
+    (by simp [OutsideIndex,Base,hB,two_mul])
+  obtain ⟨e,he⟩ := place_roles (k := k) f a B U hdj hu hP σ
+    (β.toEmbedding.trans (outsideSlots hs f hf hl)) (fun i j => target_ne_outside hs f hf hl i (β j))
+  refine ⟨e,β,fun q => ?_⟩
+  obtain ⟨ht,hb,hσ⟩ := he q
+  refine ⟨ht,by rw [map_map,ht]; rfl,?_,hb,hσ⟩
   rw [outsiders_eq hs f hf hl q]
   ext x
   constructor

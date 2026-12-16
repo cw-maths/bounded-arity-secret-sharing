@@ -78,6 +78,7 @@ theorem fine_comparison (m w u c : ℕ) (hm : 2 ≤ m) (hw : 3 ≤ w) (hmw : m �
           let H := panel (t := t) e b mark O L
           let M := multiMarks ι hu v p r P
           max u c < j ∧ j ≤ g ∧ g ≤ L ∧ L < N ∧
+          (∀ q : Selection P E k R, a.trans (restrictSample e q) = keyTargets q.1 f q.2) ∧
           PublicOn hs f l H ∧ Reads H (multiAnnouncement ι hu v p r hs f l) ∧
           posteriorGap ((channel v p t hp hP hk hs f hf l).refLaw v)
             (Native.publicBits f (selectDecoder f test) (Fin.castLE hc))
@@ -112,7 +113,7 @@ theorem fine_comparison (m w u c : ℕ) (hm : 2 ≤ m) (hw : 3 ≤ w) (hmw : m �
     fun _ _ _ _ h => (Prod.mk.inj h).2
   have ho := fun q => (he q).2.2.1
   have hul : u < L := by omega
-  refine ⟨e,b,j,g,L,hj,hg,hL,hLN,panel_public hs f l O e b mark L ho,
+  refine ⟨e,b,j,g,L,hj,hg,hL,hLN,fun q => (he q).1,panel_public hs f l O e b mark L ho,
     announcement_reads σ ι hu e b U v p r mark hm' hz hul hs f l a O pos (Subset.refl _),
     ?_,hjoint⟩
   exact records_gap hs f l a O e b test mark (fun q => ⟨(he q).1,(he q).2.1⟩) ho

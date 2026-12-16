@@ -658,3 +658,27 @@ open UniversalClique
 #print axioms Native.Table.panel_public
 #check Native.Table.fine_comparison
 #print axioms Native.Table.fine_comparison
+#check Native.place_roles
+#print axioms Native.place_roles
+#check Native.Table.missing
+#print axioms Native.Table.missing
+#check Native.Table.represent
+#print axioms Native.Table.represent
+#check Native.Table.recover
+#print axioms Native.Table.recover
+#check Native.Table.public_mark
+#print axioms Native.Table.public_mark
+#check Native.Table.prefix_reads
+#print axioms Native.Table.prefix_reads
+#check Native.Table.short_layout
+#print axioms Native.Table.short_layout
+#check Native.Table.short_public
+#print axioms Native.Table.short_public
+#check Native.Table.placement_mass
+#print axioms Native.Table.placement_mass
+#check Native.Table.public_pair_mass
+#print axioms Native.Table.public_pair_mass
+#check Native.Table.pair_reads
+#print axioms Native.Table.pair_reads
+#check Native.Table.transport_short
+#print axioms Native.Table.transport_short

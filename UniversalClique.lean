@@ -344,10 +344,16 @@ public import UniversalClique.SymmetricBox
 public import UniversalClique.TableAddress
 public import UniversalClique.TableBlock
 public import UniversalClique.TableComparison
+public import UniversalClique.TableInverse
 public import UniversalClique.TableLayout
 public import UniversalClique.TablePosterior
+public import UniversalClique.TablePrefix
+public import UniversalClique.TablePublicLaw
 public import UniversalClique.TableRead
 public import UniversalClique.TableRecords
+public import UniversalClique.TableRecover
+public import UniversalClique.TableShort
+public import UniversalClique.TableTransport
 public import UniversalClique.TagScores
 public import UniversalClique.TaggedIdentity
 public import UniversalClique.TaggedPair
