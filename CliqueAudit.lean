@@ -726,3 +726,23 @@ open UniversalClique
 #print axioms Native.Table.repair_reads
 #check Native.Table.fine_input
 #print axioms Native.Table.fine_input
+#check Native.Table.matched_counts
+#print axioms Native.Table.matched_counts
+#check Native.Table.common_array
+#print axioms Native.Table.common_array
+#check Native.Table.uniform_common
+#print axioms Native.Table.uniform_common
+#check Native.Table.finite_common
+#print axioms Native.Table.finite_common
+#check Native.Table.replacement_actual
+#print axioms Native.Table.replacement_actual
+#check Native.Table.replacement_eq
+#print axioms Native.Table.replacement_eq
+#check Native.Table.Candidate.implement
+#print axioms Native.Table.Candidate.implement
+#check Native.Table.actual_error
+#print axioms Native.Table.actual_error
+#check Native.Table.site_privacy
+#print axioms Native.Table.site_privacy
+#print Native.Table.Common
+#print Native.Table.Matched
