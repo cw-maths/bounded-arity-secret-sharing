@@ -2,7 +2,7 @@
 
 [Finite factorization](FINITE_FACTORIZATION.md) · [Finite array obstruction](FINITE_ARRAY.md) · [Transfer](FINITE_TRANSFER.md)
 
-**Verified scope.** [Native.split_array](../UniversalClique/NativeSplit.lean) proves the finite native comparison for the actual keys, on the same [channel](../UniversalClique/NativeChannel.lean) used for both secret branches and the split reference. The error can be made arbitrarily small for a fixed finite set of likelihood observations. The comparison concerns the **native marginal**. The outstanding step is to incorporate the decoder observations into this comparison.
+**Verified scope.** [Native.split_array](../UniversalClique/NativeSplit.lean) proves the finite native comparison for the actual keys, on the same [channel](../UniversalClique/NativeChannel.lean) used for both secret branches and the split reference. The error can be made arbitrarily small for a fixed finite set of likelihood observations. The comparison concerns the **native marginal**. The [split decoder theorem](SPLIT_DECODER.md) uses a finer panel of observations and fixes the outside count first. Combining these choices remains open.
 
 ## What the sampled experiment proves
 
@@ -54,8 +54,6 @@ For nonconstant fillers the theorem also charges their full prediction errors. T
 
 ## Exact resumption point
 
-Start at [split_array](../UniversalClique/NativeSplit.lean) and [rawTest](../UniversalClique/NativeDecoder.lean). Use the same pair decoders for the positive-positive tests, the one-zero tests and the final two-zero tests. The first two lists are functions of the private views already covered by `channel_private`. The next estimate needed is the analogue of (7) **under the split reference**, with the public decoder probes adjoined. Under this comparison the site kernels must read only the public announcement, public decoder probes and their own site. The pair kernels can additionally use both sites, their outputs and the pair label.
+[The split decoder guide](SPLIT_DECODER.md#exact-resumption-point) records the next step. [channel_ref_replica](../UniversalClique/NativeDecoderProbesReplica.lean) now identifies the full law of the channel observations including both decoder layers as an average over replica experiments. [Models.with_probes](../UniversalClique/PosteriorCoarseArray.lean) allows adding public decoder probes at the cost of their conditional dependence on the native records given the array announcement. That dependence must be controlled for this particular announcement.
 
-[product_decoder](../UniversalClique/DecoderFactor.lean) is under the product replica law. The original physical keys can be correlated. In particular, a small unweighted error under the replica law does not give the required estimate after weighting by outside likelihoods. Track the sample sizes carefully. The native reservoir threshold depends on the finite mark alphabet. Choosing this alphabet later to predict a likelihood on the entire selected outside set would require a separate argument. Also verify that any extra outside marks needed for the change of law can be discarded without giving them to the local kernels.
-
-After this comparison, one still needs a common channel that realizes the local kernels using vertex and pair randomness, with both branch errors and privacy controlled as in [PublicTable.Fits](../UniversalClique/PublicTable.lean). [ChannelExtraction](../UniversalClique/ChannelExtraction.lean) remains unproved.
+The [split decoder estimate](../UniversalClique/SplitDecoder.lean) establishes conditional independence up to arbitrary TV error given its own native public panel, for a fixed outside count. Its panel and sample size bounds still need to be reconciled with this array. After this step one needs a common channel realizing the local kernels with the privacy and decoding bounds of [PublicTable.Fits](../UniversalClique/PublicTable.lean).

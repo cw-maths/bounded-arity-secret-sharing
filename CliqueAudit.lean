@@ -372,3 +372,84 @@ open UniversalClique
 #print Native.rawTest
 #check Native.channel_decodes
 #print axioms Native.channel_decodes
+
+-- The exact split density and its two information costs.
+#print FiniteSetup.tripleProduct
+#print FiniteSetup.splitLikelihood
+#print FiniteSetup.messageProduct
+#print FiniteSetup.msgRatio
+#check FiniteSetup.comparison_factor
+#print axioms FiniteSetup.comparison_factor
+#check FiniteSetup.comparison_product_cost
+#print axioms FiniteSetup.comparison_product_cost
+#check FiniteSetup.repSplit_extend
+#print axioms FiniteSetup.repSplit_extend
+#check FiniteSetup.repProduct_chosen
+#print axioms FiniteSetup.repProduct_chosen
+#print FiniteSetup.mixSplit
+#check FiniteSetup.mixSplit_test
+#print axioms FiniteSetup.mixSplit_test
+#check FiniteSetup.mixNative_cost
+#print axioms FiniteSetup.mixNative_cost
+#check FiniteSetup.mixSplit_cost
+#print axioms FiniteSetup.mixSplit_cost
+#check FiniteSetup.mixRatio_visible
+#print axioms FiniteSetup.mixRatio_visible
+#print FiniteSetup.mixMark
+#check FiniteSetup.mixPredictor_block
+#print axioms FiniteSetup.mixPredictor_block
+#check FiniteSetup.mixPredictor_error
+#print axioms FiniteSetup.mixPredictor_error
+#check FiniteScore.double_clip
+#print axioms FiniteScore.double_clip
+#check FiniteSetup.split_truncation
+#print axioms FiniteSetup.split_truncation
+
+-- Both comparisons of (7). The number of outside roles is fixed first.
+#print FiniteScore.posteriorGap
+#check FiniteScore.posteriorGap_split
+#print axioms FiniteScore.posteriorGap_split
+#check Replica.hidden_tilt
+#print axioms Replica.hidden_tilt
+#check Replica.hidden_posterior
+#print axioms Replica.hidden_posterior
+#check FiniteScore.nested_atoms_jump
+#print axioms FiniteScore.nested_atoms_jump
+#check Replica.hidden_decoder
+#print axioms Replica.hidden_decoder
+#print Replica.TargetBits.localSite
+#print Replica.TargetBits.localPair
+#print Replica.TargetBits.LocalLaw
+#print Replica.TargetBits.JointOn
+#print Replica.TargetBits.Joint
+#check Replica.TargetBits.joint_decoder
+#print axioms Replica.TargetBits.joint_decoder
+#check Replica.TargetBits.JointOn.combined
+#print axioms Replica.TargetBits.JointOn.combined
+#check FiniteSetup.split_decoder
+#print axioms FiniteSetup.split_decoder
+#print FiniteSetup.assignedTest
+#check FiniteSetup.physical_split_decoder
+#print axioms FiniteSetup.physical_split_decoder
+
+-- The public and singleton views for the array channel.
+#check Native.channel_pair_bits
+#print axioms Native.channel_pair_bits
+#check Native.channel_probed_public
+#print axioms Native.channel_probed_public
+#check Native.channel_probed_site
+#print axioms Native.channel_probed_site
+#check Native.channel_actual_joint
+#print axioms Native.channel_actual_joint
+#check Native.channel_ref_replica
+#print axioms Native.channel_ref_replica
+#check Native.replica_public_bits
+#print axioms Native.replica_public_bits
+#check Native.replica_site_bits
+#print axioms Native.replica_site_bits
+#check Native.replica_pair_bit
+#print axioms Native.replica_pair_bit
+#check FiniteScore.posterior_depth
+#print axioms FiniteScore.posterior_depth
+#check Native.Models.with_probes
+#print axioms Native.Models.with_probes

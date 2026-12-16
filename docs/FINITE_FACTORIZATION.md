@@ -2,7 +2,7 @@
 
 [Physical goals](UNIVERSAL_CLIQUE.md) · [Finite transfer](FINITE_TRANSFER.md) · [Audit](../CliqueAudit.lean)
 
-**Status.** Lean proves two finite approximations in joint total variation (TV). For any positive tolerance, the required sample sizes are bounded before the underlying law is given. The exact infinite statements and the transfer to the physical lower bound remain open in this formalization.
+**Status.** This page explains the original two finite approximations in joint total variation (TV). See also the [split decoder estimate](SPLIT_DECODER.md) for the change of measure to correlated keys and the message. For any positive tolerance, the required sample sizes are bounded before the underlying law is given. The exact infinite statements and the transfer to the physical lower bound remain open in this formalization.
 
 | Question for review | Statement | Definitions to check |
 | --- | --- | --- |
@@ -28,7 +28,7 @@ Every individual kernel is nonnegative and sums to one on every input. This matt
 
 **Why two depths?** In a test for a pair, moving the other zero copies into fresh positive slots turns adjacent pairs into site observations. Those observations grow with the depth. [NestedAtoms](../UniversalClique/NestedAtoms.lean) first finds an interval on which all pair predictions change little in mean square. Its lower endpoint fixes the entire alphabet of the site outputs. The site predictions can then stabilize at a finer depth inside the interval. [ReplicaLayer](../UniversalClique/ReplicaLayer.lean) bounds each replacement by swapping at the finer depth. The test retains the whole competing display. The cost of [passing to a product](../UniversalClique/KernelProduct.lean) depends on the output alphabet.
 
-**The hidden-variable step is separate.** [Replica.separate](../UniversalClique/ReplicaSeparate.lean) allows a fixed finite output read from $W$, retained zero copies and an initial segment of probes. Its joint law with the full display can be approximated by resampling from the smaller display that omits all other zero copies. For a native-only display the decoder marks can be constant. This gives a tool for steps 1 and 4 of (7). Its depth is selected separately. A common construction with growing positive probes, outside weights and both secret branches is still needed.
+**The hidden-variable step is separate.** [Replica.separate](../UniversalClique/ReplicaSeparate.lean) allows a fixed finite output read from $W$, retained zero copies and an initial segment of probes. Its joint law with the full display can be approximated by resampling from the smaller display that omits all other zero copies. For a native-only display the decoder marks can be constant. This gives a tool for steps 1 and 4 of (7). Its depth is selected separately. [hidden_decoder](../UniversalClique/HiddenDecoder.lean) and [hidden_posterior](../UniversalClique/HiddenPosterior.lean) now treat the hidden density directly in one search with three probe depths.
 
 ## (11) Keep both full endpoint records
 
@@ -59,4 +59,4 @@ where $b$ bounds the four-edge moment with distinct row and column indices. Each
 
 ## What still separates these results from the lower bound?
 
-[The native array guide](NATIVE_ARRAY.md) gives the new joint sampling, disclosure and no-signalling correction estimates. [Native.split_array](../UniversalClique/NativeSplit.lean) applies these estimates to actual native likelihood marks on both branches and the split reference, after forgetting the message. The decoder and native results concern different laws. The **same** observation channel must work for both branches and the split reference in [ChannelExtraction](../UniversalClique/ChannelExtraction.lean). It must coordinate the likelihood approximations, outside conditioning and decoder kernels with the order of quantifiers in [PublicTable.Fits](../UniversalClique/PublicTable.lean).
+[The native array guide](NATIVE_ARRAY.md) gives the new joint sampling, disclosure and no-signalling correction estimates. [Native.split_array](../UniversalClique/NativeSplit.lean) applies these estimates to actual native likelihood marks on both branches and the split reference, after forgetting the message. [The split estimate](SPLIT_DECODER.md#exact-resumption-point) now applies to the correlated keys under the split law for a fixed outside count. Its native display and order of choices must still be reconciled with the array estimate. The **same** observation channel must work for both branches and the split reference in [ChannelExtraction](../UniversalClique/ChannelExtraction.lean). It must coordinate the likelihood approximations, outside conditioning and decoder kernels with the order of quantifiers in [PublicTable.Fits](../UniversalClique/PublicTable.lean).
