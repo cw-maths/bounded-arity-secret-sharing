@@ -14,6 +14,8 @@ theorem maximumLowerBound : MaximumGoal := maximum_of_average averageLowerBound
 
 [The audit](../CliqueAudit.lean) checks these proofs against the expanded quantifiers at the end of the file. The original goal definitions are unchanged. Earlier comments such as “OPEN GOAL” in the statement files describe the status when those files were written.
 
+A [second family](JOINT_ENTROPY.md) uses the average bound to force superquadratic joint share entropy and dealer randomness.
+
 ## What needs a human check first
 
 1. [Scheme.lean](../UniversalClique/Scheme.lean) defines a deal. Check the fair bit, the view of a coalition, privacy, decoding and the physical cost. The dealer has a countable probability law. Each participant can have a different countable alphabet. Entropies are in bits, possibly infinite. A private view gives the same joint mass with each secret value for every Boolean test of the view. A decoder must be correct at every outcome of positive probability. [Semantics.lean](../UniversalClique/Semantics.lean) proves the equivalent atom and support formulations.
@@ -128,6 +130,6 @@ The complete check for both libraries is
 bash scripts/verify.sh --fresh-build
 ```
 
-The script performs a clean project build, prints the statements, enforces the axiom allowlist and replays both roots and their imports in fresh environments with Lean's kernel. The logs go to `.verification/`. The last section of [CliqueAudit.lean](../CliqueAudit.lean) checks the types and axioms of each link through `maximumLowerBound`. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Fresh replay uses the same Lean kernel in a new environment.
+The script performs a clean project build, prints the statements, enforces the axiom allowlist and replays both roots and their imports in fresh environments with Lean's kernel. The logs go to `.verification/`. [CliqueAudit.lean](../CliqueAudit.lean) checks the types and axioms of each link through `maximumLowerBound`. The allowed axioms are `propext`, `Classical.choice` and `Quot.sound`. Fresh replay uses the same Lean kernel in a new environment.
 
 This is an AI-assisted proof. Human review of how the definitions capture the intended mathematics is a separate step. The review and release records for the bounded-arity result cover only that earlier result.

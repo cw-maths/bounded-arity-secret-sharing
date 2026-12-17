@@ -1,6 +1,7 @@
 > **Research branch — superlinear one-bit lower bound.** The [closed Lean proofs](UniversalClique/LowerBound.lean)
 > cover both average and maximum share entropy. Start with the
 > [physical statements and review guide](docs/UNIVERSAL_CLIQUE.md#what-needs-a-human-check-first).
+> A [second family](docs/JOINT_ENTROPY.md) forces superquadratic joint entropy and dealer randomness.
 > The bounded-arity result and its historical review records below are separate.
 
 # A linear barrier for bounded-arity information inequalities

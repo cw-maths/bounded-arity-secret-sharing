@@ -70,6 +70,7 @@ public import UniversalClique.CoreInformation
 public import UniversalClique.CorePair
 public import UniversalClique.CoreTagged
 public import UniversalClique.CouplingFills
+public import UniversalClique.DealerEntropy
 public import UniversalClique.DecoderDrift
 public import UniversalClique.DecoderLimit
 public import UniversalClique.DecoderFactor
@@ -139,9 +140,15 @@ public import UniversalClique.HistoryRecords
 public import UniversalClique.IndependentColumns
 public import UniversalClique.Jensen
 public import UniversalClique.JointApproximation
+public import UniversalClique.JointCondition
+public import UniversalClique.JointCopy
 public import UniversalClique.JointDecoder
 public import UniversalClique.JointDecoderBound
 public import UniversalClique.JointDecoderRepair
+public import UniversalClique.JointFamily
+public import UniversalClique.JointGreedy
+public import UniversalClique.JointLift
+public import UniversalClique.JointLowerBound
 public import UniversalClique.KLPacking
 public import UniversalClique.KernelCompose
 public import UniversalClique.KernelForget

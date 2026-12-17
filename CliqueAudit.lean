@@ -4,7 +4,7 @@ import UniversalClique
 
 /-!
 Audit the intermediate statements and the closed physical lower bounds.
-The last two type checks spell out both conclusions without goal aliases.
+The type checks below spell out the conclusions for both physical families.
 -/
 
 open UniversalClique
@@ -827,3 +827,42 @@ example : ∀ c : ℕ, ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ d : Deal (People n),
     d.Perfect (family n) → ∃ i : People n, ↑(c * n) < d.cost i := maximumLowerBound
 example : ∀ c : ℕ, ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ d : Deal (People n),
     d.Perfect (family n) → ↑(c * n ^ 2) < d.total := averageLowerBound
+
+-- Lifting total marginal entropy to joint entropy and dealer randomness.
+#print jointFamily
+#print Deal.joint
+#print Deal.Generates
+#check JointLift.exact_copy
+#print axioms JointLift.exact_copy
+#check JointLift.given_entropy
+#print axioms JointLift.given_entropy
+#check JointLift.copy_perfect
+#print axioms JointLift.copy_perfect
+#check JointLift.charge_sum
+#print axioms JointLift.charge_sum
+#check JointLift.choose_next
+#print axioms JointLift.choose_next
+#check JointLift.joint_of_total
+#print axioms JointLift.joint_of_total
+#check card_jointPeople
+#print axioms card_jointPeople
+#check jointFamily_correct
+#print axioms jointFamily_correct
+#check Deal.joint_le_coins
+#print axioms Deal.joint_le_coins
+#check jointLowerBound
+#print axioms jointLowerBound
+#check dealerLowerBound
+#print axioms dealerLowerBound
+
+open BoundedArity in
+example : ∀ c : ℕ, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ d : Deal (JointPeople N),
+    d.Perfect (jointFamily N) →
+      ↑(c * N ^ 2) < pmfEntropy (d.μ.map (d.view Finset.univ)) := jointLowerBound
+
+open BoundedArity in
+example : ∀ c : ℕ, ∃ N₀ : ℕ, ∀ N ≥ N₀, ∀ d : Deal (JointPeople N),
+    d.Perfect (jointFamily N) → ∀ {R : Type} (coins : d.Ω → R),
+    (∃ enc : Bool → R → ∀ i, d.Alphabet i,
+      ∀ w ∈ d.μ.support, ∀ i, enc (d.secret w) (coins w) i = d.share i w) →
+    ↑(c * N ^ 2) < pmfEntropy (d.μ.map coins) := dealerLowerBound
