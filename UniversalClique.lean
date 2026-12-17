@@ -157,8 +157,12 @@ public import UniversalClique.LabelCoupling
 public import UniversalClique.LabelProjection
 public import UniversalClique.LabelledTest
 public import UniversalClique.LevelSize
+public import UniversalClique.LocalChannel
+public import UniversalClique.LocalDraw
 public import UniversalClique.LocalExclusion
+public import UniversalClique.LocalPrivacy
 public import UniversalClique.LocalProducts
+public import UniversalClique.LocalReference
 public import UniversalClique.MeanTest
 public import UniversalClique.MergeLower
 public import UniversalClique.MergeObstruction
@@ -253,6 +257,8 @@ public import UniversalClique.PredictionLimit
 public import UniversalClique.PredictionSymmetry
 public import UniversalClique.Prefix
 public import UniversalClique.PrefixMap
+public import UniversalClique.PrivateArray
+public import UniversalClique.PrivateTable
 public import UniversalClique.ProbeProduct
 public import UniversalClique.ProductDivergence
 public import UniversalClique.ProductObservation
@@ -277,6 +283,8 @@ public import UniversalClique.RefreshAll
 public import UniversalClique.Rekey
 public import UniversalClique.Relabel
 public import UniversalClique.RelativeEntropy
+public import UniversalClique.RepairProjection
+public import UniversalClique.RepairSingleton
 public import UniversalClique.ReplicaAddress
 public import UniversalClique.ReplicaFactor
 public import UniversalClique.ReplicaInputs

@@ -99,7 +99,9 @@ Some ingredients have proofs with their own explicit hypotheses.
 
 [finite_common](../UniversalClique/TableThreshold.lean) gives a uniform finite threshold from bounded cost and accuracy. [Common](../UniversalClique/TableCommon.lean) and [Matched](../UniversalClique/TableMatch.lean) specify exactly which estimates hold at one placement. [Candidate.implement](../UniversalClique/TableImplement.lean) gives local functions on arbitrary replacement histories. [actual_error](../UniversalClique/TableActual.lean) bounds the whole-table error by $2\delta+2\varepsilon$ per branch under the matched hypotheses. [site_privacy](../UniversalClique/TableSitePrivacy.lean) gives exact singleton privacy of the joint inputs used to decide site redraws.
 
-**Still needed.** [The next step](SPLIT_DECODER.md#exact-resumption-point) is to project the reference repair to these records and realize the same stochastic outputs in a common channel satisfying [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean). The [transfer guide](FINITE_TRANSFER.md) describes the comparison for (8) and the selection of one public value.
+[Private tables](SPLIT_DECODER.md#private-tables-and-the-common-channel) now implement the two local draws in vertices and labels. [channel_distance](../UniversalClique/LocalChannel.lean) bounds the joint reference discrepancy after projection and encoding by twice the repair discrepancy plus the array approximation error. [LocalDraw.privacy and error](../UniversalClique/LocalPrivacy.lean) control the actual laws at a fixed public value.
+
+**Still needed.** [The next step](SPLIT_DECODER.md#next-proof-to-try) is to instantiate the channel with the sampled witnesses and prove the normalized public table satisfies [ChannelExtraction.lean](../UniversalClique/ChannelExtraction.lean). The [transfer guide](FINITE_TRANSFER.md) describes the comparison for (8) and the selection of one public value.
 
 ## Reproduce the checks
 

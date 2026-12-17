@@ -746,3 +746,44 @@ open UniversalClique
 #print axioms Native.Table.site_privacy
 #print Native.Table.Common
 #print Native.Table.Matched
+
+-- Private tables and the common postprocessing channel
+#print LocalDraw
+#check PrivateTable.write_preserves
+#print axioms PrivateTable.write_preserves
+#check PrivateTable.encode_reference
+#print axioms PrivateTable.encode_reference
+#check PrivateTable.decode
+#print axioms PrivateTable.decode
+#check ArrayModel.Kernels.seeded_law
+#print axioms ArrayModel.Kernels.seeded_law
+#check LocalDraw.reads
+#print axioms LocalDraw.reads
+#check LocalDraw.reference
+#print axioms LocalDraw.reference
+#check LocalDraw.privacy
+#print axioms LocalDraw.privacy
+#check LocalDraw.error
+#print axioms LocalDraw.error
+#check LocalDraw.distance
+#print axioms LocalDraw.distance
+#check Selective.repair_site
+#print axioms Selective.repair_site
+#check Selective.repair_private
+#print axioms Selective.repair_private
+#check Selective.project_repair
+#print axioms Selective.project_repair
+#check LocalDraw.emitPublic_law
+#print axioms LocalDraw.emitPublic_law
+#check LocalDraw.public_slice
+#print axioms LocalDraw.public_slice
+#check LocalDraw.public_reference
+#print axioms LocalDraw.public_reference
+#check OutsideChannel.post_law
+#print axioms OutsideChannel.post_law
+#check OutsideChannel.post_ref
+#print axioms OutsideChannel.post_ref
+#check LocalDraw.release_actual
+#print axioms LocalDraw.release_actual
+#check LocalDraw.channel_distance
+#print axioms LocalDraw.channel_distance
