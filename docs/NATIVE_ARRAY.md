@@ -2,7 +2,7 @@
 
 [Finite factorization](FINITE_FACTORIZATION.md) · [Finite array obstruction](FINITE_ARRAY.md) · [Transfer](FINITE_TRANSFER.md)
 
-**Verified scope.** [Native.split_array](../UniversalClique/NativeSplit.lean) proves the finite native comparison for the actual keys, on the same [channel](../UniversalClique/NativeChannel.lean) used for both secret branches and the split reference. The error can be made arbitrarily small for a fixed finite set of likelihood observations. The comparison concerns the **native marginal**. The [split decoder theorem](SPLIT_DECODER.md) uses a finer panel of observations and fixes the outside count first. Combining these choices remains open.
+**Verified scope.** [Native.split_array](../UniversalClique/NativeSplit.lean) proves the finite native comparison for the actual keys, on the same [channel](../UniversalClique/NativeChannel.lean) used for both secret branches and the split reference. The error can be made arbitrarily small for a fixed finite set of likelihood observations. The comparison concerns the **native marginal**. The [split decoder theorem](SPLIT_DECODER.md) uses a finer panel of observations and fixes the outside count first. The [common experiment](SPLIT_DECODER.md#common-finite-experiment-and-replacement-histories) combines these choices.
 
 ## What the sampled experiment proves
 
@@ -54,6 +54,6 @@ For nonconstant fillers the theorem also charges their full prediction errors. T
 
 ## Exact resumption point
 
-[The split decoder guide](SPLIT_DECODER.md#exact-resumption-point) records the next step. [channel_ref_replica](../UniversalClique/NativeDecoderProbesReplica.lean) now identifies the full law of the channel observations including both decoder layers as an average over replica experiments. [Models.with_probes](../UniversalClique/PosteriorCoarseArray.lean) allows adding public decoder probes at the cost of their conditional dependence on the native records given the array announcement. That dependence must be controlled for this particular announcement.
+[The split decoder guide](SPLIT_DECODER.md#exact-resumption-point) records the next steps in the proof. [channel_ref_replica](../UniversalClique/NativeDecoderProbesReplica.lean) now identifies the full law of the channel observations including both decoder layers as an average over replica experiments. [Models.with_probes](../UniversalClique/PosteriorCoarseArray.lean) allows adding public decoder probes at the cost of their conditional dependence on the native records given the array announcement. That dependence must be controlled for this particular announcement.
 
-The [split decoder estimate](../UniversalClique/SplitDecoder.lean) establishes conditional independence up to arbitrary TV error given its own native public panel, for a fixed outside count. Its panel and sample size bounds still need to be reconciled with this array. After this step one needs a common channel realizing the local kernels with the privacy and decoding bounds of [PublicTable.Fits](../UniversalClique/PublicTable.lean).
+The [split decoder estimate](../UniversalClique/SplitDecoder.lean) establishes conditional independence up to arbitrary TV error given its own native public panel, for a fixed outside count. The [common experiment](SPLIT_DECODER.md#common-finite-experiment-and-replacement-histories) reconciles its panel and sample sizes with this array. [The extraction proof](SPLIT_DECODER.md#closing-the-transfer) realizes the local kernels with the privacy and decoding bounds of [PublicTable.Fits](../UniversalClique/PublicTable.lean).

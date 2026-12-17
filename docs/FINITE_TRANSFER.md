@@ -4,7 +4,7 @@
 
 **Proved.** [physical_scores](../UniversalClique/PhysicalScores.lean) starts from a low-cost perfect deal on one of the physical blocks. It produces a single finite setup with exact privacy, arbitrarily accurate decoding, finite predictors of the native likelihoods, and linear information cost for every target set even with outside observations.
 
-**Open.** [ChannelExtraction](../UniversalClique/ChannelExtraction.lean) asks for a common randomized map from these finite experiments to the arrays in the obstruction. Lean proves that constructing it suffices for both physical goals. The map must preserve the tests while producing the required approximate reference law. This remains a substantial mathematical step.
+**Proved.** [LowerBound.lean](../UniversalClique/LowerBound.lean) establishes [ChannelExtraction](../UniversalClique/ChannelExtraction.lean) via [one common randomized map](SPLIT_DECODER.md#closing-the-transfer) from these finite experiments to the arrays in the obstruction. The same file derives the transfer, the obstruction and both physical lower bounds.
 
 ## A short path through the statements
 
@@ -48,7 +48,7 @@ This is the finite comparison in (8). [ConditionalProduct](../UniversalClique/Co
 
 [OutsideChannel](../UniversalClique/OutsideChannel.lean) permits a hidden random choice of $T,B$ and a channel depending on that choice. Its inputs are the triple above. The same channel is applied to both branches and to the comparison. It may generate further randomness and forget some inputs. [MixChannel](../UniversalClique/MixChannel.lean) bounds the output divergences even when the hidden index changes the input alphabet.
 
-The open construction must output a common public value and a finite array. [PublicTable.Fits](../UniversalClique/PublicTable.lean) specifies three requirements.
+The construction outputs a common public value and a finite array. [PublicTable.Fits](../UniversalClique/PublicTable.lean) specifies three requirements.
 
 - At each retained public value the mean singleton total variation between the branches is at most $1/8$.
 - The public average of the sum of the two mean pair errors is at most $\varepsilon/4$.
@@ -60,4 +60,4 @@ The open construction must output a common public value and a finite array. [Pub
 
 [The factorization guide](FINITE_FACTORIZATION.md) describes finite versions of the two decoder layers in (7) and the projected-edge estimate in (11). Lean proves a joint TV bound for the site and pair decoder outputs under product replica sampling. Under uniform sampling of physical roles, a single depth gives the projected-edge TV estimates for a prescribed finite family of tests, with both full endpoint records retained.
 
-[The native array guide](NATIVE_ARRAY.md) describes how to correct both no-signalling identities exactly once the local prediction errors are controlled. [Native.split_array](../UniversalClique/NativeSplit.lean) now gives exact no-signalling kernels and arbitrary TV accuracy on the native marginal of a common outside channel. The [split decoder estimate](SPLIT_DECODER.md) proves both comparisons of (7) for a fixed outside count. The [resumption point](SPLIT_DECODER.md#exact-resumption-point) describes the outstanding compatibility of the panel and sample sizes. The tolerance $\eta$ is chosen before the number of keys grows and may be arbitrarily small.
+[The native array guide](NATIVE_ARRAY.md) describes how to correct both no-signalling identities exactly once the local prediction errors are controlled. [Native.split_array](../UniversalClique/NativeSplit.lean) now gives exact no-signalling kernels and arbitrary TV accuracy on the native marginal of a common outside channel. The [split decoder estimate](SPLIT_DECODER.md) proves both comparisons of (7) for a fixed outside count. The [common experiment](SPLIT_DECODER.md#common-finite-experiment-and-replacement-histories) makes the panel and sample sizes compatible. The tolerance $\eta$ is chosen before the number of keys grows and may be arbitrarily small.

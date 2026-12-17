@@ -2,7 +2,7 @@
 
 [Physical goals](UNIVERSAL_CLIQUE.md) · [Native array estimate](NATIVE_ARRAY.md) · [Transfer](FINITE_TRANSFER.md)
 
-**Proved for a fixed number of outsiders.** [physical_split_decoder](../UniversalClique/SplitPhysicalTests.lean) gives both finite comparisons on one split reference, averaged over the random assignment. The estimate uses the same decoding functions for the public probes, one-site observations and final pair answers. The remaining transfer needs these estimates and the native array model on compatible observations and at compatible sample sizes.
+**Proved for a fixed number of outsiders.** [physical_split_decoder](../UniversalClique/SplitPhysicalTests.lean) gives both finite comparisons on one split reference, averaged over the random assignment. The estimate uses the same decoding functions for the public probes, one-site observations and final pair answers. [The channel construction](#closing-the-transfer) combines these estimates with the native array model on compatible observations and at compatible sample sizes.
 
 ## What to check
 
@@ -216,10 +216,21 @@ The following facts are also available for assembling the two comparisons.
 - [repair_private](../UniversalClique/RepairSingleton.lean) proves the required singleton equality after repair from equality of the public value, native site, fine predictor input and original history. The second stage integrates out, even for forced redraws.
 - [project_repair](../UniversalClique/RepairProjection.lean) allows the comparison base weight to differ from the true one. If the repair TV error is $α$, projecting away all answers bounds the base discrepancy by $α$. Restoring the true base with the same coarse kernels costs at most another $α$. [public_reference](../UniversalClique/LocalReference.lean) and [channel_distance](../UniversalClique/LocalChannel.lean) give a bound $2α+β$ on the final joint law including its public value, where $β$ is the array model error. The channel uses the original selection, targets and outsiders. Its output rule is shared by the reference and both branches.
 
-### Next proof to try
+### Closing the transfer
 
-1. Instantiate `LocalDraw.channel_distance` for the witnesses in `finite_common`. Set the public type to **(public probes, announcement)** in the order used by [ProbedModel](../UniversalClique/TableModel.lean). Swap inputs when applying `Candidate.implement`. For each public value take the site address from candidate $B$, the edge address from $A$, and the laws $W,Q$ from `actual_error`. The two readout lemmas must apply to the same sampled model. Take $o$ to be `channelObservations`. Factor the projection $g$ from its retained base to (array, public value) using [probe_reads](../UniversalClique/TablePosterior.lean), [records_reads](../UniversalClique/TableRecords.lean) and `factor_readout`. Use the dummy arm supplied by the sampled model.
-2. Apply [channel_ref_repair](../UniversalClique/ChannelRepair.lean) with coarse inputs defined by these projections on **every** retained base, and its fine versions $F,G$ in `actual_error`. The expected bound is $α=2ε+(m+\binom m2)τ$, $β=3ε$, hence $7ε+2(m+\binom m2)τ$ overall. Use [retained_site and retained_pair](../UniversalClique/RetainedInputs.lean) to rewrite the channel on actual draws.
-3. For each branch rewrite with `OutsideChannel.post_law` and `LocalDraw.release_actual`. Apply `repair_private` to [site_privacy](../UniversalClique/TableSitePrivacy.lean) after matching the public tuple order. For each public value of positive weight, [public_slice](../UniversalClique/LocalReference.lean) reduces the array law to `push (d w).emit` of a slice. Normalize that slice and use `LocalDraw.privacy` and `LocalDraw.error`. Establish the common public law via [channel_public](../UniversalClique/NativeDecoderProbesLaw.lean) and [multi_public](../UniversalClique/MultiPrivacy.lean). Restrict the output to the positive support, with a default supported value on null inputs, and check the three bounds in [PublicTable.Fits](../UniversalClique/PublicTable.lean).
+[LowerBound.lean](../UniversalClique/LowerBound.lean) proves `channelExtraction` by applying [Common.extracts](../UniversalClique/TableExtract.lean) to the witnesses from [finite_common](../UniversalClique/TableThreshold.lean). The key is to use a single randomized map on the reference and both actual branches. Here is how to read the construction.
 
-The application to the sampled witnesses, normalization and final parameter choices still need proofs. [ChannelExtraction](../UniversalClique/ChannelExtraction.lean), the transfer and [both physical goals](../UniversalClique/Consequences.lean) remain open.
+1. [TableApply](../UniversalClique/TableApply.lean) uses the public tuple (probes, announcement). It swaps these inputs for the candidate lookup, uses the site and edge predictors on arbitrary replacement histories, and reads the records and probes from one retained observation.
+2. [TableEndgame](../UniversalClique/TableEndgame.lean) applies the repair estimate on the reference. On physical draws, the retained inputs recover the inputs of the actual error and privacy estimates. This keeps exact singleton privacy even when a history is redrawn.
+3. [LocalRows](../UniversalClique/LocalRows.lean) and [LocalExtract](../UniversalClique/LocalExtract.lean) identify the public slices of the encoded laws and transfer privacy and error to the output. [PublicNormalize](../UniversalClique/PublicNormalize.lean) and [PublicExtract](../UniversalClique/PublicExtract.lean) restrict to public values of positive probability and divide by their common mass. A fixed supported value handles null inputs. The joint reference TV distance becomes the weighted sum of the conditional distances. No uniform conditional error estimate is needed.
+
+For $m\ge 2$ let $M=m+\binom m2$. Given tolerances $\xi,\eta>0$, take
+$\delta=\varepsilon=\min(\xi/32,\eta/56)$ and $\tau=\eta/(16M)$.
+These choices precede the setup and its alphabets. Each branch has error at most $2\delta+2\varepsilon\le\xi/8$. Projecting the repair and adding the array discrepancy costs at most
+
+$$
+2(2\varepsilon+M\tau)+3\varepsilon
+=7\varepsilon+\eta/8\le\eta/4.
+$$
+
+These are the bounds used in [PublicTable.Fits](../UniversalClique/PublicTable.lean). The [transfer argument](FINITE_TRANSFER.md) now applies, giving the [two physical conclusions](UNIVERSAL_CLIQUE.md).

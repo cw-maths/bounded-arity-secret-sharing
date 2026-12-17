@@ -2,7 +2,7 @@
 
 [Physical goals](UNIVERSAL_CLIQUE.md) · [Finite transfer](FINITE_TRANSFER.md) · [Audit](../CliqueAudit.lean)
 
-**Status.** This page explains the original two finite approximations in joint total variation (TV). See also the [split decoder estimate](SPLIT_DECODER.md) for the change of measure to correlated keys and the message. For any positive tolerance, the required sample sizes are bounded before the underlying law is given. The exact infinite statements and the transfer to the physical lower bound remain open in this formalization.
+**Status.** This page explains the original two finite approximations in joint total variation (TV). See also the [split decoder estimate](SPLIT_DECODER.md) for the change of measure to correlated keys and the message. For any positive tolerance, the required sample sizes are bounded before the underlying law is given. The [physical lower bound](UNIVERSAL_CLIQUE.md) uses finite estimates throughout the transfer. The exact infinite statements are outside this formalization.
 
 | Question for review | Statement | Definitions to check |
 | --- | --- | --- |
@@ -57,6 +57,6 @@ where $b$ bounds the four-edge moment with distinct row and column indices. Each
 
 **Why the record size is allowed to grow.** [RectangleTV](../UniversalClique/RectangleTV.lean) first pays for one endpoint alphabet. A bound fixed at that stage would be inadequate if the alphabet grew with the depth. [GridAdaptive](../UniversalClique/GridAdaptive.lean) allocates a fresh block large enough for each candidate prefix and its $q$ extra roles. [KernelRefinement](../UniversalClique/KernelRefinement.lean) moves the predictor back to the smaller prefix at a cost depending only on the edge alphabet and energy gain. [GridEncode](../UniversalClique/GridEncode.lean) codes a full prefix independently of the total reservoir size.
 
-## What still separates these results from the lower bound?
+## How the estimates combine
 
-[The native array guide](NATIVE_ARRAY.md) gives the new joint sampling, disclosure and no-signalling correction estimates. [Native.split_array](../UniversalClique/NativeSplit.lean) applies these estimates to actual native likelihood marks on both branches and the split reference, after forgetting the message. [The split estimate](SPLIT_DECODER.md#exact-resumption-point) now applies to the correlated keys under the split law for a fixed outside count. Its native display and order of choices must still be reconciled with the array estimate. The **same** observation channel must work for both branches and the split reference in [ChannelExtraction](../UniversalClique/ChannelExtraction.lean). It must coordinate the likelihood approximations, outside conditioning and decoder kernels with the order of quantifiers in [PublicTable.Fits](../UniversalClique/PublicTable.lean).
+[The native array guide](NATIVE_ARRAY.md) gives the new joint sampling, disclosure and no-signalling correction estimates. [Native.split_array](../UniversalClique/NativeSplit.lean) applies these estimates to actual native likelihood marks on both branches and the split reference, after forgetting the message. [The split estimate](SPLIT_DECODER.md#exact-resumption-point) now applies to the correlated keys under the split law for a fixed outside count. [The common experiment](SPLIT_DECODER.md#common-finite-experiment-and-replacement-histories) reconciles the displays and sample sizes. [The resulting channel](SPLIT_DECODER.md#closing-the-transfer) works simultaneously for both branches and the split reference.

@@ -40,4 +40,4 @@ For a small fixed positive $c$ this contradicts a sufficiently large cubic packi
 
 ## Application to physical shares
 
-[SampledExperiment](../UniversalClique/SampledExperiment.lean) constructs the required pair of laws by sampling a uniform injection and using the individual conditional marginals of the compressed keys. [PhysicalScores](../UniversalClique/PhysicalScores.lean) combines this with the physical reduction. The predictor bound is under the product reference. The remaining [channel construction](FINITE_TRANSFER.md) must control the distribution that also involves the decoder and outside keys.
+[SampledExperiment](../UniversalClique/SampledExperiment.lean) constructs the required pair of laws by sampling a uniform injection and using the individual conditional marginals of the compressed keys. [PhysicalScores](../UniversalClique/PhysicalScores.lean) combines this with the physical reduction. The predictor bound is under the product reference. The [channel construction](FINITE_TRANSFER.md) controls the distribution that also involves the decoder and outside keys.

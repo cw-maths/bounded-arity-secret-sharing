@@ -1,7 +1,7 @@
-> **Research branch — partial verification.** See the
-> [universal clique proof guide](docs/UNIVERSAL_CLIQUE.md) for the proposed
-> one-bit lower bound. The clique obstruction remains open. The formalized
-> bounded-arity result and its historical review records below are separate.
+> **Research branch — superlinear one-bit lower bound.** The [closed Lean proofs](UniversalClique/LowerBound.lean)
+> cover both average and maximum share entropy. Start with the
+> [physical statements and review guide](docs/UNIVERSAL_CLIQUE.md#what-needs-a-human-check-first).
+> The bounded-arity result and its historical review records below are separate.
 
 # A linear barrier for bounded-arity information inequalities
 

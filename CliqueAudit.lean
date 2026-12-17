@@ -3,9 +3,8 @@ module
 import UniversalClique
 
 /-!
-Print the intermediate statements and inspect the checked implications.
-The last theorem needs a proof of CliqueObstruction. A clean axiom report
-does not supply this argument.
+Audit the intermediate statements and the closed physical lower bounds.
+The last two type checks spell out both conclusions without goal aliases.
 -/
 
 open UniversalClique
@@ -15,6 +14,9 @@ open UniversalClique
 #print AverageGoal
 #print MaximumGoal
 #print Deal.Perfect
+#print Deal.cost
+#print Deal.total
+#print family
 #print Setup.Implements
 #print Setup.Within
 #print Setup.Profiles
@@ -787,3 +789,41 @@ open UniversalClique
 #print axioms LocalDraw.release_actual
 #check LocalDraw.channel_distance
 #print axioms LocalDraw.channel_distance
+
+#check OutsideChannel.laws
+#print axioms OutsideChannel.laws
+#check PublicNormalize.restrict_push
+#print axioms PublicNormalize.restrict_push
+#check PublicNormalize.weighted_tv
+#print axioms PublicNormalize.weighted_tv
+#check PublicNormalize.extracts
+#print axioms PublicNormalize.extracts
+#check LocalDraw.send_sum
+#print axioms LocalDraw.send_sum
+#check LocalDraw.send_private
+#print axioms LocalDraw.send_private
+#check LocalDraw.send_error
+#print axioms LocalDraw.send_error
+#check LocalDraw.extracts
+#print axioms LocalDraw.extracts
+#check Native.Table.endgame
+#print axioms Native.Table.endgame
+#check Native.Table.sampled
+#print axioms Native.Table.sampled
+#check Native.Table.Common.extracts
+#print axioms Native.Table.Common.extracts
+#check channelExtraction
+#print axioms channelExtraction
+#check finiteTransfer
+#print axioms finiteTransfer
+#check cliqueObstruction
+#print axioms cliqueObstruction
+#check averageLowerBound
+#print axioms averageLowerBound
+#check maximumLowerBound
+#print axioms maximumLowerBound
+
+example : ∀ c : ℕ, ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ d : Deal (People n),
+    d.Perfect (family n) → ∃ i : People n, ↑(c * n) < d.cost i := maximumLowerBound
+example : ∀ c : ℕ, ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ d : Deal (People n),
+    d.Perfect (family n) → ↑(c * n ^ 2) < d.total := averageLowerBound

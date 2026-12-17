@@ -111,6 +111,6 @@ LEAN_NUM_THREADS=1 lake env leanchecker --fresh --verbose UniversalClique 2>&1 \
 printf '%s\n' \
   'PASS: warning-free build, theorem audit, project-wide axiom allowlist,' \
   'and fresh-environment Lean kernel replay all succeeded.' \
-  'The universal-clique lower bound remains conditional on CliqueObstruction.' \
+  'The theorem audit includes the closed one-bit average and maximum lower bounds.' \
   | tee "$report_dir/PASS.txt"
 printf 'Verification logs: %s\n' "$report_dir"
