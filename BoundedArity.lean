@@ -8,3 +8,5 @@ public import BoundedArity.ClauseAssembly
 public import BoundedArity.ExactLocalRepresentation
 public import BoundedArity.LocalEntropy
 public import BoundedArity.RelaxationCeiling
+public import BoundedArity.Band.Simultaneous
+public import BoundedArity.Band.Example

@@ -29,7 +29,7 @@ fi
 
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd -- "$project_root"
-for required_file in lean-toolchain lake-manifest.json BoundedArity.lean AxiomAudit.lean; do
+for required_file in lean-toolchain lake-manifest.json BoundedArity.lean AxiomAudit.lean BandAudit.lean; do
   if [ ! -f "$required_file" ]; then
     printf 'Missing project file: %s\n' "$required_file" >&2
     exit 1
@@ -61,9 +61,11 @@ printf '%s\n' '[1/5] Toolchain'
 printf '%s\n' '[2/5] Build; any warning is a failure'
 lake --wfail build BoundedArity 2>&1 | tee "$report_dir/build.log"
 
-printf '%s\n' '[3/5] Readable theorem and axiom audit'
+printf '%s\n' '[3/5] Theorem statements, axiom reports and Band module coverage'
 lake env lean -DwarningAsError=true AxiomAudit.lean 2>&1 \
   | tee "$report_dir/declaration-audit.log"
+lake env lean -DwarningAsError=true BandAudit.lean 2>&1 \
+  | tee "$report_dir/band-audit.log"
 
 printf '%s\n' '[4/5] Automatic project-wide axiom allowlist audit'
 # The audit is a separate, dependency-free tool, compiled with this project's

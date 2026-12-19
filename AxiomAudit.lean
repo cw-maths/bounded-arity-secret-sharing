@@ -247,3 +247,26 @@ allowlist audit; see the README for the complete verification command.
 #print axioms BoundedArity.six_arity_bound_eq
 #print axioms BoundedArity.relaxation_ceiling_six
 #print axioms BoundedArity.rank_relaxation_ceiling_six
+
+-- Bounded-width witnesses and the conditional almost-all results.
+-- Inspect the hypotheses printed here as well as the foundational axioms.
+section
+open BoundedArity.Band
+#check band_witness
+#check band_ceiling
+#check band_countable_ceiling
+#check band_rank_ceilings
+#check almost_all_ceiling
+#check almost_all_simultaneous_of_slices
+#print axioms band_witness
+#print axioms band_ceiling
+#print axioms band_countable_ceiling
+#print axioms band_rank_ceilings
+#print axioms band_bit_model
+#print axioms BitModel.uniformBitWitness
+#print axioms almost_all_ceiling
+#print axioms almost_all_rank_ceilings
+#print axioms sliceFraction_le_simultaneous
+#print axioms almost_all_simultaneous
+#print axioms almost_all_simultaneous_of_slices
+end
