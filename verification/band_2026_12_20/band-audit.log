@@ -1,0 +1,90 @@
+BoundedArity.Band.Allocation: 32 theorem declarations checked
+BoundedArity.Band.BitModel: 14 theorem declarations checked
+BoundedArity.Band.BlockIndex: 23 theorem declarations checked
+BoundedArity.Band.BlockProduct: 3 theorem declarations checked
+BoundedArity.Band.BlockTotals: 4 theorem declarations checked
+BoundedArity.Band.Ceiling: 7 theorem declarations checked
+BoundedArity.Band.Endpoints: 16 theorem declarations checked
+BoundedArity.Band.Example: 8 theorem declarations checked
+BoundedArity.Band.FieldTransfer: 4 theorem declarations checked
+BoundedArity.Band.GreedyGeometry: 9 theorem declarations checked
+BoundedArity.Band.HyperplaneBlock: 10 theorem declarations checked
+BoundedArity.Band.LabelGeometry: 5 theorem declarations checked
+BoundedArity.Band.LargeField: 1 theorem declarations checked
+BoundedArity.Band.LocalModel: 2 theorem declarations checked
+BoundedArity.Band.MiddleSets: 37 theorem declarations checked
+BoundedArity.Band.ObservedBlocks: 2 theorem declarations checked
+BoundedArity.Band.Profile: 22 theorem declarations checked
+BoundedArity.Band.Relaxation: 5 theorem declarations checked
+BoundedArity.Band.ShannonBridge: 5 theorem declarations checked
+BoundedArity.Band.Simultaneous: 6 theorem declarations checked
+BoundedArity.Band.Slices: 8 theorem declarations checked
+BoundedArity.Band.TypicalPopulation: 14 theorem declarations checked
+BoundedArity.Band.TypicalReduction: 6 theorem declarations checked
+PASS: 243 theorem declarations in 23 Band modules; allowed axioms [propext, Classical.choice, Quot.sound]
+BoundedArity.Band.band_witness.{v, u_1} {P : Type u_1} [Fintype P] [DecidableEq P] {Γ : BoundedArity.AccessStructure P}
+  {r lo hi : ℕ} (hr : 3 ≤ r) (hband : OnBand Γ lo hi) :
+  BoundedArity.FiniteFeasibleAtArity r Γ (realTable Γ r lo hi) ∧
+    (∀ (K : Type v) [inst : Field K], BoundedArity.RankConstraintsAtArity K r (realTable Γ r lo hi)) ∧
+      BoundedArity.maxShare (realTable Γ r lo hi) ≤ ↑(ceiling r (hi - lo))
+BoundedArity.Band.band_ceiling.{u_1} {P : Type u_1} [Fintype P] [DecidableEq P] {Γ : BoundedArity.AccessStructure P}
+  {r lo hi : ℕ} (hr : 3 ≤ r) (hband : OnBand Γ lo hi) : BoundedArity.finiteRelaxationValue r Γ ≤ ↑(ceiling r (hi - lo))
+BoundedArity.Band.band_rank_ceilings.{u_1, u_2} {P : Type u_1} [Fintype P] [DecidableEq P]
+  {Γ : BoundedArity.AccessStructure P} {r lo hi : ℕ} (K : Type u_2) [Field K] (hr : 3 ≤ r) (hband : OnBand Γ lo hi) :
+  finiteRankRelaxationValue K r Γ ≤ ↑(ceiling r (hi - lo)) ∧
+    BoundedArity.rankRelaxationValue K r Γ ≤ ↑(ceiling r (hi - lo))
+BoundedArity.Band.almost_all_ceiling (r : ℕ) (hr : 3 ≤ r) (hK : KorshunovInput) :
+  Filter.Tendsto (fun n => populationFraction n fun Γ => BoundedArity.finiteRelaxationValue r Γ ≤ ↑(ceiling r 3))
+    Filter.atTop (nhds 1)
+BoundedArity.Band.almost_all_ceiling_by_parity (r : ℕ) (hr : 3 ≤ r) (hK : KorshunovInput) :
+  Filter.Tendsto
+    (fun n => populationFraction n fun Γ => BoundedArity.finiteRelaxationValue r Γ ≤ ↑(ceiling r (typicalWidth n)))
+    Filter.atTop (nhds 1)
+BoundedArity.Band.almost_all_rank_ceilings.{v} (r : ℕ) (hr : 3 ≤ r) (hK : KorshunovInput) :
+  Filter.Tendsto
+    (fun n =>
+      populationFraction n fun Γ =>
+        ∀ (K : Type v) [inst : Field K], finiteRankRelaxationValue K r Γ ≤ ↑(ceiling r (typicalWidth n)))
+    Filter.atTop (nhds 1)
+BoundedArity.Band.band_bit_model.{u_1, u_2, u_3} {P : Type u_1} [Fintype P] [DecidableEq P]
+  {Γ : BoundedArity.AccessStructure P} {r lo hi : ℕ} (K : Type u_2) [Field K] {G : Type u_3} [Fintype G] [DecidableEq G]
+  (hband : OnBand Γ lo hi) (groups : G → Finset P) (hk : Fintype.card G ≤ r) : BitModel K Γ r lo hi groups
+BoundedArity.Band.band_bit_entropy.{u_1} {P : Type u_1} [Fintype P] [DecidableEq P] {Γ : BoundedArity.AccessStructure P}
+  {r lo hi : ℕ} (hband : OnBand Γ lo hi) (k : ℕ) (hk : k ≤ r) (A : Fin k → Finset (Option P)) :
+  BoundedArity.IsFiniteEntropyTable fun I => ↑(BoundedArity.groupProjection (bitTable Γ r lo hi) A I)
+BoundedArity.Band.BitModel.uniformBitWitness.{u_1, u_2} {P : Type u_1} {G : Type u_2} [Fintype P] [DecidableEq P]
+  {Γ : BoundedArity.AccessStructure P} {r lo hi : ℕ} (A : G → Finset (Option P))
+  (h : BitModel (ZMod 2) Γ r lo hi fun j => BoundedArity.physicalPart (A j)) :
+  ∃ n W z,
+    PMF.map (fun φ => φ z) (uniformFunctional (ZMod 2) (Fin n → ZMod 2)) = BoundedArity.uniformPMF (ZMod 2) ∧
+      ∀ (I : Finset G),
+        BoundedArity.pmfEntropyReal
+            (PMF.map
+              (⇑(BoundedArity.observationJointMap
+                  (BoundedArity.fullGroupSpace A z fun j =>
+                    BoundedArity.jointSubspace W (BoundedArity.physicalPart (A j)))
+                  I))
+              (uniformFunctional (ZMod 2) (Fin n → ZMod 2))) =
+          ↑(BoundedArity.groupProjection (bitTable Γ r lo hi) A I)
+BoundedArity.Band.band_countable_ceiling.{u_1} {P : Type u_1} [Fintype P] [DecidableEq P]
+  {Γ : BoundedArity.AccessStructure P} {r lo hi : ℕ} (hr : 3 ≤ r) (hband : OnBand Γ lo hi) :
+  BoundedArity.relaxationValue r Γ ≤ ↑(ceiling r (hi - lo))
+BoundedArity.Band.almost_all_any_arity (r : ℕ) (hK : KorshunovInput) :
+  Filter.Tendsto
+    (fun n =>
+      populationFraction n fun Γ => BoundedArity.finiteRelaxationValue r Γ ≤ ↑(ceiling (max 3 r) (typicalWidth n)))
+    Filter.atTop (nhds 1)
+BoundedArity.Band.band_simultaneous.{v, u_1} {P : Type u_1} [Fintype P] [DecidableEq P]
+  {Γ : BoundedArity.AccessStructure P} {lo hi w : ℕ} (h : OnBand Γ lo hi) (hw : hi - lo ≤ w) : SimultaneousCeilings Γ w
+BoundedArity.Band.sliceFraction_le_simultaneous.{v} {n : ℕ} (hn : 4 ≤ n) :
+  sliceFraction n ≤ populationFraction n fun Γ => SimultaneousCeilings Γ 3
+BoundedArity.Band.korshunovInput_of_slices (h : Filter.Tendsto sliceFraction Filter.atTop (nhds 1)) : KorshunovInput
+BoundedArity.Band.almost_all_simultaneous.{v} (hK : KorshunovInput) :
+  Filter.Tendsto (fun n => populationFraction n fun Γ => SimultaneousCeilings Γ 3) Filter.atTop (nhds 1)
+BoundedArity.Band.almost_all_simultaneous_of_slices.{v} (h : Filter.Tendsto sliceFraction Filter.atTop (nhds 1)) :
+  Filter.Tendsto (fun n => populationFraction n fun Γ => SimultaneousCeilings Γ 3) Filter.atTop (nhds 1)
+BoundedArity.Band.WorkedExample.grouped_values :
+  table WorkedExample.access 3 2 3 {some 2, none} = 74 ∧
+    table WorkedExample.access 3 2 3 {some 0, some 1, some 2, none} = 145 ∧
+      table WorkedExample.access 3 2 3 {some 2, some 3, none} = 137
+BoundedArity.Band.WorkedExample.arity_three_constants : ceiling 3 2 = 649 ∧ ceiling 3 3 = 5833

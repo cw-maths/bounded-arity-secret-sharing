@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "base_commit": "5cfacdaf93f9df40ec2cc59331212fea0e81a80d",
+  "proof_commit": "2e3e0cfd7d225e3eb1f186ddd0025ae4413a04af",
+  "proof_tree": "d1f26daee5090bc45fbfad4a85f1e858f6b7c9f8",
+  "checked_file_count": 66,
+  "original_band_files_unchanged": 21,
+  "dependencies_matching_manifest": 9,
+  "start_hong_kong": "2026-12-20T04:37:37+08:00",
+  "end_hong_kong": "2026-12-20T04:54:26+08:00",
+  "elapsed_seconds": 1009,
+  "command": [
+    "bash",
+    "scripts/verify.sh",
+    "--fresh-build"
+  ],
+  "exit_code": 0,
+  "build_jobs": 7508,
+  "band_theorems": 243,
+  "band_modules": 23,
+  "project_audit": {
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audited": 1025,
+    "axiomsUsed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ok": true,
+    "root": "BoundedArity",
+    "violations": []
+  },
+  "kernel_replay": "passed, same Lean kernel in fresh environment, including imports",
+  "external_mathematical_input": "Korshunov central slice concentration for the limiting statements only",
+  "human_statement_review": "pending"
+}

@@ -1,14 +1,21 @@
-# A linear barrier for bounded-arity information inequalities
+# Bounded-arity information inequalities in secret sharing
 
 Lean 4 formalization developed by Christopher Williamson with substantial
 ChatGPT assistance.
 
-**[Start here: definitions and results](docs/REVIEW_GUIDE.md).**
-This self-contained mathematical guide explains the objects, hypotheses,
-quantifiers and proved conclusions without requiring Lean knowledge.
-Source links and proof orientation are available when you want more detail.
+For fixed arity, how large a lower bound on the maximum share can the
+information and rank relaxations certify?
 
-## The result
+| Scope | Upper bound on the relaxation | Lean status |
+| --- | --- | --- |
+| [Every access structure](docs/REVIEW_GUIDE.md), $r\ge2$ | $1+c_r(N-1)$ | Proved |
+| [Band of width $w$](docs/BAND_REVIEW.md#v1), $r\ge3$ | $1+2^r(2^r+1)^w$ | Proved |
+| [Almost all labelled structures](docs/BAND_REVIEW.md#v5), $r\ge3$ | $1+2^r(2^r+1)^3$ | Conditional on Korshunov's slice theorem |
+
+The [six review items](docs/BAND_REVIEW.md) cover the new definitions and
+theorem statements, including the exact counting hypothesis.
+
+## Linear ceiling for every access structure
 
 For every proper monotone access structure on $N$ participants and every
 integer $r\ge2$, put
@@ -38,19 +45,34 @@ This is a limitation on the specified lower-bound method. The local models
 for different groupings may differ; a global secret-sharing scheme with
 these share sizes is not constructed.
 
+## Constant ceiling on a band
+
+Suppose every coalition smaller than $\ell$ is private and every coalition
+larger than $u$ is authorised, with $1\le\ell\le u\le N$. The [band witness](BoundedArity/Band/Endpoints.lean#L31)
+gives the second bound above with $w=u-\ell$. This holds for both finite
+and countable validity, including prescribed-field rank constraints.
+
+The [finite counting comparison](BoundedArity/Band/Simultaneous.lean#L54)
+shows that at every $N\ge4$, the fraction of proper labelled structures
+satisfying the third bound for **all** arities $r\ge3$ and all fields is
+at least the fraction of monotone Boolean functions in the central slice.
+[Passing to the limit](BoundedArity/Band/Simultaneous.lean#L66) uses the
+explicit assumption that this latter fraction tends to one. The proof of
+that enumeration theorem is external.
+
 ## Find the mathematics
 
 | Question | Where to read |
 | --- | --- |
 | What are the definitions, normalization and allowed inequalities? | [Definitions](docs/REVIEW_GUIDE.md#definitions) |
-| Exactly which principal results are proved? | [Results R1–R6](docs/REVIEW_GUIDE.md#result-catalogue) |
+| Exactly which principal results are proved? | [Linear results R1–R6](docs/REVIEW_GUIDE.md#result-catalogue) and [band results R7–R10](docs/BAND_REVIEW.md) |
 | What is the explicit witness? | [The full table](docs/REVIEW_GUIDE.md#the-explicit-witness) |
 | Which choices are fixed, and which local models may vary? | [Quantifier order](docs/REVIEW_GUIDE.md#quantifier-order-and-local-models) |
 | What are the assumptions and verification records? | [Assumptions and verification](docs/REVIEW_GUIDE.md#assumptions-and-verification) |
 | What is outside the current formalisation? | [Scope](docs/REVIEW_GUIDE.md#scope-of-this-checkpoint) |
 
-All these links lead into the same guide. The proof files are the next level
-of detail, rather than a prerequisite for understanding the statements.
+Both guides link to Lean declarations so that readers can check the
+mathematical meaning without following the proof implementation.
 
 ## Verification and review status
 
@@ -59,11 +81,10 @@ Williamson on **24 November 2026**. The source records distinguish that
 review from later assistant comparisons and machine verification.
 No independent external mathematical review is recorded.
 
-The foundation consolidation reorganizes the existing exposition and
-repository documentation. It introduces **no new result** and preserves
-the existing Lean proof sources, mathematical definitions and dependency
-pins. Its checks are recorded in
-[verification/foundation_2026_12_07/STATUS.md](verification/foundation_2026_12_07/STATUS.md).
+The [December foundation checks](verification/foundation_2026_12_07/STATUS.md)
+cover R1–R6. The [constant-ceiling verification record](verification/band_2026_12_20/STATUS.md)
+covers the integrated project. **Human review of R7–R10 is pending.**
+The original approval applies only to its recorded scope.
 
 The [November release receipt](verification/RELEASE_CHECK.txt) and
 [review history](REVIEW_STATUS.json) remain available as dated records.
@@ -90,9 +111,9 @@ Lean's kernel.
 
 The permitted foundational axioms are `propext`, `Classical.choice` and
 `Quot.sound`. The automated audit checks transitive dependencies and rejects
-proof placeholders and unexpected axioms. The readable
-[AxiomAudit.lean](AxiomAudit.lean) report is also run, but its printout alone
-is not the automatic gate.
+proof placeholders and unexpected axioms. [AxiomAudit.lean](AxiomAudit.lean) prints the selected
+statements. [BandAudit.lean](BandAudit.lean) also checks that the import
+graph contains every Band source module and audits its theorem declarations.
 
 `--fresh-build` clears this project's build output while retaining dependency
 caches. Logs are written to `.verification/`. The script exits unsuccessfully
@@ -130,7 +151,7 @@ possible so results can reuse them.
 
 ## Relationship to earlier work
 
-The main advance is the **linear ceiling for every fixed arity**.
+The following comparison concerns the universal linear ceiling.
 
 | Earlier result | Ceiling on the maximum-share lower bound certifiable by the stated constraints |
 | --- | --- |

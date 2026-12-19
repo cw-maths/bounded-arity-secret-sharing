@@ -61,7 +61,7 @@ Use a branch for a proposed change. Preserve the existing mathematical
 definitions and public declaration names when a change only improves
 documentation or organization.
 
-The [review guide](REVIEW_GUIDE.md) is the canonical account of the definitions,
+The [review guide](REVIEW_GUIDE.md) and [band supplement](BAND_REVIEW.md) cover the definitions,
 principal results, hypotheses and formalized scope. When adding a result,
 update that guide alongside the implementation and link to its actual Lean
 declaration. Clearly identify any external mathematical premise.
@@ -77,6 +77,7 @@ Keep machine verification and human specification review separate:
 The project root `BoundedArity.lean` imports the maintained proof modules.
 The verification script audits declarations in its imported project modules;
 the readable audit in `AxiomAudit.lean` lists selected statements for inspection.
+[BandAudit.lean](../BandAudit.lean) additionally checks coverage of all Band source files.
 When extending the project, include new modules in the root import graph and
 keep the readable statement list current.
 

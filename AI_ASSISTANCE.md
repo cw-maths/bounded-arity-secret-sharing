@@ -29,3 +29,13 @@ is recorded. The project makes no claim of historical priority for
 AI-assisted mathematics or exact reproducibility of the interactive
 discovery process. Documentation updates preserve the recorded scope and
 date of human specification review; they do not constitute a new approval.
+
+## Constant ceiling
+
+The December integration reuses the 21 modules from the constant-ceiling
+companion. ChatGPT added a proof of the finite comparison between the two
+labelled populations and combined the bounds into one event over arities
+and fields. [The statement review](docs/BAND_REVIEW.md) is pending.
+The [machine checks](verification/band_2026_12_20/STATUS.md) cover the
+conditional limit theorems. Korshunov’s concentration theorem remains an
+explicit hypothesis. The November approval concerns the original results.

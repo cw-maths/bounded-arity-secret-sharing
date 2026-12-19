@@ -6,14 +6,14 @@ proof implementation is optional. Source links identify the corresponding
 declarations. Every declaration named below is in the namespace
 `BoundedArity` unless otherwise indicated.
 
-**Current result:** a linear ceiling for the information-inequality relaxation
-of every proper access structure, at every fixed arity. The same witness
-satisfies the additional rank constraints over every field.
+**Two results.** For every proper access structure there is a linear
+ceiling at each fixed arity. For structures on a band of bounded width,
+the ceiling is constant at each fixed arity. The almost-all corollary
+uses an explicit counting hypothesis. See [R7–R10 and the six review items](BAND_REVIEW.md).
 
-**Review status:** the original specification was approved by Christopher
-Williamson on 24 November 2026. This guide reorganizes that specification and
-the existing results. It adds no mathematical result and does not record a
-new human approval. [Review history](../REVIEW_STATUS.json)
+**Review status.** Christopher Williamson approved the original specification
+on 24 November 2026. The band results await review.
+[Review history](../REVIEW_STATUS.json)
 
 ## Reading routes
 
@@ -347,11 +347,9 @@ $r\ge2$.
 
 ## Result catalogue
 
-All results in this catalogue have existing Lean proofs. Their recorded
-machine checks and human specification review are distinguished in the
-[verification section](#assumptions-and-verification). “Existing” refers
-to the maintained linear-ceiling development; this catalogue does not
-include the separate almost-all development.
+R1–R6 concern every proper monotone access structure. R7–R10 cover
+the constant ceiling and related statements. The [verification section](#assumptions-and-verification)
+distinguishes machine checking from human specification review.
 
 The principal numerical conclusions are [R2](#r2-information-relaxation-ceiling)
 and [R3](#r3-rank-strengthened-ceiling-and-comparison), with the six-group
@@ -489,6 +487,15 @@ justify their interpretation.
 | Their values are bounded below by zero. | [`feasibleShareValues_bddBelow` and `rankFeasibleShareValues_bddBelow`](../BoundedArity/RelaxationCeiling.lean#L89) |
 | $F_b$ satisfies the whole-table and access conditions for $b\ge1$. | [`formalTable_checkpoint`](../BoundedArity/Checkpoint3.lean#L52) |
 
+### R7–R10. Constant ceilings and local one-bit models
+
+| Result | Statement | Definitions and theorem types |
+| --- | --- | --- |
+| R7 | A band of width $w$ gives the ceiling $1+2^r(2^r+1)^w$ for $r\ge3$ | [Band and objective](BAND_REVIEW.md#v1) |
+| R8 | The same table works for finite and countable information validity and every field's rank inequalities | [Witness and validity](BAND_REVIEW.md#v3) |
+| R9 | For $N\ge4$ the fraction satisfying the width-three bound for all $r\ge3$ and all fields dominates the central slice fraction. The limit uses Korshunov's theorem as a hypothesis. | [Population and conditional theorem](BAND_REVIEW.md#v5) |
+| R10 | Scaling the physical part by $r+1$ gives an exact one-bit local model for each test | [One-bit statement](BAND_REVIEW.md#v6) |
+
 ## Quantifier order and local models
 
 Fix a finite participant set $P$, and let $\Gamma$ range over proper
@@ -556,10 +563,10 @@ Information validity quantifies over the stated class of laws. This is a
 definition of which inequalities are tested, rather than an assumption
 that some unspecified family of inequalities is valid.
 
-The existing headline results take no unproved external mathematical
-theorem as a separate argument. Their mathematical lemmas are proved in
-the project or imported from the pinned libraries. This says nothing about
-future results, whose own hypotheses must be displayed separately.
+R1–R8, the finite comparison in R9 and R10 need no external counting
+theorem. The limiting statements in R9 require [the central slice
+concentration hypothesis](BAND_REVIEW.md#v5). The axiom audit checks the
+implication and does not supply its premise.
 
 ### Foundational axioms
 
@@ -597,9 +604,9 @@ Sources: [`REVIEW_STATUS.json`](../REVIEW_STATUS.json),
 [release receipt](../verification/RELEASE_CHECK.txt),
 [checked source hashes](../verification/release_sources.json).
 
-Historical receipts describe the versions they checked. The current
-consolidation's verification is recorded separately in
-[the foundation review receipt](../verification/foundation_2026_12_07/STATUS.md).
+Historical receipts describe the versions they checked. See
+[the foundation review receipt](../verification/foundation_2026_12_07/STATUS.md)
+and [the integrated band checks](../verification/band_2026_12_20/STATUS.md).
 A committed workflow is a checking recipe; inspect a run's result for the
 specific commit when relying on hosted CI.
 
@@ -642,7 +649,7 @@ The following are outside this checkpoint:
 - Equality of the relaxation optimum with the displayed ceiling.
 - Arbitrary auxiliary-variable extension systems.
 - The separate common-conditioning extension with the same coefficient.
-- The almost-all constant ceiling and its counting premise.
+- A Lean proof of the counting premise used by the almost-all result.
 - The new linear Shannon lower bound and the sharper universal Shannon ceiling.
 
 Those boundaries do not weaken the stated R1–R6 propositions. They identify

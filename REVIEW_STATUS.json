@@ -356,5 +356,30 @@
       "verification/foundation_2026_12_07/documentation-check.json"
     ],
     "next_planned_step": "Integrate the separately recovered constant-band and conditional almost-all formalisation; this step has not started."
+  },
+  "constant_ceiling_2026_12_20": {
+    "date": "2026-12-20",
+    "timezone": "Asia/Hong_Kong",
+    "proof_commit": "2e3e0cfd7d225e3eb1f186ddd0025ae4413a04af",
+    "principal_result_labels": [
+      "R7",
+      "R8",
+      "R9",
+      "R10"
+    ],
+    "specification_review": "pending",
+    "guide": "docs/BAND_REVIEW.md",
+    "review_items": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V6"
+    ],
+    "previous_approval_extended": false,
+    "proof_check": "passed",
+    "counting_theorem": "External hypothesis for the asymptotic results. Finite comparison proved without it.",
+    "verification_record": "verification/band_2026_12_20/STATUS.json"
   }
 }
